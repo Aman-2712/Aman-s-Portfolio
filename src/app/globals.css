@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-warm: #ece9e2;
+  --bg-stone: #e3dfd6;
+  --bg-paper: #f7f5f0;
+  --text-ink: #1a1414;
+  --text-muted: #5a504b;
+  --accent-crimson: #7a121d;
+  --accent-burgundy: #9b1c2c;
+  --accent-crimson-deep: #580b13;
+  --border-warm: rgba(26, 20, 20, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-warm);
+  --color-foreground: var(--text-ink);
+  --font-heading: "Ancola", var(--font-ancola-fallback), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Alro", var(--font-alro-fallback), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #ece9e2;
+  color: #1a1414;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ece9e2;
+  color: #1a1414;
+  font-family: "Alro", var(--font-alro-fallback), system-ui, sans-serif;
+  overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.font-heading {
+  font-family: "Ancola", var(--font-ancola-fallback), system-ui, sans-serif;
+}
+
+/* 3D Card Flip Utilities */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Custom warm-crimson scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e3dfd6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8afa6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7a121d;
+}
+
+/* Crisp Architectural Grid & Dot Templates (Warm Light Sections) */
+.bg-warm-grid {
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  background-image:
+    linear-gradient(to right, rgba(26, 20, 20, 0.068) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 20, 20, 0.068) 1px, transparent 1px);
+}
+
+.bg-warm-dots {
+  background-image: radial-gradient(circle, rgba(26, 20, 20, 0.16) 1.3px, transparent 1.3px);
+  background-size: 20px 20px;
+  background-repeat: repeat;
+}
+
+.bg-warm-dots-crimson {
+  background-image: radial-gradient(circle, rgba(122, 18, 29, 0.22) 1.35px, transparent 1.35px);
+  background-size: 20px 20px;
+  background-repeat: repeat;
+}
+
+/* Smooth Plain Rich Dark Red Gradient Surfaces (zero grid/dots on red) */
+.bg-rich-crimson {
+  background-color: #5c0e16;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 14% 12%, rgba(168, 32, 48, 0.42), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 88% 84%, rgba(48, 5, 11, 0.65), transparent 64%),
+    linear-gradient(155deg, #66111a 0%, #560d15 52%, #3d070e 100%);
+}
+
+.bg-deep-oxblood {
+  background-color: #36070d;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 25%, rgba(122, 18, 29, 0.48), transparent 65%),
+    radial-gradient(ellipse 80% 50% at 80% 90%, rgba(26, 8, 10, 0.72), transparent 65%),
+    linear-gradient(165deg, #420910 0%, #2b060a 60%, #190406 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

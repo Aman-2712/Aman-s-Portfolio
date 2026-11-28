@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## GitHub & Vercel Auto-Sync Workflow
+
+- Remote repository: `https://github.com/Aman-2712/Aman-s-Portfolio.git` (`main` branch).
+- After any future portfolio change is verified with `npm run lint` and `npm run build`, commit the updated files and push to `origin main` so both GitHub and the connected Vercel deployment update together.
