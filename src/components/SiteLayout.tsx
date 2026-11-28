@@ -1,8 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { MotionConfig } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "framer-motion";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { MiosAssistant } from "./MiosAssistant";
@@ -49,6 +49,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const timersRef = useRef<number[]>([]);
   const router = useRouter();
   const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
   const crimsonMain = isCrimsonMainRoute(pathname);
 
   const clearTimers = () => {
@@ -56,11 +57,24 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     timersRef.current = [];
   };
 
+  useEffect(() => {
+    return () => clearTimers();
+  }, []);
+
   const handleDockRoute = (
     item: DockNavItem,
     origin: { x: number; y: number }
   ) => {
     clearTimers();
+
+    if (prefersReduced) {
+      if (pathname !== item.href) {
+        router.push(item.href);
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+      return;
+    }
 
     // Phase 1 (0 -> 1050ms): Unhurried fluid expansion from clicked icon/button
     setInkTransition({ item, origin, phase: "filling" });

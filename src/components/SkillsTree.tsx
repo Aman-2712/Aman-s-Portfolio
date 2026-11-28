@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Bot,
   Boxes,
@@ -222,6 +222,7 @@ const BRANCHES: Array<{
 
 export function SkillsTree() {
   const [activeSkillId, setActiveSkillId] = useState<string>("nextjs");
+  const prefersReduced = useReducedMotion();
   const activeSkill =
     SKILL_NODES.find((s) => s.id === activeSkillId) || SKILL_NODES[0];
 
@@ -315,7 +316,7 @@ export function SkillsTree() {
                 strokeLinecap="round"
               />
               {/* Pulsing n8n data-packet signal dot */}
-              <path
+              <motion.path
                 d={
                   activeSkill.branchId === "build-frameworks"
                     ? "M450 4 C450 40, 150 34, 150 72"
@@ -327,6 +328,14 @@ export function SkillsTree() {
                 strokeWidth="3"
                 strokeDasharray="6 10"
                 strokeLinecap="round"
+                animate={
+                  prefersReduced ? undefined : { strokeDashoffset: [0, -32] }
+                }
+                transition={{
+                  repeat: Infinity,
+                  duration: 1.1,
+                  ease: "linear",
+                }}
               />
             </svg>
           </div>

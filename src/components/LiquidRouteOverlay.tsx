@@ -30,6 +30,14 @@ export function LiquidRouteOverlay({
   const accentRim = isWarmMain ? "#7A121D" : "#ECE9E2";
   const labelColor = isWarmMain ? "#7A121D" : "#F7F5F0";
 
+  const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+  const maxDist = Math.hypot(
+    Math.max(origin.x, vw - origin.x),
+    Math.max(origin.y, vh - origin.y)
+  );
+  const fillScale = Math.max(36, Math.ceil((maxDist * 2.45) / 104));
+
   const getStartShape = () => {
     switch (item.manner) {
       case "diagonal-surge":
@@ -48,15 +56,19 @@ export function LiquidRouteOverlay({
   const getFilledShape = () => {
     switch (item.manner) {
       case "diagonal-surge":
-        return { scale: 32, rotate: 10, borderRadius: "16%" };
+        return { scale: fillScale, rotate: 10, borderRadius: "16%" };
       case "lobe-splash":
-        return { scale: 32, rotate: 85, borderRadius: "40%" };
+        return { scale: fillScale, rotate: 85, borderRadius: "40%" };
       case "curtain-flood":
-        return { scaleX: 34, scaleY: 30, borderRadius: "10%" };
+        return {
+          scaleX: fillScale + 2,
+          scaleY: fillScale,
+          borderRadius: "10%",
+        };
       case "arc-sweep":
-        return { scale: 32, skewX: 0, borderRadius: "20%" };
+        return { scale: fillScale, skewX: 0, borderRadius: "20%" };
       default:
-        return { scale: 32, borderRadius: "44%" };
+        return { scale: fillScale, borderRadius: "44%" };
     }
   };
 

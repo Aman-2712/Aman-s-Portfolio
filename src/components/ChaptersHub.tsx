@@ -66,9 +66,9 @@ const CHAPTER_NODES: ChapterNode[] = [
   {
     id: "journey",
     href: "/journey",
-    tag: "04 · Slideshow",
+    tag: "04 · Build Loop",
     title: "Journey & Ownership",
-    desc: "6-stage builder slideshow & milestones.",
+    desc: "8-step build process & interactive milestones.",
     icon: Compass,
     lineEnd: { x: 835, y: 455 },
     desktopPosClass: "right-0 bottom-0 w-[265px] lg:w-[285px]",

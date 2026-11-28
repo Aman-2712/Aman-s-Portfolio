@@ -134,11 +134,12 @@ export function PortfolioQrModal({
     ctx.font = "500 20px monospace";
     ctx.fillText(`Email  : ${PORTFOLIO_IDENTITY.email}`, 68, 395);
     ctx.fillText("GitHub : @Aman-2712", 68, 434);
-    ctx.fillText(
-      `Web    : ${targetUrl.trim().replace(/^https?:\/\//, "")}`,
-      68,
-      473
-    );
+    const cleanDisplayUrl = targetUrl.trim().replace(/^https?:\/\//, "");
+    const clippedUrl =
+      cleanDisplayUrl.length > 34
+        ? `${cleanDisplayUrl.slice(0, 31)}...`
+        : cleanDisplayUrl;
+    ctx.fillText(`Web    : ${clippedUrl}`, 68, 473);
 
     // Tagline footer inside card
     ctx.fillStyle = "#FCD34D";

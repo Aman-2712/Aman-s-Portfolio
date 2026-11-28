@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -178,13 +178,15 @@ export function ProjectsSection() {
         </div>
 
         {/* Venture Showcase Card */}
-        <motion.div
-          key={currentVenture.id}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="mt-10 grid grid-cols-1 gap-8 rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-6 sm:p-9 shadow-sm lg:grid-cols-12"
-        >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentVenture.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.24 }}
+            className="mt-10 grid grid-cols-1 gap-8 rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-6 sm:p-9 shadow-sm lg:grid-cols-12"
+          >
           {/* Left Preview Frame */}
           <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-[#1A1414]/10 bg-[#ECE9E2] p-5">
             <div className="flex items-center justify-between border-b border-[#1A1414]/10 pb-3.5">
@@ -366,7 +368,8 @@ export function ProjectsSection() {
               </a>
             </div>
           </div>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
         </div>
       </section>
 
