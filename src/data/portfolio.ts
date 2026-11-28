@@ -125,9 +125,9 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: "ig-motivation",
     platform: "Instagram",
-    label: "Instagram · Mindset",
+    label: "Instagram · THE SIGMA GRIND",
     handle: "@thesigmagrind_",
-    tag: "Content",
+    tag: "THE SIGMA GRIND",
     url: "https://www.instagram.com/thesigmagrind_?knvt=MWJmdmNmbXRoaTh6Mw==",
     description: "Builder discipline, ambition, and entrepreneurial mindset content.",
   },

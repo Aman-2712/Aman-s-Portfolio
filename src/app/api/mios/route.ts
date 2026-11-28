@@ -59,7 +59,7 @@ COMPLETE GROUND TRUTH KNOWLEDGE BASE:
 - Instagram Accounts (3 specialized profiles):
   * Personal (@amxn._sx9m4_): everyday student & builder life
   * Nexora (@buildwith.nexora): official EdTech & product updates
-  * Motivation/Mindset (@thesigmagrind_): motivational content & discipline
+  * THE SIGMA GRIND (@thesigmagrind_): motivational content & discipline
 
 RESPONSE STYLE:
 - Answer clearly, warmly, and directly from this knowledge base with startup-builder energy.
@@ -120,7 +120,7 @@ function buildLocalMiosReply(queryRaw: string): string {
     },
     {
       test: /\b(contact|email|mail|collab|collaborate|reach|connect|social|insta|instagram|github|linkedin|twitter|x)\b/,
-      reply: `He's **open to collaborations, startup ideas, and freelance product builds**.\n\n• **Email:** ${PORTFOLIO_IDENTITY.email}\n• **LinkedIn:** ${SOCIAL_LINKS[0].handle} (${SOCIAL_LINKS[0].url})\n• **GitHub:** ${SOCIAL_LINKS[1].handle} (${SOCIAL_LINKS[1].url})\n• **X / Twitter:** ${SOCIAL_LINKS[2].handle}\n• **Instagram (3 Channels):**\n  - Personal: **@amxn._sx9m4_**\n  - Nexora: **@buildwith.nexora**\n  - Motivation: **@thesigmagrind_**`,
+      reply: `He's **open to collaborations, startup ideas, and freelance product builds**.\n\n• **Email:** ${PORTFOLIO_IDENTITY.email}\n• **LinkedIn:** ${SOCIAL_LINKS[0].handle} (${SOCIAL_LINKS[0].url})\n• **GitHub:** ${SOCIAL_LINKS[1].handle} (${SOCIAL_LINKS[1].url})\n• **X / Twitter:** ${SOCIAL_LINKS[2].handle}\n• **Instagram (3 Channels):**\n  - Personal: **@amxn._sx9m4_**\n  - Nexora: **@buildwith.nexora**\n  - THE SIGMA GRIND: **@thesigmagrind_**`,
     },
     {
       test: /\b(portfolio|website|mios|design|ui|who built)\b/,

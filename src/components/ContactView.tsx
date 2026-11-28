@@ -170,7 +170,7 @@ export function ContactView() {
               </h1>
               <p className="mt-4 text-base text-[#E3DFD6]/85">
                 Click any social icon—tap the Instagram icon to branch into my
-                Personal, Nexora, and Mindset profiles.
+                Personal, Nexora, and THE SIGMA GRIND profiles.
               </p>
             </div>
 
