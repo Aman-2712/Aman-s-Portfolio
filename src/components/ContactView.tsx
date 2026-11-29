@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -37,16 +42,6 @@ function SocialIcon({
   return <XIcon className={className} />;
 }
 
-const INQUIRY_TOPICS = [
-  { label: "Startup Collab", defaultSubject: "Startup Collaboration / Idea" },
-  { label: "Freelance Project", defaultSubject: "Freelance Product Build" },
-  { label: "AI / Next.js Build", defaultSubject: "AI Builder / Next.js Project" },
-  { label: "Motivation / Talk", defaultSubject: "Community / Motivational Session" },
-  { label: "Just Saying Hi", defaultSubject: "Hello Shaik — Connecting" },
-];
-
-const TIMELINES = ["ASAP / Sprint", "This Month", "Just Exploring"] as const;
-
 function TreeBranchNode({
   stepCode,
   label,
@@ -69,7 +64,7 @@ function TreeBranchNode({
       initial={reduced ? false : { opacity: 0, x: -12 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.35, delay: index * 0.06 }}
+      transition={{ duration: 0.35, delay: index * 0.08 }}
       className="relative"
     >
       {/* Curved SVG Twig Connecting Trunk to Branch Leaf */}
@@ -104,14 +99,14 @@ function TreeBranchNode({
         {complete && <Check className="h-2.5 w-2.5 stroke-[3]" />}
       </span>
 
-      {/* Branch Card */}
+      {/* Translucent Warm-Paper Branch Leaf (lets red liquid displacement ripple visibly underneath) */}
       <div
-        className={`rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
+        className={`rounded-2xl border p-4 sm:p-5 backdrop-blur-[3px] transition-all duration-300 ${
           active
-            ? "border-[#7A121D]/60 bg-[#F7F5F0] shadow-[0_14px_34px_rgba(122,18,29,0.09)]"
+            ? "border-[#7A121D]/65 bg-[#F7F5F0]/86 shadow-[0_14px_34px_rgba(122,18,29,0.11)]"
             : complete
-              ? "border-[#15803D]/25 bg-[#F7F5F0]/95 shadow-xs"
-              : "border-[#1A1414]/12 bg-[#F7F5F0]/90 shadow-xs hover:border-[#7A121D]/35"
+              ? "border-[#15803D]/30 bg-[#F7F5F0]/88 shadow-xs"
+              : "border-[#1A1414]/12 bg-[#F7F5F0]/86 shadow-xs hover:border-[#7A121D]/40"
         }`}
       >
         <div className="mb-3 flex items-center justify-between gap-2">
@@ -123,10 +118,10 @@ function TreeBranchNode({
           </span>
           <span
             className={`font-mono text-[9px] font-semibold uppercase tracking-wider ${
-              complete ? "text-[#15803D]" : "text-[#5A504B]/65"
+              complete ? "text-[#15803D]" : "text-[#5A504B]/70"
             }`}
           >
-            {complete ? "● Connected" : "Awaiting Input"}
+            {complete ? "● Connected" : "Required"}
           </span>
         </div>
         {children}
@@ -139,13 +134,10 @@ export function ContactView() {
   const prefersReduced = Boolean(useReducedMotion());
   const [copied, setCopied] = useState(false);
 
-  const [selectedTopic, setSelectedTopic] = useState(INQUIRY_TOPICS[0].label);
-  const [timeline, setTimeline] =
-    useState<(typeof TIMELINES)[number]>("This Month");
-  const [activeBranch, setActiveBranch] = useState<1 | 2 | 3 | 4>(1);
+  const [activeBranch, setActiveBranch] = useState<1 | 2>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState(INQUIRY_TOPICS[0].defaultSubject);
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{
@@ -153,12 +145,29 @@ export function ContactView() {
     text: string;
   }>({ type: "idle", text: "" });
 
+  // Cursor-scoped Rich Dark Red Liquid Displacement strictly inside the Contact Form area
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const [liquidActive, setLiquidActive] = useState(false);
+  const pointerX = useMotionValue(-300);
+  const pointerY = useMotionValue(-300);
+  const leadX = useSpring(pointerX, { stiffness: 260, damping: 24, mass: 0.35 });
+  const leadY = useSpring(pointerY, { stiffness: 260, damping: 24, mass: 0.35 });
+  const wakeX = useSpring(pointerX, { stiffness: 105, damping: 18, mass: 0.85 });
+  const wakeY = useSpring(pointerY, { stiffness: 105, damping: 18, mass: 0.85 });
+
+  const handleLiquidMove = (e: React.PointerEvent<HTMLFormElement>) => {
+    if (prefersReduced || !formRef.current) return;
+    const rect = formRef.current.getBoundingClientRect();
+    pointerX.set(e.clientX - rect.left);
+    pointerY.set(e.clientY - rect.top);
+    if (!liquidActive) setLiquidActive(true);
+  };
+
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const identityComplete = Boolean(name.trim() && emailValid);
-  const briefComplete = Boolean(subject.trim() && message.trim());
-  const completedCount =
-    1 + 1 + (identityComplete ? 1 : 0) + (briefComplete ? 1 : 0);
-  const progressPct = Math.round((completedCount / 4) * 100);
+  const detailsComplete = Boolean(name.trim() && emailValid);
+  const messageComplete = Boolean(subject.trim() && message.trim());
+  const completedCount = (detailsComplete ? 1 : 0) + (messageComplete ? 1 : 0);
+  const progressPct = completedCount === 0 ? 18 : completedCount === 1 ? 54 : 100;
 
   const copyEmail = async () => {
     try {
@@ -200,8 +209,6 @@ export function ContactView() {
           name: name.trim(),
           email: email.trim(),
           subject: subject.trim(),
-          topic: selectedTopic,
-          timeline,
           message: message.trim(),
         }),
       });
@@ -415,42 +422,129 @@ export function ContactView() {
 
             <div className="lg:col-span-7">
               <form
+                ref={formRef}
                 onSubmit={handleSubmit}
+                onPointerEnter={handleLiquidMove}
+                onPointerMove={handleLiquidMove}
+                onPointerLeave={() => setLiquidActive(false)}
                 noValidate
-                aria-label="Animated Inquiry Tree Form"
-                className="relative"
+                aria-label="Simple Animated Inquiry Tree Form"
+                className="relative overflow-hidden rounded-3xl border border-[#7A121D]/20 bg-[#ECE9E2]/65 p-4 sm:p-6 shadow-sm"
               >
-                {/* Root Seed Header Node */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-rich-crimson px-5 py-4 text-[#F7F5F0] shadow-md border border-[#7A121D]/40">
+                {/* Scoped Rich Dark Red Liquid Displacement Layer (strictly inside Contact Form area) */}
+                {!prefersReduced && (
+                  <>
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-0 w-0"
+                    >
+                      <defs>
+                        <filter
+                          id="contact-liquid-displacement"
+                          x="-35%"
+                          y="-35%"
+                          width="170%"
+                          height="170%"
+                        >
+                          <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency="0.014 0.022"
+                            numOctaves={3}
+                            seed={11}
+                            result="noise"
+                          />
+                          <feDisplacementMap
+                            in="SourceGraphic"
+                            in2="noise"
+                            scale={46}
+                            xChannelSelector="R"
+                            yChannelSelector="G"
+                          />
+                        </filter>
+                      </defs>
+                    </svg>
+
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-opacity duration-300 ${
+                        liquidActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {/* Secondary elastic trailing liquid wake */}
+                      <motion.div
+                        style={{
+                          x: wakeX,
+                          y: wakeY,
+                          translateX: "-50%",
+                          translateY: "-50%",
+                          filter: "url(#contact-liquid-displacement)",
+                          background:
+                            "radial-gradient(circle, rgba(155,28,44,0.34) 0%, rgba(122,18,29,0.2) 48%, transparent 74%)",
+                        }}
+                        className="absolute left-0 top-0 h-80 w-80 rounded-[44%_56%_60%_40%] will-change-transform"
+                      />
+
+                      {/* Primary rich dark red cursor-tracked liquid displacement pool */}
+                      <motion.div
+                        style={{
+                          x: leadX,
+                          y: leadY,
+                          translateX: "-50%",
+                          translateY: "-50%",
+                          filter: "url(#contact-liquid-displacement)",
+                          background:
+                            "radial-gradient(circle, rgba(92,14,22,0.48) 0%, rgba(122,18,29,0.32) 44%, transparent 72%)",
+                        }}
+                        className="absolute left-0 top-0 h-60 w-60 rounded-[58%_42%_48%_52%] will-change-transform"
+                      />
+
+                      {/* Inner rich dark red droplet core */}
+                      <motion.div
+                        style={{
+                          x: leadX,
+                          y: leadY,
+                          translateX: "-50%",
+                          translateY: "-50%",
+                          background:
+                            "radial-gradient(circle, rgba(122,18,29,0.36) 0%, rgba(122,18,29,0.12) 55%, transparent 75%)",
+                        }}
+                        className="absolute left-0 top-0 h-28 w-28 rounded-full will-change-transform"
+                      />
+                    </div>
+                  </>
+                )}
+
+                {/* Root Header Node */}
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-rich-crimson px-5 py-4 text-[#F7F5F0] shadow-md border border-[#7A121D]/40">
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECE9E2] text-[#5C0E16]">
                       <GitBranch className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="font-heading text-sm sm:text-base font-bold leading-tight">
-                        Inquiry Flow Tree
+                        Send a Message
                       </p>
                       <p className="truncate font-mono text-[10px] text-[#E3DFD6]/80">
-                        Dispatch via Resend → {PORTFOLIO_IDENTITY.email}
+                        Direct to {PORTFOLIO_IDENTITY.email} via Resend
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold text-amber-200">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E] animate-pulse" />
-                    <span>{completedCount} / 4 Branches Ready</span>
+                    <span>{completedCount} / 2 Branches</span>
                   </div>
                 </div>
 
-                {/* Vertical Living Trunk & Branching Leaf Nodes */}
-                <div className="relative pl-8 sm:pl-12 pt-6 space-y-5">
+                {/* Simple 2-Branch Vertical Animated Tree */}
+                <div className="relative z-10 pl-8 sm:pl-12 pt-6 space-y-5">
                   {/* Trunk Track */}
                   <div
                     aria-hidden="true"
                     className="absolute left-[13px] sm:left-[17px] top-0 bottom-7 w-[2px] rounded-full bg-[#1A1414]/15"
                   />
 
-                  {/* Animated Growing Crimson Sap Progress Trunk */}
+                  {/* Animated Growing Crimson Trunk */}
                   <motion.div
                     aria-hidden="true"
                     initial={false}
@@ -463,92 +557,14 @@ export function ContactView() {
                     className="absolute left-[13px] sm:left-[17px] top-0 max-h-[calc(100%-1.75rem)] w-[2.5px] rounded-full bg-gradient-to-b from-[#7A121D] via-[#9B1C2C] to-[#15803D]"
                   />
 
-                  {/* Branch 01: Topic Fork */}
+                  {/* Branch 01: Name & Email */}
                   <TreeBranchNode
-                    stepCode="BRANCH 01"
-                    label="What are we talking about?"
-                    complete={true}
+                    stepCode="01"
+                    label="Your Details"
+                    complete={detailsComplete}
                     active={activeBranch === 1}
                     reduced={prefersReduced}
                     index={0}
-                  >
-                    <div className="flex flex-wrap gap-2">
-                      {INQUIRY_TOPICS.map((topic) => {
-                        const active = selectedTopic === topic.label;
-                        return (
-                          <motion.button
-                            key={topic.label}
-                            type="button"
-                            whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                            onClick={() => {
-                              setSelectedTopic(topic.label);
-                              setActiveBranch(2);
-                              if (
-                                !subject ||
-                                INQUIRY_TOPICS.some(
-                                  (t) => t.defaultSubject === subject
-                                )
-                              ) {
-                                setSubject(topic.defaultSubject);
-                              }
-                            }}
-                            aria-pressed={active}
-                            className={`rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium transition cursor-pointer touch-manipulation ${
-                              active
-                                ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-xs"
-                                : "border-[#1A1414]/12 bg-[#ECE9E2]/70 text-[#433B37] hover:border-[#7A121D]/45"
-                            }`}
-                          >
-                            {topic.label}
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  </TreeBranchNode>
-
-                  {/* Branch 02: Timeline Leaf */}
-                  <TreeBranchNode
-                    stepCode="BRANCH 02"
-                    label="Timeline Scope"
-                    complete={true}
-                    active={activeBranch === 2}
-                    reduced={prefersReduced}
-                    index={1}
-                  >
-                    <div className="flex flex-wrap min-[440px]:grid min-[440px]:grid-cols-3 gap-2">
-                      {TIMELINES.map((item) => {
-                        const active = timeline === item;
-                        return (
-                          <motion.button
-                            key={item}
-                            type="button"
-                            whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                            onClick={() => {
-                              setTimeline(item);
-                              setActiveBranch(3);
-                            }}
-                            aria-pressed={active}
-                            className={`flex-1 min-w-fit whitespace-nowrap rounded-xl border px-3 py-2 font-mono text-[11px] font-semibold transition cursor-pointer touch-manipulation ${
-                              active
-                                ? "border-[#7A121D] bg-[#7A121D]/12 text-[#7A121D]"
-                                : "border-[#1A1414]/10 bg-[#ECE9E2]/55 text-[#5A504B] hover:border-[#1A1414]/30"
-                            }`}
-                          >
-                            {item}
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  </TreeBranchNode>
-
-                  {/* Branch 03: Identity Roots */}
-                  <TreeBranchNode
-                    stepCode="BRANCH 03"
-                    label="Your Roots (Name & Email)"
-                    complete={identityComplete}
-                    active={activeBranch === 3}
-                    reduced={prefersReduced}
-                    index={2}
                   >
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
@@ -566,10 +582,10 @@ export function ContactView() {
                             type="text"
                             required
                             value={name}
-                            onFocus={() => setActiveBranch(3)}
+                            onFocus={() => setActiveBranch(1)}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Your name"
-                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                           />
                         </div>
                       </div>
@@ -588,24 +604,24 @@ export function ContactView() {
                             type="email"
                             required
                             value={email}
-                            onFocus={() => setActiveBranch(3)}
+                            onFocus={() => setActiveBranch(1)}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="you@example.com"
-                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                           />
                         </div>
                       </div>
                     </div>
                   </TreeBranchNode>
 
-                  {/* Branch 04: Message Leaf & Terminal Dispatch */}
+                  {/* Branch 02: Subject, Message & Send */}
                   <TreeBranchNode
-                    stepCode="BRANCH 04"
-                    label="Project Brief & Send"
-                    complete={briefComplete}
-                    active={activeBranch === 4}
+                    stepCode="02"
+                    label="Your Message"
+                    complete={messageComplete}
+                    active={activeBranch === 2}
                     reduced={prefersReduced}
-                    index={3}
+                    index={1}
                   >
                     <div className="space-y-4">
                       <div>
@@ -621,10 +637,10 @@ export function ContactView() {
                           type="text"
                           required
                           value={subject}
-                          onFocus={() => setActiveBranch(4)}
+                          onFocus={() => setActiveBranch(2)}
                           onChange={(e) => setSubject(e.target.value)}
                           placeholder="Collaboration, Nexora, HireCue, or a freelance build..."
-                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                         />
                       </div>
 
@@ -647,10 +663,10 @@ export function ContactView() {
                           rows={4}
                           required
                           value={message}
-                          onFocus={() => setActiveBranch(4)}
+                          onFocus={() => setActiveBranch(2)}
                           onChange={(e) => setMessage(e.target.value)}
-                          placeholder="Share your idea, goals, or how we can build together..."
-                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          placeholder="Tell me what you're building or how we can work together..."
+                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                         />
                       </div>
 
@@ -687,13 +703,13 @@ export function ContactView() {
                           className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-colors hover:bg-[#580B13] disabled:opacity-60 cursor-pointer touch-manipulation"
                         >
                           <Send className="h-3.5 w-3.5" />
-                          {submitting ? "Dispatching..." : "Send Inquiry"}
+                          {submitting ? "Sending..." : "Send Message"}
                         </motion.button>
 
                         <div className="flex items-center gap-3">
                           <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#1A1414]/10 bg-[#ECE9E2] px-2.5 py-1 font-mono text-[10px] text-[#5A504B]">
                             <Sparkles className="h-3 w-3 text-[#7A121D]" />
-                            Resend API Ready
+                            Resend
                           </span>
                           <a
                             href={mailtoHref}
