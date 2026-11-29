@@ -1,16 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Check,
+  CheckCircle2,
   Copy,
-  GitBranch,
   Mail,
   MessageSquare,
   Send,
-  Sparkles,
   User as UserIcon,
 } from "lucide-react";
 import { PORTFOLIO_IDENTITY, SOCIAL_LINKS } from "@/data/portfolio";
@@ -21,7 +22,6 @@ import {
   XIcon,
 } from "./BrandIcons";
 import { InstagramTreeButton } from "./InstagramTreeButton";
-import { VelvetShaderLens } from "./VelvetShaderLens";
 
 const PRIMARY_SOCIALS = SOCIAL_LINKS.filter((s) => s.platform !== "Instagram");
 
@@ -38,99 +38,18 @@ function SocialIcon({
   return <XIcon className={className} />;
 }
 
-function TreeBranchNode({
-  stepCode,
-  label,
-  complete,
-  active,
-  reduced,
-  index,
-  children,
-}: {
-  stepCode: string;
-  label: string;
-  complete: boolean;
-  active: boolean;
-  reduced: boolean;
-  index: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, x: -12 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.35, delay: index * 0.08 }}
-      className="relative"
-    >
-      {/* Curved SVG Twig Connecting Trunk to Branch Leaf */}
-      <svg
-        viewBox="0 0 44 36"
-        fill="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[22px] sm:-left-[34px] top-4 h-7 w-7 sm:h-9 sm:w-9"
-      >
-        <motion.path
-          d="M 2 2 C 2 24, 18 28, 42 28"
-          stroke={complete || active ? "#7A121D" : "rgba(26,20,20,0.22)"}
-          strokeWidth={complete || active ? "2.4" : "1.8"}
-          strokeLinecap="round"
-          initial={reduced ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.55, delay: 0.08 * index }}
-        />
-      </svg>
-
-      {/* Junction Bud Circle directly on Vertical Trunk */}
-      <span
-        aria-hidden="true"
-        className={`absolute -left-[26px] sm:-left-[38px] top-3.5 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 ${
-          complete
-            ? "border-[#15803D] bg-[#15803D] text-white shadow-[0_0_0_4px_rgba(21,128,61,0.14)]"
-            : active
-              ? "border-[#7A121D] bg-[#7A121D] text-white shadow-[0_0_0_4px_rgba(122,18,29,0.14)]"
-              : "border-[#1A1414]/25 bg-[#F7F5F0]"
-        }`}
-      >
-        {complete && <Check className="h-2.5 w-2.5 stroke-[3]" />}
-      </span>
-
-      {/* Fully Transparent Warm-Glass Branch Leaf so Velvet Shader Lens shines cleanly underneath */}
-      <div
-        className={`rounded-2xl border p-4 sm:p-5 bg-transparent backdrop-blur-[1px] transition-all duration-300 ${
-          active
-            ? "border-[#7A1226]/75 shadow-[0_14px_34px_rgba(92,14,28,0.10)]"
-            : complete
-              ? "border-[#15803D]/45"
-              : "border-[#1A1414]/16 hover:border-[#7A1226]/45"
-        }`}
-      >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A121D]">
-            <span className="rounded bg-[#ECE9E2] px-1.5 py-0.5 text-[#7A121D]">
-              {stepCode}
-            </span>
-            {label}
-          </span>
-          <span
-            className={`font-mono text-[9px] font-semibold uppercase tracking-wider ${
-              complete ? "text-[#15803D]" : "text-[#5A504B]/70"
-            }`}
-          >
-            {complete ? "● Connected" : "Required"}
-          </span>
-        </div>
-        {children}
-      </div>
-    </motion.div>
-  );
-}
+const CAROUSEL_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir >= 0 ? 48 : -48 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir >= 0 ? -48 : 48 }),
+};
 
 export function ContactView() {
   const prefersReduced = Boolean(useReducedMotion());
   const [copied, setCopied] = useState(false);
 
-  const [activeBranch, setActiveBranch] = useState<1 | 2>(1);
+  const [slide, setSlide] = useState<0 | 1 | 2>(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -141,26 +60,31 @@ export function ContactView() {
     text: string;
   }>({ type: "idle", text: "" });
 
-  // Cursor-scoped Velvet Shader Lens reveal strictly inside the Contact Form area
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const pointerPosRef = useRef<{ x: number; y: number }>({ x: 220, y: 220 });
-  const [lensActive, setLensActive] = useState(false);
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const handleLiquidMove = (e: React.PointerEvent<HTMLFormElement>) => {
-    if (prefersReduced || !formRef.current) return;
-    const rect = formRef.current.getBoundingClientRect();
-    pointerPosRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    };
-    if (!lensActive) setLensActive(true);
+  const goToSlide = (nextSlide: 0 | 1 | 2) => {
+    setDirection(nextSlide >= slide ? 1 : -1);
+    setSlide(nextSlide);
   };
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const detailsComplete = Boolean(name.trim() && emailValid);
-  const messageComplete = Boolean(subject.trim() && message.trim());
-  const completedCount = (detailsComplete ? 1 : 0) + (messageComplete ? 1 : 0);
-  const progressPct = completedCount === 0 ? 18 : completedCount === 1 ? 54 : 100;
+  const handleNextStep = () => {
+    setStatus({ type: "idle", text: "" });
+    if (!name.trim() || !email.trim()) {
+      setStatus({
+        type: "error",
+        text: "Please enter your name and email address to continue.",
+      });
+      return;
+    }
+    if (!emailRegex.test(email.trim())) {
+      setStatus({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
+      return;
+    }
+    goToSlide(1);
+  };
 
   const copyEmail = async () => {
     try {
@@ -222,6 +146,7 @@ export function ContactView() {
         setEmail("");
         setSubject("");
         setMessage("");
+        goToSlide(2);
       } else if (data.code === "EMAIL_NOT_CONFIGURED") {
         setStatus({
           type: "unconfigured",
@@ -415,228 +340,345 @@ export function ContactView() {
 
             <div className="lg:col-span-7">
               <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                onPointerEnter={handleLiquidMove}
-                onPointerMove={handleLiquidMove}
-                onPointerLeave={() => setLensActive(false)}
+                onSubmit={(e) => {
+                  if (slide === 0) {
+                    e.preventDefault();
+                    handleNextStep();
+                    return;
+                  }
+                  handleSubmit(e);
+                }}
                 noValidate
-                aria-label="Simple Animated Inquiry Tree Form"
-                className="relative overflow-hidden rounded-3xl border border-[#7A1226]/25 bg-transparent p-4 sm:p-6 shadow-sm"
+                aria-label="Contact Carousel Form"
+                className="overflow-hidden rounded-3xl border border-[#1A1414]/15 bg-[#F7F5F0] shadow-md"
               >
-                {/* Scoped Velvet WebGL Shader Lens Reveal strictly inside the Contact Form area */}
-                <VelvetShaderLens
-                  active={lensActive}
-                  pointerRef={pointerPosRef}
-                />
-
-                {/* Root Header Node */}
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#4A0817] via-[#6D0F24] to-[#4A0817] px-5 py-4 text-[#F7F5F0] shadow-md border border-[#9B1C38]/40">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECE9E2] text-[#4A0817]">
-                      <GitBranch className="h-4 w-4" />
-                    </span>
+                {/* Clean Rich Dark Red Header with Interactive Carousel Step Tabs */}
+                <div className="relative bg-rich-crimson px-6 py-4 text-[#F7F5F0]">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-heading text-sm sm:text-base font-bold leading-tight">
+                      <p className="font-heading text-base font-bold leading-tight">
                         Send a Message
                       </p>
                       <p className="truncate font-mono text-[10px] text-[#E3DFD6]/80">
-                        Direct to {PORTFOLIO_IDENTITY.email} via Resend
+                        {PORTFOLIO_IDENTITY.email}
                       </p>
                     </div>
+
+                    {slide !== 2 && (
+                      <div
+                        role="tablist"
+                        aria-label="Form steps"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#3E080E]/85 p-1"
+                      >
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={slide === 0}
+                          onClick={() => {
+                            setStatus({ type: "idle", text: "" });
+                            goToSlide(0);
+                          }}
+                          className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition cursor-pointer ${
+                            slide === 0
+                              ? "bg-[#ECE9E2] text-[#5C0E16]"
+                              : "text-[#E3DFD6]/85 hover:text-white"
+                          }`}
+                        >
+                          01 Details
+                        </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={slide === 1}
+                          onClick={() => {
+                            if (slide === 0) {
+                              handleNextStep();
+                            } else {
+                              goToSlide(1);
+                            }
+                          }}
+                          className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition cursor-pointer ${
+                            slide === 1
+                              ? "bg-[#ECE9E2] text-[#5C0E16]"
+                              : "text-[#E3DFD6]/85 hover:text-white"
+                          }`}
+                        >
+                          02 Message
+                        </button>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold text-amber-200">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E] animate-pulse" />
-                    <span>{completedCount} / 2 Branches</span>
+                  {/* Horizontal Carousel Progress Bar */}
+                  <div className="mt-3.5 h-1 w-full overflow-hidden rounded-full bg-white/15">
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        width: slide === 0 ? "50%" : "100%",
+                      }}
+                      transition={
+                        prefersReduced
+                          ? { duration: 0.1 }
+                          : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+                      }
+                      className={`h-full rounded-full ${
+                        slide === 2 ? "bg-[#22C55E]" : "bg-[#ECE9E2]"
+                      }`}
+                    />
                   </div>
                 </div>
 
-                {/* Simple 2-Branch Vertical Animated Tree */}
-                <div className="relative z-10 pl-8 sm:pl-12 pt-6 space-y-5">
-                  {/* Trunk Track */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute left-[13px] sm:left-[17px] top-0 bottom-7 w-[2px] rounded-full bg-[#1A1414]/15"
-                  />
+                {/* Horizontal Carousel Slides Container */}
+                <div className="overflow-hidden p-6 sm:p-8">
+                  <AnimatePresence mode="wait" custom={direction} initial={false}>
+                    {slide === 0 ? (
+                      <motion.div
+                        key="carousel-slide-details"
+                        custom={direction}
+                        variants={CAROUSEL_VARIANTS}
+                        initial={prefersReduced ? false : "enter"}
+                        animate="center"
+                        exit={prefersReduced ? undefined : "exit"}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="space-y-5"
+                      >
+                        <div>
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7A121D]">
+                            Step 01 · Your Details
+                          </p>
+                          <p className="mt-1 text-sm text-[#5A504B]">
+                            Enter your name and email so I can reply directly to you.
+                          </p>
+                        </div>
 
-                  {/* Animated Growing Velvet Trunk */}
-                  <motion.div
-                    aria-hidden="true"
-                    initial={false}
-                    animate={{ height: `${progressPct}%` }}
-                    transition={
-                      prefersReduced
-                        ? { duration: 0.1 }
-                        : { type: "spring", stiffness: 160, damping: 24 }
-                    }
-                    className="absolute left-[13px] sm:left-[17px] top-0 max-h-[calc(100%-1.75rem)] w-[2.5px] rounded-full bg-gradient-to-b from-[#580B1C] via-[#8E1630] to-[#15803D]"
-                  />
+                        <div className="space-y-4">
+                          <div>
+                            <label
+                              htmlFor="contact-name"
+                              className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
+                            >
+                              Name
+                            </label>
+                            <div className="relative mt-2">
+                              <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                              <input
+                                id="contact-name"
+                                name="name"
+                                type="text"
+                                required
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                placeholder="Your name"
+                                className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/60 py-3 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                              />
+                            </div>
+                          </div>
 
-                  {/* Branch 01: Name & Email (Transparent Inputs) */}
-                  <TreeBranchNode
-                    stepCode="01"
-                    label="Your Details"
-                    complete={detailsComplete}
-                    active={activeBranch === 1}
-                    reduced={prefersReduced}
-                    index={0}
-                  >
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="contact-name"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
-                        >
-                          Name
-                        </label>
-                        <div className="relative mt-1.5">
-                          <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A1226]/80" />
+                          <div>
+                            <label
+                              htmlFor="contact-email"
+                              className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
+                            >
+                              Email
+                            </label>
+                            <div className="relative mt-2">
+                              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                              <input
+                                id="contact-email"
+                                name="email"
+                                type="email"
+                                required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="you@example.com"
+                                className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/60 py-3 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        {status.type === "error" && (
+                          <div
+                            role="status"
+                            className="rounded-xl border border-red-600/35 bg-red-50 p-3.5 text-xs sm:text-sm text-red-900"
+                          >
+                            {status.text}
+                          </div>
+                        )}
+
+                        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1A1414]/10 pt-5">
+                          <div className="flex items-center gap-1.5" aria-hidden="true">
+                            <span className="h-2 w-6 rounded-full bg-[#7A121D]" />
+                            <span className="h-2 w-2 rounded-full bg-[#1A1414]/20" />
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={handleNextStep}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition hover:bg-[#580B13] cursor-pointer touch-manipulation"
+                          >
+                            <span>Next: Message</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    ) : slide === 1 ? (
+                      <motion.div
+                        key="carousel-slide-message"
+                        custom={direction}
+                        variants={CAROUSEL_VARIANTS}
+                        initial={prefersReduced ? false : "enter"}
+                        animate="center"
+                        exit={prefersReduced ? undefined : "exit"}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="space-y-4"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1A1414]/10 bg-[#ECE9E2]/65 px-3.5 py-2.5 text-xs">
+                          <span className="truncate font-mono text-[#433B37]">
+                            From: <strong className="text-[#1A1414]">{name}</strong> ({email})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setStatus({ type: "idle", text: "" });
+                              goToSlide(0);
+                            }}
+                            className="font-mono text-[11px] font-semibold text-[#7A121D] hover:underline cursor-pointer"
+                          >
+                            Edit
+                          </button>
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="contact-subject"
+                            className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
+                          >
+                            Subject
+                          </label>
                           <input
-                            id="contact-name"
-                            name="name"
+                            id="contact-subject"
+                            name="subject"
                             type="text"
                             required
-                            value={name}
-                            onFocus={() => setActiveBranch(1)}
-                            onChange={(e) => setName(e.target.value)}
-                            placeholder="Your name"
-                            className="w-full rounded-xl border border-[#1A1414]/22 bg-transparent py-2.5 pl-10 pr-4 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
+                            value={subject}
+                            onChange={(e) => setSubject(e.target.value)}
+                            placeholder="Collaboration, Nexora, HireCue, or a project..."
+                            className="mt-2 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/60 px-4 py-3 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                           />
                         </div>
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="contact-email"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
-                        >
-                          Email
-                        </label>
-                        <div className="relative mt-1.5">
-                          <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A1226]/80" />
-                          <input
-                            id="contact-email"
-                            name="email"
-                            type="email"
+
+                        <div>
+                          <div className="flex items-center justify-between">
+                            <label
+                              htmlFor="contact-message"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
+                            >
+                              <MessageSquare className="h-3.5 w-3.5 text-[#7A121D]" />
+                              Message
+                            </label>
+                            <span className="font-mono text-[10px] text-[#5A504B]/70">
+                              {message.length} chars
+                            </span>
+                          </div>
+                          <textarea
+                            id="contact-message"
+                            name="message"
+                            rows={4}
                             required
-                            value={email}
-                            onFocus={() => setActiveBranch(1)}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="you@example.com"
-                            className="w-full rounded-xl border border-[#1A1414]/22 bg-transparent py-2.5 pl-10 pr-4 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
+                            placeholder="Tell me what you're building or how we can work together..."
+                            className="mt-2 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/60 px-4 py-3 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                           />
                         </div>
-                      </div>
-                    </div>
-                  </TreeBranchNode>
 
-                  {/* Branch 02: Subject, Message & Send (Transparent Inputs) */}
-                  <TreeBranchNode
-                    stepCode="02"
-                    label="Your Message"
-                    complete={messageComplete}
-                    active={activeBranch === 2}
-                    reduced={prefersReduced}
-                    index={1}
-                  >
-                    <div className="space-y-4">
-                      <div>
-                        <label
-                          htmlFor="contact-subject"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
-                        >
-                          Subject
-                        </label>
-                        <input
-                          id="contact-subject"
-                          name="subject"
-                          type="text"
-                          required
-                          value={subject}
-                          onFocus={() => setActiveBranch(2)}
-                          onChange={(e) => setSubject(e.target.value)}
-                          placeholder="Collaboration, Nexora, HireCue, or a freelance build..."
-                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/22 bg-transparent px-4 py-2.5 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
-                        />
-                      </div>
-
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <label
-                            htmlFor="contact-message"
-                            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
+                        {status.type !== "idle" && (
+                          <div
+                            role="status"
+                            className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
+                              status.type === "unconfigured"
+                                ? "border-[#7A121D]/30 bg-[#7A121D]/10 text-[#580B13]"
+                                : "border-red-600/35 bg-red-50 text-red-900"
+                            }`}
                           >
-                            <MessageSquare className="h-3.5 w-3.5 text-[#7A1226]" />
-                            Message
-                          </label>
-                          <span className="font-mono text-[10px] text-[#433B37]/80">
-                            {message.length} chars
-                          </span>
-                        </div>
-                        <textarea
-                          id="contact-message"
-                          name="message"
-                          rows={4}
-                          required
-                          value={message}
-                          onFocus={() => setActiveBranch(2)}
-                          onChange={(e) => setMessage(e.target.value)}
-                          placeholder="Tell me what you're building or how we can work together..."
-                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/22 bg-transparent px-4 py-2.5 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
-                        />
-                      </div>
+                            <p>{status.text}</p>
+                            {status.type === "unconfigured" && (
+                              <a
+                                href={mailtoHref}
+                                className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7A121D] underline underline-offset-4"
+                              >
+                                Send directly via your email client{" "}
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            )}
+                          </div>
+                        )}
 
-                      {status.type !== "idle" && (
-                        <div
-                          role="status"
-                          className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
-                            status.type === "success"
-                              ? "border-[#15803D]/35 bg-[#DCFCE7]/90 text-[#14532D]"
-                              : status.type === "unconfigured"
-                                ? "border-[#7A1226]/35 bg-[#F7F5F0]/80 text-[#4A0817]"
-                                : "border-red-600/35 bg-red-50/90 text-red-900"
-                          }`}
-                        >
-                          <p>{status.text}</p>
-                          {status.type === "unconfigured" && (
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1A1414]/10 pt-5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setStatus({ type: "idle", text: "" });
+                              goToSlide(0);
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#1A1414]/15 bg-[#ECE9E2] px-4 py-2.5 text-xs font-semibold text-[#1A1414] transition hover:border-[#7A121D] hover:text-[#7A121D] cursor-pointer touch-manipulation"
+                          >
+                            <ArrowLeft className="h-3.5 w-3.5" />
+                            Back
+                          </button>
+
+                          <div className="flex flex-wrap items-center gap-3">
                             <a
                               href={mailtoHref}
-                              className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7A1226] underline underline-offset-4"
+                              className="hidden sm:inline font-mono text-xs font-medium text-[#5A504B] hover:text-[#7A121D]"
                             >
-                              Send directly via your email client{" "}
-                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              Mail client ↗
                             </a>
-                          )}
+                            <button
+                              type="submit"
+                              disabled={submitting}
+                              className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition hover:bg-[#580B13] disabled:opacity-60 cursor-pointer touch-manipulation"
+                            >
+                              <Send className="h-3.5 w-3.5" />
+                              {submitting ? "Sending..." : "Send Message"}
+                            </button>
+                          </div>
                         </div>
-                      )}
-
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1A1414]/15 pt-4">
-                        <motion.button
-                          type="submit"
-                          disabled={submitting}
-                          whileHover={prefersReduced ? undefined : { scale: 1.02 }}
-                          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#580B1C] to-[#7A1226] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition hover:from-[#4A0817] hover:to-[#660F22] disabled:opacity-60 cursor-pointer touch-manipulation"
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="carousel-slide-sent"
+                        custom={direction}
+                        variants={CAROUSEL_VARIANTS}
+                        initial={prefersReduced ? false : "enter"}
+                        animate="center"
+                        exit={prefersReduced ? undefined : "exit"}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="py-8 text-center space-y-4"
+                      >
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#DCFCE7] text-[#15803D]">
+                          <CheckCircle2 className="h-6 w-6" />
+                        </div>
+                        <h3 className="font-heading text-2xl font-bold text-[#1A1414]">
+                          Message Sent
+                        </h3>
+                        <p className="mx-auto max-w-md text-sm text-[#5A504B]">
+                          {status.text}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setStatus({ type: "idle", text: "" });
+                            goToSlide(0);
+                          }}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] transition hover:bg-[#580B13] cursor-pointer"
                         >
-                          <Send className="h-3.5 w-3.5" />
-                          {submitting ? "Sending..." : "Send Message"}
-                        </motion.button>
-
-                        <div className="flex items-center gap-3">
-                          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#1A1414]/15 bg-transparent px-2.5 py-1 font-mono text-[10px] text-[#433B37]">
-                            <Sparkles className="h-3 w-3 text-[#7A1226]" />
-                            Resend
-                          </span>
-                          <a
-                            href={mailtoHref}
-                            className="font-mono text-xs font-medium text-[#1A1414]/80 hover:text-[#7A1226]"
-                          >
-                            Or open mail client ↗
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </TreeBranchNode>
+                          Send Another Message
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </form>
             </div>
