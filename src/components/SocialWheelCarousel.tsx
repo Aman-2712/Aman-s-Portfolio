@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SOCIAL_LINKS, SocialLinkItem } from "@/data/portfolio";
 import {
   GitHubIcon,
@@ -53,7 +53,7 @@ function getWheelGeometry(stageWidth: number): WheelGeometry {
   if (stageWidth < 520) {
     return {
       width: stageWidth,
-      stageHeight: 348,
+      stageHeight: 332,
       radius: Math.round(Math.max(250, stageWidth * 0.78)),
       angleStepDeg: stageWidth < 360 ? 25 : 27,
       apexY: 54,
@@ -63,7 +63,7 @@ function getWheelGeometry(stageWidth: number): WheelGeometry {
   if (stageWidth < 960) {
     return {
       width: stageWidth,
-      stageHeight: 368,
+      stageHeight: 356,
       radius: Math.round(stageWidth * 0.78),
       angleStepDeg: 18,
       apexY: 64,
@@ -72,7 +72,7 @@ function getWheelGeometry(stageWidth: number): WheelGeometry {
   }
   return {
     width: stageWidth,
-    stageHeight: 390,
+    stageHeight: 378,
     radius: Math.round(stageWidth * 0.78),
     angleStepDeg: 16.5,
     apexY: 70,
@@ -117,7 +117,7 @@ function WheelOrb({
   );
   const opacity = useTransform(
     delta,
-    [-2.65, -2.0, -1, 0, 1, 2.0, 2.65],
+    [-2.55, -2.0, -1, 0, 1, 2.0, 2.55],
     [0, 0.68, 0.92, 1, 0.92, 0.68, 0]
   );
   const zIndex = useTransform(delta, (d) =>
@@ -127,36 +127,53 @@ function WheelOrb({
     Math.abs(d) > 2.25 ? "none" : "auto"
   );
 
-  const sharedStyle = {
-    left: "50%",
-    top: 0,
-    width: orbSize,
-    height: orbSize,
-    marginLeft: -orbSize / 2,
-    marginTop: -orbSize / 2,
-    x,
-    y,
-    scale,
-    opacity,
-    zIndex,
-    pointerEvents,
-  } as const;
-
-  const orbSurface = (
-    <>
-      {isActive && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-3 rounded-full bg-amber-300/20 blur-xl"
-        />
-      )}
-
-      {/* Clean Architectural Medallion — No dark/night backdrop */}
+  return (
+    <motion.a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={
+        isActive
+          ? `Open ${item.label} (${item.handle}) in new tab`
+          : `Roll ${item.label} (${item.handle}) to top`
+      }
+      title={
+        isActive
+          ? `Open ${item.label} (${item.handle})`
+          : `Roll ${item.label} to top`
+      }
+      onClick={(e) => {
+        if (shouldSuppressClick()) {
+          e.preventDefault();
+          return;
+        }
+        if (!isActive) {
+          e.preventDefault();
+          onSelect(index);
+        }
+      }}
+      style={{
+        left: "50%",
+        top: 0,
+        width: orbSize,
+        height: orbSize,
+        marginLeft: -orbSize / 2,
+        marginTop: -orbSize / 2,
+        x,
+        y,
+        scale,
+        opacity,
+        zIndex,
+        pointerEvents,
+      }}
+      className="group absolute rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 touch-manipulation select-none"
+    >
+      {/* Clean Architectural Medallion — zero unclipped blur seams */}
       <span
         className={`relative flex h-full w-full items-center justify-center rounded-full transition-all duration-300 ${
           isActive
-            ? "border-2 border-amber-300 bg-[#F7F5F0] text-[#7A121D] shadow-[0_20px_50px_rgba(22,2,6,0.48),0_0_0_7px_rgba(252,211,77,0.16)] group-hover:scale-105 group-hover:bg-white"
-            : "border border-[#F7F5F0]/35 bg-[#F7F5F0]/12 text-[#F7F5F0] backdrop-blur-md shadow-[0_12px_30px_rgba(22,2,6,0.3)] ring-1 ring-inset ring-white/15 group-hover:border-[#F7F5F0] group-hover:bg-[#F7F5F0] group-hover:text-[#7A121D]"
+            ? "border-2 border-amber-300 bg-[#F7F5F0] text-[#7A121D] shadow-[0_18px_46px_rgba(18,2,5,0.48),0_0_28px_rgba(252,211,77,0.22),0_0_0_6px_rgba(252,211,77,0.14)] group-hover:scale-105 group-hover:bg-white"
+            : "border border-[#F7F5F0]/35 bg-[#F7F5F0]/12 text-[#F7F5F0] backdrop-blur-md shadow-[0_12px_30px_rgba(18,2,5,0.3)] ring-1 ring-inset ring-white/15 group-hover:border-[#F7F5F0] group-hover:bg-[#F7F5F0] group-hover:text-[#7A121D]"
         }`}
       >
         <span
@@ -177,49 +194,18 @@ function WheelOrb({
           }`}
         />
 
-        {isActive && (
-          <span
-            aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-amber-200 bg-[#7A121D] text-amber-200 shadow-sm transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          >
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        )}
+        <span
+          aria-hidden="true"
+          className={`absolute -top-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-amber-200 bg-[#7A121D] text-amber-200 shadow-sm transition-all duration-200 ${
+            isActive
+              ? "scale-100 opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              : "scale-75 opacity-0"
+          }`}
+        >
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </span>
       </span>
-    </>
-  );
-
-  if (isActive) {
-    return (
-      <motion.a
-        href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(e) => {
-          if (shouldSuppressClick()) e.preventDefault();
-        }}
-        title={`Open ${item.label} (${item.handle})`}
-        aria-label={`Open ${item.label} (${item.handle}) in new tab`}
-        style={sharedStyle}
-        className="group absolute rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 touch-manipulation select-none"
-      >
-        {orbSurface}
-      </motion.a>
-    );
-  }
-
-  return (
-    <motion.button
-      type="button"
-      onClick={() => onSelect(index)}
-      title={`Roll ${item.label} to top`}
-      aria-label={`Roll ${item.label} (${item.handle}) to top`}
-      aria-pressed={false}
-      style={sharedStyle}
-      className="group absolute rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 touch-manipulation select-none"
-    >
-      {orbSurface}
-    </motion.button>
+    </motion.a>
   );
 }
 
@@ -230,6 +216,7 @@ export function SocialWheelCarousel() {
   const [activeIdx, setActiveIdx] = useState(0);
 
   const virtualIdxRef = useRef(0);
+  const animControlRef = useRef<{ stop: () => void } | null>(null);
   const wheelPos = useMotionValue(0);
   const suppressClickRef = useRef(false);
   const dragStateRef = useRef<{
@@ -263,16 +250,17 @@ export function SocialWheelCarousel() {
   }, []);
 
   const animateWheelTo = (targetVirtual: number) => {
+    animControlRef.current?.stop();
     virtualIdxRef.current = targetVirtual;
     const normalized = ((targetVirtual % TOTAL) + TOTAL) % TOTAL;
     setActiveIdx(normalized);
 
-    animate(
+    animControlRef.current = animate(
       wheelPos,
       targetVirtual,
       prefersReduced
         ? { duration: 0.08 }
-        : { type: "spring", stiffness: 210, damping: 24, mass: 0.85 }
+        : { type: "spring", stiffness: 205, damping: 24, mass: 0.85 }
     );
   };
 
@@ -284,10 +272,8 @@ export function SocialWheelCarousel() {
     animateWheelTo(virtualIdxRef.current + delta);
   };
 
-  const stepPrev = () => animateWheelTo(virtualIdxRef.current - 1);
-  const stepNext = () => animateWheelTo(virtualIdxRef.current + 1);
-
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    animControlRef.current?.stop();
     dragStateRef.current = {
       active: true,
       pointerId: e.pointerId,
@@ -333,7 +319,7 @@ export function SocialWheelCarousel() {
       aria-label="Circular Social Media Wheel Carousel"
       className="mt-10 sm:mt-14 w-full"
     >
-      {/* Full-Screen Unboxed Clipped Big-Wheel Arc Stage */}
+      {/* Seamless Edge-to-Edge Circular Wheel Canvas (no inner clipping boxes) */}
       <div
         ref={stageRef}
         onPointerDown={handlePointerDown}
@@ -343,10 +329,10 @@ export function SocialWheelCarousel() {
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
             e.preventDefault();
-            stepPrev();
+            animateWheelTo(virtualIdxRef.current - 1);
           } else if (e.key === "ArrowRight") {
             e.preventDefault();
-            stepNext();
+            animateWheelTo(virtualIdxRef.current + 1);
           }
         }}
         tabIndex={0}
@@ -354,18 +340,12 @@ export function SocialWheelCarousel() {
         aria-roledescription="circular wheel carousel"
         aria-label="Full-screen circular social media wheel. Click any side icon to roll it to the top, or click the active top icon to open that profile."
         style={{ height: geometry.stageHeight }}
-        className="relative w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 cursor-grab active:cursor-grabbing select-none"
+        className="relative w-full overflow-visible focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 cursor-grab active:cursor-grabbing select-none"
       >
-        {/* Localized Warm Halo Behind Top-Center Chosen Orb (No hard edge clipping) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[20px] left-1/2 -translate-x-1/2 h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-amber-300/20 blur-2xl"
-        />
-
         {/* Full-Bleed Giant Circular Wheel SVG Arcs */}
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
           fill="none"
         >
           <circle
@@ -385,7 +365,7 @@ export function SocialWheelCarousel() {
           />
         </svg>
 
-        {/* Rolling Premium Medallions on the Full-Screen Wheel */}
+        {/* Rolling Persistent Medallions on the Full-Screen Wheel */}
         {SOCIAL_LINKS.map((item, idx) => (
           <WheelOrb
             key={`arc-orb-${item.id}`}
@@ -399,8 +379,8 @@ export function SocialWheelCarousel() {
           />
         ))}
 
-        {/* Clean Unboxed Active Channel Info Directly Beneath the Top Icon */}
-        <div className="pointer-events-none absolute inset-x-4 top-[134px] sm:top-[152px] z-20 flex flex-col items-center text-center">
+        {/* Clean Centered Channel Title, Clickable Handle & Description */}
+        <div className="pointer-events-none absolute inset-x-4 top-[134px] sm:top-[154px] z-20 flex flex-col items-center text-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={`label-${activeItem.id}`}
@@ -433,51 +413,9 @@ export function SocialWheelCarousel() {
               <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#E3DFD6]/85">
                 {activeItem.description}
               </p>
-
-              <span className="mt-2 font-mono text-[11px] text-[#E3DFD6]/60 tabular-nums">
-                {activeIdx + 1} / {TOTAL}
-              </span>
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
-
-      {/* Minimal Floating Wheel Controls (No Outer Box, No Visit Profile Button) */}
-      <div className="mt-1 flex items-center justify-center gap-2 px-4">
-        <button
-          type="button"
-          onClick={stepPrev}
-          aria-label="Rotate wheel to previous social account"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F5F0]/25 bg-white/8 text-[#F7F5F0] transition hover:border-amber-300 hover:bg-[#F7F5F0] hover:text-[#7A121D] cursor-pointer touch-manipulation"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-
-        <div className="flex items-center gap-1.5 px-2">
-          {SOCIAL_LINKS.map((item, idx) => (
-            <button
-              key={`dot-${item.id}`}
-              type="button"
-              onClick={() => rotateTo(idx)}
-              aria-label={`Jump to ${item.label}`}
-              aria-current={idx === activeIdx ? "true" : undefined}
-              className={`h-2 rounded-full transition-all cursor-pointer touch-manipulation ${
-                idx === activeIdx
-                  ? "w-7 bg-amber-300"
-                  : "w-2 bg-[#F7F5F0]/35 hover:bg-[#F7F5F0]/75"
-              }`}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={stepNext}
-          aria-label="Rotate wheel to next social account"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F7F5F0]/25 bg-white/8 text-[#F7F5F0] transition hover:border-amber-300 hover:bg-[#F7F5F0] hover:text-[#7A121D] cursor-pointer touch-manipulation"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </button>
       </div>
     </div>
   );

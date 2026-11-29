@@ -179,8 +179,8 @@ export function ContactView() {
 
   return (
     <>
-      {/* Band 1: Online Presence — Full-Bleed Rich Dark Red Gradient Background + Full-Screen Circular Wheel */}
-      <section className="relative overflow-x-clip border-b border-white/10 bg-rich-crimson pt-20 pb-14 sm:pt-28 sm:pb-20 text-[#F7F5F0]">
+      {/* Band 1: Online Presence — Full-Bleed Rich Dark Red Gradient Background + Seamless Circular Wheel */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-rich-crimson pt-20 pb-10 sm:pt-28 sm:pb-14 text-[#F7F5F0]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl xl:max-w-2xl">
