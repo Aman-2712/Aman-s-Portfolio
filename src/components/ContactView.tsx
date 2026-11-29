@@ -157,12 +157,12 @@ export function ContactView() {
       {/* Band 1: Online Presence — Plain Rich Dark Red Gradient Background + Light Warm Grey Cards */}
       <section className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#F7F5F0]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-xl xl:max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
                 08 · Online Presence
               </p>
-              <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#F7F5F0]">
+              <h1 className="mt-3 font-heading text-3xl min-[380px]:text-4xl sm:text-5xl font-bold tracking-tight text-[#F7F5F0]">
                 Find Me Around{" "}
                 <span className="text-[#ECE9E2] underline decoration-amber-300/60 underline-offset-8">
                   The Internet.
@@ -176,7 +176,7 @@ export function ContactView() {
 
             <div
               aria-label="Quick Social Icon Dock"
-              className="flex flex-wrap items-center gap-2.5"
+              className="flex shrink-0 flex-nowrap items-center gap-2 sm:gap-2.5"
             >
               {PRIMARY_SOCIALS.map((item) => (
                 <a
@@ -384,7 +384,7 @@ export function ContactView() {
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
                       2 · Timeline Scope
                     </p>
-                    <div className="mt-2.5 grid grid-cols-3 gap-2">
+                    <div className="mt-2.5 flex flex-wrap min-[440px]:grid min-[440px]:grid-cols-3 gap-2">
                       {TIMELINES.map((item) => {
                         const active = timeline === item;
                         return (
@@ -393,7 +393,7 @@ export function ContactView() {
                             type="button"
                             onClick={() => setTimeline(item)}
                             aria-pressed={active}
-                            className={`rounded-xl border px-3 py-2 font-mono text-[11px] font-semibold transition cursor-pointer touch-manipulation ${
+                            className={`flex-1 min-w-fit whitespace-nowrap rounded-xl border px-3 py-2 font-mono text-[11px] font-semibold transition cursor-pointer touch-manipulation ${
                               active
                                 ? "border-[#7A121D] bg-[#7A121D]/12 text-[#7A121D]"
                                 : "border-[#1A1414]/10 bg-[#ECE9E2]/55 text-[#5A504B] hover:border-[#1A1414]/30"

@@ -56,7 +56,7 @@ export function HomeView() {
                 {PORTFOLIO_IDENTITY.heroLabel}
               </p>
 
-              <h1 className="mt-4 font-heading text-4xl sm:text-6xl lg:text-[3.9rem] font-bold leading-[1.06] tracking-tight text-[#1A1414]">
+              <h1 className="mt-4 font-heading text-[2rem] min-[380px]:text-4xl sm:text-6xl lg:text-[3.9rem] font-bold leading-[1.06] tracking-tight text-[#1A1414]">
                 Hey, I&apos;m{" "}
                 <span className="text-[#7A121D]">
                   {PORTFOLIO_IDENTITY.fullName}
@@ -91,8 +91,8 @@ export function HomeView() {
                 </Link>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-2.5">
-                <span className="mr-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
+              <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <span className="w-full min-[380px]:w-auto mr-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
                   Socials:
                 </span>
                 {PRIMARY_SOCIALS.map((item) => (
@@ -103,7 +103,7 @@ export function HomeView() {
                     rel="noopener noreferrer"
                     title={`${item.label} (${item.handle})`}
                     aria-label={`${item.label} — ${item.handle}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#1A1414]/12 bg-[#F7F5F0] text-[#1A1414] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#7A121D] hover:bg-[#7A121D] hover:text-[#F7F5F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
+                    className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#1A1414]/12 bg-[#F7F5F0] text-[#1A1414] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#7A121D] hover:bg-[#7A121D] hover:text-[#F7F5F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
                   >
                     <PrimaryBadgeIcon platform={item.platform} />
                   </a>

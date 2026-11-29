@@ -35,15 +35,15 @@ export function Navbar({
           : "border-[#1A1414]/12 bg-[#ECE9E2]/90 text-[#1A1414] bg-warm-grid"
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 md:pl-24">
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-8 md:pl-24">
         {/* Left Identity Block */}
         <Link
           href="/"
           onClick={(e) => onNavigate?.("/", e)}
-          className="group flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
+          className="group flex min-w-0 items-center gap-2.5 sm:gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
         >
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-heading text-sm font-bold shadow-sm transition-transform group-hover:scale-105 ${
+            className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl font-heading text-xs sm:text-sm font-bold shadow-sm transition-transform group-hover:scale-105 ${
               isCrimsonHeader
                 ? "bg-[#ECE9E2] text-[#5C0E16]"
                 : "bg-[#7A121D] text-[#F7F5F0]"
@@ -53,11 +53,14 @@ export function Navbar({
           </span>
           <div className="min-w-0">
             <span
-              className={`block font-heading text-base sm:text-lg font-bold leading-tight tracking-tight ${
+              className={`block truncate whitespace-nowrap font-heading text-sm min-[420px]:text-base sm:text-lg font-bold leading-tight tracking-tight ${
                 isCrimsonHeader ? "text-[#F7F5F0]" : "text-[#1A1414]"
               }`}
             >
-              Shaik. Nadeem Ahmed
+              <span className="min-[440px]:hidden">Shaik. Nadeem</span>
+              <span className="hidden min-[440px]:inline">
+                Shaik. Nadeem Ahmed
+              </span>
             </span>
             <span
               className={`hidden sm:block font-mono text-[10px] tracking-[0.14em] uppercase ${
@@ -87,7 +90,7 @@ export function Navbar({
 
         {/* Right Action Frame */}
         <div
-          className={`flex items-center gap-2 rounded-full border p-1 ${
+          className={`flex shrink-0 items-center gap-1 sm:gap-2 rounded-full border p-1 ${
             isCrimsonHeader
               ? "border-white/15 bg-[#3E080E]/75"
               : "border-[#1A1414]/12 bg-[#F7F5F0]/80 shadow-xs"
@@ -96,27 +99,29 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenMios}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
               isCrimsonHeader
                 ? "text-[#F7F5F0] hover:bg-white/10"
                 : "text-[#7A121D] hover:bg-[#7A121D]/10"
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>MiOs AI</span>
+            <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+            <span className="hidden min-[380px]:inline">MiOs AI</span>
+            <span className="min-[380px]:hidden">MiOs</span>
           </button>
 
           <Link
             href="/contact"
             onClick={(e) => onNavigate?.("/contact", e)}
-            className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 ${
               isCrimsonHeader
                 ? "bg-[#ECE9E2] text-[#5C0E16] hover:bg-white focus-visible:ring-white"
                 : "bg-[#7A121D] text-[#F7F5F0] hover:bg-[#580B13] focus-visible:ring-[#7A121D]"
             }`}
           >
-            <span>Let&apos;s Connect</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="hidden min-[380px]:inline">Let&apos;s Connect</span>
+            <span className="min-[380px]:hidden">Connect</span>
+            <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
           </Link>
         </div>
       </div>

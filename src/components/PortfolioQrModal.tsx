@@ -186,7 +186,7 @@ export function PortfolioQrModal({
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#1A1414]/15 bg-[#F7F5F0] text-[#1A1414] shadow-2xl"
+            className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-3xl border border-[#1A1414]/15 bg-[#F7F5F0] text-[#1A1414] shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#1A1414]/10 bg-rich-crimson px-6 py-4 text-[#F7F5F0]">
@@ -214,7 +214,7 @@ export function PortfolioQrModal({
               </button>
             </div>
 
-            <div className="p-6 sm:p-7 space-y-6">
+            <div className="p-4 sm:p-7 space-y-5 sm:space-y-6">
               {/* Live 3.5" x 2" Business Card Preview */}
               <div className="rounded-2xl bg-rich-crimson p-5 sm:p-6 text-[#F7F5F0] shadow-md border border-[#7A121D]/40">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">

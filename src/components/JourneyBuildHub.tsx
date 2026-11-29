@@ -170,7 +170,7 @@ export function JourneyBuildHub() {
             aria-expanded={open}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className={`relative flex h-36 w-56 flex-col items-center justify-center rounded-2xl border-2 px-5 text-center transition-all duration-300 cursor-pointer touch-manipulation ${
+            className={`relative flex h-36 w-56 xl:w-60 flex-col items-center justify-center rounded-2xl border-2 px-4 text-center transition-all duration-300 cursor-pointer touch-manipulation ${
               open
                 ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-[0_22px_55px_rgba(122,18,29,0.34)]"
                 : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414] shadow-[0_18px_45px_rgba(26,20,20,0.12)] hover:bg-[#7A121D] hover:text-[#F7F5F0]"
@@ -195,7 +195,7 @@ export function JourneyBuildHub() {
               How I Build
             </span>
             <span
-              className={`mt-1 font-mono text-[10px] uppercase tracking-widest ${
+              className={`mt-1 whitespace-nowrap font-mono text-[9.5px] xl:text-[10px] uppercase tracking-wider ${
                 open ? "text-amber-200" : "text-[#7A121D]"
               }`}
             >

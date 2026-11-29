@@ -116,7 +116,7 @@ export function FloatingNavDock({
       {/* Desktop Sleek Dark Capsule Pill with Sliding Active Circle */}
       <nav
         aria-label="Floating Left Icon Navigation"
-        className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-2 rounded-full border border-white/10 bg-[#231D1D]/95 px-2 py-2.5 shadow-[0_22px_55px_rgba(26,20,20,0.34)] backdrop-blur-xl"
+        className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-1.5 lg:gap-2 max-h-[calc(100dvh-5.5rem)] rounded-full border border-white/10 bg-[#231D1D]/95 px-2 py-2 lg:py-2.5 shadow-[0_22px_55px_rgba(26,20,20,0.34)] backdrop-blur-xl"
       >
         {/* Top Emblem Circle (triggers MiOs AI — matching uploaded pill top star circle) */}
         <button
@@ -124,7 +124,7 @@ export function FloatingNavDock({
           onClick={onOpenMios}
           aria-label="Open MiOs AI"
           title="Ask MiOs AI"
-          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#4B4141] to-[#2D2525] text-[#F7F5F0] shadow-inner transition hover:from-[#7A121D] hover:to-[#580B13] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5F0]"
+          className="group relative flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#4B4141] to-[#2D2525] text-[#F7F5F0] shadow-inner transition hover:from-[#7A121D] hover:to-[#580B13] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5F0]"
         >
           <Sparkles className="h-4 w-4 transition-transform group-hover:scale-110" />
           <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full border border-[#7A121D]/30 bg-[#1A1414] px-3 py-1 font-mono text-[11px] font-semibold text-[#F7F5F0] opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100">
@@ -152,7 +152,7 @@ export function FloatingNavDock({
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
               title={item.label}
-              className="group relative flex h-11 w-11 items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5F0]"
+              className="group relative flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5F0]"
             >
               {/* Sliding Active Circular Indicator */}
               {active && (
@@ -199,7 +199,7 @@ export function FloatingNavDock({
       {/* Mobile Floating Dark Capsule Dock with Sliding Active Circle */}
       <nav
         aria-label="Mobile Floating Icon Navigation"
-        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 flex md:hidden items-center gap-1 rounded-full border border-white/10 bg-[#231D1D]/95 p-1.5 shadow-[0_14px_38px_rgba(26,20,20,0.3)] backdrop-blur-xl touch-manipulation"
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 flex md:hidden items-center gap-1 max-w-[calc(100vw-1.5rem)] rounded-full border border-white/10 bg-[#231D1D]/95 p-1.5 shadow-[0_14px_38px_rgba(26,20,20,0.3)] backdrop-blur-xl touch-manipulation"
       >
         {FLOATING_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -216,7 +216,7 @@ export function FloatingNavDock({
               onClick={(e) => handleClick(e, item)}
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
-              className="relative flex h-9 w-9 items-center justify-center rounded-full cursor-pointer"
+              className="relative flex h-8 w-8 min-[380px]:h-9 min-[380px]:w-9 items-center justify-center rounded-full cursor-pointer"
             >
               {active && (
                 <motion.span

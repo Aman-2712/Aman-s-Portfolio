@@ -128,14 +128,14 @@ export function ProjectsSection() {
             </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-white/15 bg-[#3E080E]/85 p-1">
+            <div className="inline-flex w-fit max-w-full flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl sm:rounded-full border border-white/15 bg-[#3E080E]/85 p-1">
               {VENTURE_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.id}
                   type="button"
                   onClick={() => setActiveSlide(idx)}
                   aria-label={`Select ${slide.id}`}
-                  className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold transition cursor-pointer ${
+                  className={`whitespace-nowrap rounded-full px-2.5 sm:px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
                     idx === activeSlide
                       ? "bg-[#ECE9E2] text-[#5C0E16] shadow-xs"
                       : "text-[#E3DFD6]/85 hover:text-white"

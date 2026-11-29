@@ -170,7 +170,7 @@ export function MiosAssistant({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-4 right-4 left-4 sm:left-auto z-50 sm:w-[440px] max-h-[82vh] flex flex-col overflow-hidden rounded-2xl border border-[#1A1414]/15 bg-[#F7F5F0] shadow-[0_24px_80px_rgba(26,20,20,0.28)]"
+            className="fixed bottom-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] md:bottom-4 right-3 left-3 sm:left-auto sm:right-4 z-50 sm:w-[440px] max-h-[75dvh] sm:max-h-[82dvh] flex flex-col overflow-hidden rounded-2xl border border-[#1A1414]/15 bg-[#F7F5F0] shadow-[0_24px_80px_rgba(26,20,20,0.28)]"
           >
             <div className="flex items-center justify-between border-b border-[#1A1414]/10 bg-[#1D0B0E] px-4 py-3.5 text-[#F7F5F0]">
               <div className="flex items-center gap-2.5">
