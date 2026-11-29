@@ -22,6 +22,7 @@ import {
   XIcon,
 } from "./BrandIcons";
 import { InstagramTreeButton } from "./InstagramTreeButton";
+import { SocialWheelCarousel } from "./SocialWheelCarousel";
 
 const PRIMARY_SOCIALS = SOCIAL_LINKS.filter((s) => s.platform !== "Instagram");
 
@@ -219,48 +220,7 @@ export function ContactView() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SOCIAL_LINKS.map((item, idx) => (
-              <motion.a
-                key={item.id}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.04 }}
-                className="group flex flex-col justify-between rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7A121D]/60 hover:shadow-[0_14px_34px_rgba(122,18,29,0.09)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#7A121D]/20 bg-[#ECE9E2] text-[#7A121D] transition-colors group-hover:bg-[#7A121D] group-hover:text-[#F7F5F0]">
-                      <SocialIcon platform={item.platform} className="h-5 w-5" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {item.tag && (
-                        <span className="rounded-full border border-[#7A121D]/25 bg-[#7A121D]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#7A121D]">
-                          {item.tag}
-                        </span>
-                      )}
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1414]/10 bg-[#ECE9E2] text-[#5A504B] transition group-hover:border-[#7A121D] group-hover:bg-[#7A121D] group-hover:text-[#F7F5F0]">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </div>
-
-                  <h2 className="mt-5 font-heading text-lg font-bold text-[#1A1414]">
-                    {item.label}
-                  </h2>
-                  <p className="mt-1 font-mono text-xs font-semibold text-[#7A121D]">
-                    {item.handle}
-                  </p>
-                  <p className="mt-3 text-sm text-[#5A504B]">
-                    {item.description}
-                  </p>
-                </div>
-              </motion.a>
-            ))}
-          </div>
+          <SocialWheelCarousel />
         </div>
       </section>
 
