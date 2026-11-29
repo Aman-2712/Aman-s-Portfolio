@@ -1,6 +1,13 @@
 # Aman's Portfolio — Shaik. Nadeem Ahmed
 
-Personal builder portfolio for **Shaik. Nadeem Ahmed (Aman)** — Third-year engineering student, Co-founder & Product Builder at **Nexora** (EdTech + **AEI**), Creator of **HireCue**, Founder of **THE AURA CLUB**, Freelancer, and Motivational Content Creator (`@thesigmagrind_`).
+Interactive multi-page portfolio for **Shaik. Nadeem Ahmed (Aman)** — Third-year engineering student, Co-founder & Product Builder at **Nexora** (EdTech + **AEI**), Creator of **HireCue**, Founder of **THE AURA CLUB**, Freelancer, and Motivational Content Creator (**THE SIGMA GRIND** · `@thesigmagrind_`).
+
+## Key Highlights
+
+- **Interactive Hubs & Diagrams:** Animated `ChaptersHub` on `/`, n8n-style `SkillsTree` on `/skills`, radial `@Aman-2712` `ProjectsHub` on `/projects`, and 8-step `JourneyBuildHub` + milestone spotlight on `/journey`.
+- **Transparent 2-Branch Contact Tree + WebGL Velvet Shader Lens:** Custom GLSL refraction shader lens revealing velvet textures behind transparent inputs on `/contact`, wired with the official **Resend** SDK (`/api/contact`).
+- **Liquid Ink Route Transitions & 3D Portrait Flip:** Full-viewport ink spreads anchored to clicked buttons/capsule dock icons plus interactive portrait-to-Ghibli 3D card flip.
+- **MiOs AI & Business Card QR Studio:** Persona-trained `/api/mios` chat drawer and print-ready vector SVG / 300 DPI PNG business card QR generator.
 
 ## Tech Stack
 
