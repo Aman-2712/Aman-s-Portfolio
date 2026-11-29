@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
   Copy,
+  GitBranch,
   Mail,
   MessageSquare,
   Send,
@@ -46,21 +47,118 @@ const INQUIRY_TOPICS = [
 
 const TIMELINES = ["ASAP / Sprint", "This Month", "Just Exploring"] as const;
 
+function TreeBranchNode({
+  stepCode,
+  label,
+  complete,
+  active,
+  reduced,
+  index,
+  children,
+}: {
+  stepCode: string;
+  label: string;
+  complete: boolean;
+  active: boolean;
+  reduced: boolean;
+  index: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, x: -12 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.35, delay: index * 0.06 }}
+      className="relative"
+    >
+      {/* Curved SVG Twig Connecting Trunk to Branch Leaf */}
+      <svg
+        viewBox="0 0 44 36"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[22px] sm:-left-[34px] top-4 h-7 w-7 sm:h-9 sm:w-9"
+      >
+        <motion.path
+          d="M 2 2 C 2 24, 18 28, 42 28"
+          stroke={complete || active ? "#7A121D" : "rgba(26,20,20,0.22)"}
+          strokeWidth={complete || active ? "2.4" : "1.8"}
+          strokeLinecap="round"
+          initial={reduced ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.55, delay: 0.08 * index }}
+        />
+      </svg>
+
+      {/* Junction Bud Circle directly on Vertical Trunk */}
+      <span
+        aria-hidden="true"
+        className={`absolute -left-[26px] sm:-left-[38px] top-3.5 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+          complete
+            ? "border-[#15803D] bg-[#15803D] text-white shadow-[0_0_0_4px_rgba(21,128,61,0.14)]"
+            : active
+              ? "border-[#7A121D] bg-[#7A121D] text-white shadow-[0_0_0_4px_rgba(122,18,29,0.14)]"
+              : "border-[#1A1414]/25 bg-[#F7F5F0]"
+        }`}
+      >
+        {complete && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+      </span>
+
+      {/* Branch Card */}
+      <div
+        className={`rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
+          active
+            ? "border-[#7A121D]/60 bg-[#F7F5F0] shadow-[0_14px_34px_rgba(122,18,29,0.09)]"
+            : complete
+              ? "border-[#15803D]/25 bg-[#F7F5F0]/95 shadow-xs"
+              : "border-[#1A1414]/12 bg-[#F7F5F0]/90 shadow-xs hover:border-[#7A121D]/35"
+        }`}
+      >
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A121D]">
+            <span className="rounded bg-[#ECE9E2] px-1.5 py-0.5 text-[#7A121D]">
+              {stepCode}
+            </span>
+            {label}
+          </span>
+          <span
+            className={`font-mono text-[9px] font-semibold uppercase tracking-wider ${
+              complete ? "text-[#15803D]" : "text-[#5A504B]/65"
+            }`}
+          >
+            {complete ? "● Connected" : "Awaiting Input"}
+          </span>
+        </div>
+        {children}
+      </div>
+    </motion.div>
+  );
+}
+
 export function ContactView() {
+  const prefersReduced = Boolean(useReducedMotion());
   const [copied, setCopied] = useState(false);
 
   const [selectedTopic, setSelectedTopic] = useState(INQUIRY_TOPICS[0].label);
   const [timeline, setTimeline] =
     useState<(typeof TIMELINES)[number]>("This Month");
+  const [activeBranch, setActiveBranch] = useState<1 | 2 | 3 | 4>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState(INQUIRY_TOPICS[0].defaultSubject);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{
     type: "idle" | "success" | "error" | "unconfigured";
     text: string;
   }>({ type: "idle", text: "" });
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const identityComplete = Boolean(name.trim() && emailValid);
+  const briefComplete = Boolean(subject.trim() && message.trim());
+  const completedCount =
+    1 + 1 + (identityComplete ? 1 : 0) + (briefComplete ? 1 : 0);
+  const progressPct = Math.round((completedCount / 4) * 100);
 
   const copyEmail = async () => {
     try {
@@ -95,15 +193,16 @@ export function ContactView() {
 
     setSubmitting(true);
     try {
-      const formattedSubject = `[${selectedTopic} · ${timeline}] ${subject.trim()}`;
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          subject: formattedSubject,
-          message: `Topic: ${selectedTopic}\nTimeline: ${timeline}\n\n${message.trim()}`,
+          subject: subject.trim(),
+          topic: selectedTopic,
+          timeline,
+          message: message.trim(),
         }),
       });
       const data = (await res.json()) as {
@@ -318,44 +417,72 @@ export function ContactView() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="overflow-hidden rounded-3xl border border-[#1A1414]/15 bg-[#F7F5F0] shadow-lg"
+                aria-label="Animated Inquiry Tree Form"
+                className="relative"
               >
-                {/* Studio Card Top Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 bg-rich-crimson px-6 py-4 text-[#F7F5F0]">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECE9E2] text-[#5C0E16]">
-                      <Sparkles className="h-4 w-4" />
+                {/* Root Seed Header Node */}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-rich-crimson px-5 py-4 text-[#F7F5F0] shadow-md border border-[#7A121D]/40">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECE9E2] text-[#5C0E16]">
+                      <GitBranch className="h-4 w-4" />
                     </span>
-                    <div>
-                      <p className="font-heading text-sm font-bold">
-                        Direct Inquiry Console
+                    <div className="min-w-0">
+                      <p className="font-heading text-sm sm:text-base font-bold leading-tight">
+                        Inquiry Flow Tree
                       </p>
-                      <p className="font-mono text-[10px] text-[#E3DFD6]/80">
-                        {PORTFOLIO_IDENTITY.email}
+                      <p className="truncate font-mono text-[10px] text-[#E3DFD6]/80">
+                        Dispatch via Resend → {PORTFOLIO_IDENTITY.email}
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold text-amber-200">
+
+                  <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold text-amber-200">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E] animate-pulse" />
-                    READY TO COLLABORATE
-                  </span>
+                    <span>{completedCount} / 4 Branches Ready</span>
+                  </div>
                 </div>
 
-                <div className="p-6 sm:p-8 space-y-6">
-                  {/* Step 1: Interactive Purpose Chips */}
-                  <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
-                      1 · What are we talking about?
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
+                {/* Vertical Living Trunk & Branching Leaf Nodes */}
+                <div className="relative pl-8 sm:pl-12 pt-6 space-y-5">
+                  {/* Trunk Track */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-[13px] sm:left-[17px] top-0 bottom-7 w-[2px] rounded-full bg-[#1A1414]/15"
+                  />
+
+                  {/* Animated Growing Crimson Sap Progress Trunk */}
+                  <motion.div
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{ height: `${progressPct}%` }}
+                    transition={
+                      prefersReduced
+                        ? { duration: 0.1 }
+                        : { type: "spring", stiffness: 160, damping: 24 }
+                    }
+                    className="absolute left-[13px] sm:left-[17px] top-0 max-h-[calc(100%-1.75rem)] w-[2.5px] rounded-full bg-gradient-to-b from-[#7A121D] via-[#9B1C2C] to-[#15803D]"
+                  />
+
+                  {/* Branch 01: Topic Fork */}
+                  <TreeBranchNode
+                    stepCode="BRANCH 01"
+                    label="What are we talking about?"
+                    complete={true}
+                    active={activeBranch === 1}
+                    reduced={prefersReduced}
+                    index={0}
+                  >
+                    <div className="flex flex-wrap gap-2">
                       {INQUIRY_TOPICS.map((topic) => {
                         const active = selectedTopic === topic.label;
                         return (
-                          <button
+                          <motion.button
                             key={topic.label}
                             type="button"
+                            whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                             onClick={() => {
                               setSelectedTopic(topic.label);
+                              setActiveBranch(2);
                               if (
                                 !subject ||
                                 INQUIRY_TOPICS.some(
@@ -373,25 +500,33 @@ export function ContactView() {
                             }`}
                           >
                             {topic.label}
-                          </button>
+                          </motion.button>
                         );
                       })}
                     </div>
-                  </div>
+                  </TreeBranchNode>
 
-                  {/* Step 2: Timeline Selector */}
-                  <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
-                      2 · Timeline Scope
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap min-[440px]:grid min-[440px]:grid-cols-3 gap-2">
+                  {/* Branch 02: Timeline Leaf */}
+                  <TreeBranchNode
+                    stepCode="BRANCH 02"
+                    label="Timeline Scope"
+                    complete={true}
+                    active={activeBranch === 2}
+                    reduced={prefersReduced}
+                    index={1}
+                  >
+                    <div className="flex flex-wrap min-[440px]:grid min-[440px]:grid-cols-3 gap-2">
                       {TIMELINES.map((item) => {
                         const active = timeline === item;
                         return (
-                          <button
+                          <motion.button
                             key={item}
                             type="button"
-                            onClick={() => setTimeline(item)}
+                            whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                            onClick={() => {
+                              setTimeline(item);
+                              setActiveBranch(3);
+                            }}
                             aria-pressed={active}
                             className={`flex-1 min-w-fit whitespace-nowrap rounded-xl border px-3 py-2 font-mono text-[11px] font-semibold transition cursor-pointer touch-manipulation ${
                               active
@@ -400,143 +535,176 @@ export function ContactView() {
                             }`}
                           >
                             {item}
-                          </button>
+                          </motion.button>
                         );
                       })}
                     </div>
-                  </div>
+                  </TreeBranchNode>
 
-                  {/* Step 3: Name & Email */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
-                      >
-                        Name
-                      </label>
-                      <div className="relative mt-2">
-                        <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                  {/* Branch 03: Identity Roots */}
+                  <TreeBranchNode
+                    stepCode="BRANCH 03"
+                    label="Your Roots (Name & Email)"
+                    complete={identityComplete}
+                    active={activeBranch === 3}
+                    reduced={prefersReduced}
+                    index={2}
+                  >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                        >
+                          Name
+                        </label>
+                        <div className="relative mt-1.5">
+                          <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                          <input
+                            id="contact-name"
+                            name="name"
+                            type="text"
+                            required
+                            value={name}
+                            onFocus={() => setActiveBranch(3)}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Your name"
+                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contact-email"
+                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                        >
+                          Email
+                        </label>
+                        <div className="relative mt-1.5">
+                          <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                          <input
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            required
+                            value={email}
+                            onFocus={() => setActiveBranch(3)}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@example.com"
+                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </TreeBranchNode>
+
+                  {/* Branch 04: Message Leaf & Terminal Dispatch */}
+                  <TreeBranchNode
+                    stepCode="BRANCH 04"
+                    label="Project Brief & Send"
+                    complete={briefComplete}
+                    active={activeBranch === 4}
+                    reduced={prefersReduced}
+                    index={3}
+                  >
+                    <div className="space-y-4">
+                      <div>
+                        <label
+                          htmlFor="contact-subject"
+                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                        >
+                          Subject
+                        </label>
                         <input
-                          id="contact-name"
-                          name="name"
+                          id="contact-subject"
+                          name="subject"
                           type="text"
                           required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Your name"
-                          className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 py-3 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          value={subject}
+                          onFocus={() => setActiveBranch(4)}
+                          onChange={(e) => setSubject(e.target.value)}
+                          placeholder="Collaboration, Nexora, HireCue, or a freelance build..."
+                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                         />
                       </div>
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
-                      >
-                        Email
-                      </label>
-                      <div className="relative mt-2">
-                        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
-                        <input
-                          id="contact-email"
-                          name="email"
-                          type="email"
+
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <label
+                            htmlFor="contact-message"
+                            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                          >
+                            <MessageSquare className="h-3.5 w-3.5 text-[#7A121D]" />
+                            Message
+                          </label>
+                          <span className="font-mono text-[10px] text-[#5A504B]/70">
+                            {message.length} chars
+                          </span>
+                        </div>
+                        <textarea
+                          id="contact-message"
+                          name="message"
+                          rows={4}
                           required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@example.com"
-                          className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 py-3 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          value={message}
+                          onFocus={() => setActiveBranch(4)}
+                          onChange={(e) => setMessage(e.target.value)}
+                          placeholder="Share your idea, goals, or how we can build together..."
+                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
                         />
                       </div>
-                    </div>
-                  </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-subject"
-                      className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
-                    >
-                      Subject
-                    </label>
-                    <input
-                      id="contact-subject"
-                      name="subject"
-                      type="text"
-                      required
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Collaboration, Nexora, HireCue, or a freelance build..."
-                      className="mt-2 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 px-4 py-3 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <label
-                        htmlFor="contact-message"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#5A504B]"
-                      >
-                        <MessageSquare className="h-3.5 w-3.5 text-[#7A121D]" />
-                        Message
-                      </label>
-                      <span className="font-mono text-[10px] text-[#5A504B]/70">
-                        {message.length} chars
-                      </span>
-                    </div>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={4}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share your idea, goals, or how we can build together..."
-                      className="mt-2 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/55 px-4 py-3 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  {status.type !== "idle" && (
-                    <div
-                      role="status"
-                      className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
-                        status.type === "success"
-                          ? "border-[#15803D]/35 bg-[#DCFCE7] text-[#14532D]"
-                          : status.type === "unconfigured"
-                            ? "border-[#7A121D]/30 bg-[#7A121D]/10 text-[#580B13]"
-                            : "border-red-600/35 bg-red-50 text-red-900"
-                      }`}
-                    >
-                      <p>{status.text}</p>
-                      {status.type === "unconfigured" && (
-                        <a
-                          href={mailtoHref}
-                          className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7A121D] underline underline-offset-4"
+                      {status.type !== "idle" && (
+                        <div
+                          role="status"
+                          className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
+                            status.type === "success"
+                              ? "border-[#15803D]/35 bg-[#DCFCE7] text-[#14532D]"
+                              : status.type === "unconfigured"
+                                ? "border-[#7A121D]/30 bg-[#7A121D]/10 text-[#580B13]"
+                                : "border-red-600/35 bg-red-50 text-red-900"
+                          }`}
                         >
-                          Send directly via your email client{" "}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
+                          <p>{status.text}</p>
+                          {status.type === "unconfigured" && (
+                            <a
+                              href={mailtoHref}
+                              className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7A121D] underline underline-offset-4"
+                            >
+                              Send directly via your email client{" "}
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
                       )}
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1A1414]/10 pt-4">
+                        <motion.button
+                          type="submit"
+                          disabled={submitting}
+                          whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-colors hover:bg-[#580B13] disabled:opacity-60 cursor-pointer touch-manipulation"
+                        >
+                          <Send className="h-3.5 w-3.5" />
+                          {submitting ? "Dispatching..." : "Send Inquiry"}
+                        </motion.button>
+
+                        <div className="flex items-center gap-3">
+                          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#1A1414]/10 bg-[#ECE9E2] px-2.5 py-1 font-mono text-[10px] text-[#5A504B]">
+                            <Sparkles className="h-3 w-3 text-[#7A121D]" />
+                            Resend API Ready
+                          </span>
+                          <a
+                            href={mailtoHref}
+                            className="font-mono text-xs font-medium text-[#5A504B] hover:text-[#7A121D]"
+                          >
+                            Or open mail client ↗
+                          </a>
+                        </div>
+                      </div>
                     </div>
-                  )}
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1A1414]/10 pt-4">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-all hover:bg-[#580B13] disabled:opacity-60 cursor-pointer touch-manipulation"
-                    >
-                      <Send className="h-3.5 w-3.5" />
-                      {submitting ? "Sending..." : "Send Inquiry"}
-                    </button>
-
-                    <a
-                      href={mailtoHref}
-                      className="font-mono text-xs font-medium text-[#5A504B] hover:text-[#7A121D]"
-                    >
-                      Or open mail client ↗
-                    </a>
-                  </div>
+                  </TreeBranchNode>
                 </div>
               </form>
             </div>
