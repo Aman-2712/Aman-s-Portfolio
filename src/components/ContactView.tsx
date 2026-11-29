@@ -179,8 +179,8 @@ export function ContactView() {
 
   return (
     <>
-      {/* Band 1: Online Presence — Plain Rich Dark Red Gradient Background + Light Warm Grey Cards */}
-      <section className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#F7F5F0]">
+      {/* Band 1: Online Presence — Full-Bleed Rich Dark Red Gradient Background + Full-Screen Circular Wheel */}
+      <section className="relative overflow-x-clip border-b border-white/10 bg-rich-crimson pt-20 pb-14 sm:pt-28 sm:pb-20 text-[#F7F5F0]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl xl:max-w-2xl">
@@ -194,8 +194,8 @@ export function ContactView() {
                 </span>
               </h1>
               <p className="mt-4 text-base text-[#E3DFD6]/85">
-                Click any social icon—tap the Instagram icon to branch into my
-                Personal, Nexora, and THE SIGMA GRIND profiles.
+                Spin the wheel or click any icon—tap the top icon to open that
+                profile directly.
               </p>
             </div>
 
@@ -219,9 +219,9 @@ export function ContactView() {
               <InstagramTreeButton variant="light" direction="down" align="right" />
             </div>
           </div>
-
-          <SocialWheelCarousel />
         </div>
+
+        <SocialWheelCarousel />
       </section>
 
       {/* Band 2: Contact Form — Light Warm Grey Background + Rich Dark Red Accents */}
