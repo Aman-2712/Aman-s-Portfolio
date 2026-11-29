@@ -1,12 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -26,6 +21,7 @@ import {
   XIcon,
 } from "./BrandIcons";
 import { InstagramTreeButton } from "./InstagramTreeButton";
+import { VelvetShaderLens } from "./VelvetShaderLens";
 
 const PRIMARY_SOCIALS = SOCIAL_LINKS.filter((s) => s.platform !== "Instagram");
 
@@ -99,14 +95,14 @@ function TreeBranchNode({
         {complete && <Check className="h-2.5 w-2.5 stroke-[3]" />}
       </span>
 
-      {/* Translucent Warm-Paper Branch Leaf (lets red liquid displacement ripple visibly underneath) */}
+      {/* Fully Transparent Warm-Glass Branch Leaf so Velvet Shader Lens shines cleanly underneath */}
       <div
-        className={`rounded-2xl border p-4 sm:p-5 backdrop-blur-[3px] transition-all duration-300 ${
+        className={`rounded-2xl border p-4 sm:p-5 bg-transparent backdrop-blur-[1px] transition-all duration-300 ${
           active
-            ? "border-[#7A121D]/65 bg-[#F7F5F0]/86 shadow-[0_14px_34px_rgba(122,18,29,0.11)]"
+            ? "border-[#7A1226]/75 shadow-[0_14px_34px_rgba(92,14,28,0.10)]"
             : complete
-              ? "border-[#15803D]/30 bg-[#F7F5F0]/88 shadow-xs"
-              : "border-[#1A1414]/12 bg-[#F7F5F0]/86 shadow-xs hover:border-[#7A121D]/40"
+              ? "border-[#15803D]/45"
+              : "border-[#1A1414]/16 hover:border-[#7A1226]/45"
         }`}
       >
         <div className="mb-3 flex items-center justify-between gap-2">
@@ -145,22 +141,19 @@ export function ContactView() {
     text: string;
   }>({ type: "idle", text: "" });
 
-  // Cursor-scoped Rich Dark Red Liquid Displacement strictly inside the Contact Form area
+  // Cursor-scoped Velvet Shader Lens reveal strictly inside the Contact Form area
   const formRef = useRef<HTMLFormElement | null>(null);
-  const [liquidActive, setLiquidActive] = useState(false);
-  const pointerX = useMotionValue(-300);
-  const pointerY = useMotionValue(-300);
-  const leadX = useSpring(pointerX, { stiffness: 260, damping: 24, mass: 0.35 });
-  const leadY = useSpring(pointerY, { stiffness: 260, damping: 24, mass: 0.35 });
-  const wakeX = useSpring(pointerX, { stiffness: 105, damping: 18, mass: 0.85 });
-  const wakeY = useSpring(pointerY, { stiffness: 105, damping: 18, mass: 0.85 });
+  const pointerPosRef = useRef<{ x: number; y: number }>({ x: 220, y: 220 });
+  const [lensActive, setLensActive] = useState(false);
 
   const handleLiquidMove = (e: React.PointerEvent<HTMLFormElement>) => {
     if (prefersReduced || !formRef.current) return;
     const rect = formRef.current.getBoundingClientRect();
-    pointerX.set(e.clientX - rect.left);
-    pointerY.set(e.clientY - rect.top);
-    if (!liquidActive) setLiquidActive(true);
+    pointerPosRef.current = {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    };
+    if (!lensActive) setLensActive(true);
   };
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -426,98 +419,21 @@ export function ContactView() {
                 onSubmit={handleSubmit}
                 onPointerEnter={handleLiquidMove}
                 onPointerMove={handleLiquidMove}
-                onPointerLeave={() => setLiquidActive(false)}
+                onPointerLeave={() => setLensActive(false)}
                 noValidate
                 aria-label="Simple Animated Inquiry Tree Form"
-                className="relative overflow-hidden rounded-3xl border border-[#7A121D]/20 bg-[#ECE9E2]/65 p-4 sm:p-6 shadow-sm"
+                className="relative overflow-hidden rounded-3xl border border-[#7A1226]/25 bg-transparent p-4 sm:p-6 shadow-sm"
               >
-                {/* Scoped Rich Dark Red Liquid Displacement Layer (strictly inside Contact Form area) */}
-                {!prefersReduced && (
-                  <>
-                    <svg
-                      aria-hidden="true"
-                      className="pointer-events-none absolute h-0 w-0"
-                    >
-                      <defs>
-                        <filter
-                          id="contact-liquid-displacement"
-                          x="-35%"
-                          y="-35%"
-                          width="170%"
-                          height="170%"
-                        >
-                          <feTurbulence
-                            type="fractalNoise"
-                            baseFrequency="0.014 0.022"
-                            numOctaves={3}
-                            seed={11}
-                            result="noise"
-                          />
-                          <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="noise"
-                            scale={46}
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                          />
-                        </filter>
-                      </defs>
-                    </svg>
-
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-opacity duration-300 ${
-                        liquidActive ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      {/* Secondary elastic trailing liquid wake */}
-                      <motion.div
-                        style={{
-                          x: wakeX,
-                          y: wakeY,
-                          translateX: "-50%",
-                          translateY: "-50%",
-                          filter: "url(#contact-liquid-displacement)",
-                          background:
-                            "radial-gradient(circle, rgba(155,28,44,0.34) 0%, rgba(122,18,29,0.2) 48%, transparent 74%)",
-                        }}
-                        className="absolute left-0 top-0 h-80 w-80 rounded-[44%_56%_60%_40%] will-change-transform"
-                      />
-
-                      {/* Primary rich dark red cursor-tracked liquid displacement pool */}
-                      <motion.div
-                        style={{
-                          x: leadX,
-                          y: leadY,
-                          translateX: "-50%",
-                          translateY: "-50%",
-                          filter: "url(#contact-liquid-displacement)",
-                          background:
-                            "radial-gradient(circle, rgba(92,14,22,0.48) 0%, rgba(122,18,29,0.32) 44%, transparent 72%)",
-                        }}
-                        className="absolute left-0 top-0 h-60 w-60 rounded-[58%_42%_48%_52%] will-change-transform"
-                      />
-
-                      {/* Inner rich dark red droplet core */}
-                      <motion.div
-                        style={{
-                          x: leadX,
-                          y: leadY,
-                          translateX: "-50%",
-                          translateY: "-50%",
-                          background:
-                            "radial-gradient(circle, rgba(122,18,29,0.36) 0%, rgba(122,18,29,0.12) 55%, transparent 75%)",
-                        }}
-                        className="absolute left-0 top-0 h-28 w-28 rounded-full will-change-transform"
-                      />
-                    </div>
-                  </>
-                )}
+                {/* Scoped Velvet WebGL Shader Lens Reveal strictly inside the Contact Form area */}
+                <VelvetShaderLens
+                  active={lensActive}
+                  pointerRef={pointerPosRef}
+                />
 
                 {/* Root Header Node */}
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-rich-crimson px-5 py-4 text-[#F7F5F0] shadow-md border border-[#7A121D]/40">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#4A0817] via-[#6D0F24] to-[#4A0817] px-5 py-4 text-[#F7F5F0] shadow-md border border-[#9B1C38]/40">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECE9E2] text-[#5C0E16]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECE9E2] text-[#4A0817]">
                       <GitBranch className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -544,7 +460,7 @@ export function ContactView() {
                     className="absolute left-[13px] sm:left-[17px] top-0 bottom-7 w-[2px] rounded-full bg-[#1A1414]/15"
                   />
 
-                  {/* Animated Growing Crimson Trunk */}
+                  {/* Animated Growing Velvet Trunk */}
                   <motion.div
                     aria-hidden="true"
                     initial={false}
@@ -554,10 +470,10 @@ export function ContactView() {
                         ? { duration: 0.1 }
                         : { type: "spring", stiffness: 160, damping: 24 }
                     }
-                    className="absolute left-[13px] sm:left-[17px] top-0 max-h-[calc(100%-1.75rem)] w-[2.5px] rounded-full bg-gradient-to-b from-[#7A121D] via-[#9B1C2C] to-[#15803D]"
+                    className="absolute left-[13px] sm:left-[17px] top-0 max-h-[calc(100%-1.75rem)] w-[2.5px] rounded-full bg-gradient-to-b from-[#580B1C] via-[#8E1630] to-[#15803D]"
                   />
 
-                  {/* Branch 01: Name & Email */}
+                  {/* Branch 01: Name & Email (Transparent Inputs) */}
                   <TreeBranchNode
                     stepCode="01"
                     label="Your Details"
@@ -570,12 +486,12 @@ export function ContactView() {
                       <div>
                         <label
                           htmlFor="contact-name"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
                         >
                           Name
                         </label>
                         <div className="relative mt-1.5">
-                          <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                          <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A1226]/80" />
                           <input
                             id="contact-name"
                             name="name"
@@ -585,19 +501,19 @@ export function ContactView() {
                             onFocus={() => setActiveBranch(1)}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Your name"
-                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                            className="w-full rounded-xl border border-[#1A1414]/22 bg-transparent py-2.5 pl-10 pr-4 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
                           />
                         </div>
                       </div>
                       <div>
                         <label
                           htmlFor="contact-email"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
                         >
                           Email
                         </label>
                         <div className="relative mt-1.5">
-                          <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A121D]/65" />
+                          <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7A1226]/80" />
                           <input
                             id="contact-email"
                             name="email"
@@ -607,14 +523,14 @@ export function ContactView() {
                             onFocus={() => setActiveBranch(1)}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="you@example.com"
-                            className="w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                            className="w-full rounded-xl border border-[#1A1414]/22 bg-transparent py-2.5 pl-10 pr-4 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
                           />
                         </div>
                       </div>
                     </div>
                   </TreeBranchNode>
 
-                  {/* Branch 02: Subject, Message & Send */}
+                  {/* Branch 02: Subject, Message & Send (Transparent Inputs) */}
                   <TreeBranchNode
                     stepCode="02"
                     label="Your Message"
@@ -627,7 +543,7 @@ export function ContactView() {
                       <div>
                         <label
                           htmlFor="contact-subject"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
                         >
                           Subject
                         </label>
@@ -640,7 +556,7 @@ export function ContactView() {
                           onFocus={() => setActiveBranch(2)}
                           onChange={(e) => setSubject(e.target.value)}
                           placeholder="Collaboration, Nexora, HireCue, or a freelance build..."
-                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/22 bg-transparent px-4 py-2.5 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
                         />
                       </div>
 
@@ -648,12 +564,12 @@ export function ContactView() {
                         <div className="flex items-center justify-between">
                           <label
                             htmlFor="contact-message"
-                            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]"
+                            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1A1414]"
                           >
-                            <MessageSquare className="h-3.5 w-3.5 text-[#7A121D]" />
+                            <MessageSquare className="h-3.5 w-3.5 text-[#7A1226]" />
                             Message
                           </label>
-                          <span className="font-mono text-[10px] text-[#5A504B]/70">
+                          <span className="font-mono text-[10px] text-[#433B37]/80">
                             {message.length} chars
                           </span>
                         </div>
@@ -666,7 +582,7 @@ export function ContactView() {
                           onFocus={() => setActiveBranch(2)}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Tell me what you're building or how we can work together..."
-                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/15 bg-[#ECE9E2]/65 px-4 py-2.5 text-base sm:text-sm text-[#1A1414] placeholder:text-[#5A504B]/60 focus:border-[#7A121D] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#1A1414]/22 bg-transparent px-4 py-2.5 text-base sm:text-sm font-medium text-[#1A1414] placeholder:text-[#433B37]/65 focus:border-[#7A1226] focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-[#7A1226]/20"
                         />
                       </div>
 
@@ -675,17 +591,17 @@ export function ContactView() {
                           role="status"
                           className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
                             status.type === "success"
-                              ? "border-[#15803D]/35 bg-[#DCFCE7] text-[#14532D]"
+                              ? "border-[#15803D]/35 bg-[#DCFCE7]/90 text-[#14532D]"
                               : status.type === "unconfigured"
-                                ? "border-[#7A121D]/30 bg-[#7A121D]/10 text-[#580B13]"
-                                : "border-red-600/35 bg-red-50 text-red-900"
+                                ? "border-[#7A1226]/35 bg-[#F7F5F0]/80 text-[#4A0817]"
+                                : "border-red-600/35 bg-red-50/90 text-red-900"
                           }`}
                         >
                           <p>{status.text}</p>
                           {status.type === "unconfigured" && (
                             <a
                               href={mailtoHref}
-                              className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7A121D] underline underline-offset-4"
+                              className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7A1226] underline underline-offset-4"
                             >
                               Send directly via your email client{" "}
                               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -694,26 +610,26 @@ export function ContactView() {
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1A1414]/10 pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1A1414]/15 pt-4">
                         <motion.button
                           type="submit"
                           disabled={submitting}
                           whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                           whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#7A121D] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-colors hover:bg-[#580B13] disabled:opacity-60 cursor-pointer touch-manipulation"
+                          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#580B1C] to-[#7A1226] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition hover:from-[#4A0817] hover:to-[#660F22] disabled:opacity-60 cursor-pointer touch-manipulation"
                         >
                           <Send className="h-3.5 w-3.5" />
                           {submitting ? "Sending..." : "Send Message"}
                         </motion.button>
 
                         <div className="flex items-center gap-3">
-                          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#1A1414]/10 bg-[#ECE9E2] px-2.5 py-1 font-mono text-[10px] text-[#5A504B]">
-                            <Sparkles className="h-3 w-3 text-[#7A121D]" />
+                          <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#1A1414]/15 bg-transparent px-2.5 py-1 font-mono text-[10px] text-[#433B37]">
+                            <Sparkles className="h-3 w-3 text-[#7A1226]" />
                             Resend
                           </span>
                           <a
                             href={mailtoHref}
-                            className="font-mono text-xs font-medium text-[#5A504B] hover:text-[#7A121D]"
+                            className="font-mono text-xs font-medium text-[#1A1414]/80 hover:text-[#7A1226]"
                           >
                             Or open mail client ↗
                           </a>
