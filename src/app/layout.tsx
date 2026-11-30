@@ -32,6 +32,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aman-s-portfolio-ochre.vercel.app"),
   title:
     "Shaik. Nadeem Ahmed — Engineering Student, Entrepreneur & Product Builder",
   description:
@@ -48,6 +49,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Shaik. Nadeem Ahmed" }],
   openGraph: {
+    url: "https://aman-s-portfolio-ochre.vercel.app",
     title: "Shaik. Nadeem Ahmed — Building Ideas. Engineering Possibilities.",
     description:
       "Third-year engineering student, Co-founder & Product Builder at Nexora, and builder turning ideas into meaningful digital products.",

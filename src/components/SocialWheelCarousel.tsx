@@ -64,17 +64,17 @@ function getWheelGeometry(stageWidth: number): WheelGeometry {
     return {
       width: stageWidth,
       stageHeight: 356,
-      radius: Math.round(stageWidth * 0.78),
-      angleStepDeg: 18,
+      radius: Math.round(stageWidth * 0.72),
+      angleStepDeg: 14.5,
       apexY: 64,
-      orbSize: 84,
+      orbSize: 82,
     };
   }
   return {
     width: stageWidth,
     stageHeight: 378,
     radius: Math.round(stageWidth * 0.78),
-    angleStepDeg: 16.5,
+    angleStepDeg: 15,
     apexY: 70,
     orbSize: 94,
   };
