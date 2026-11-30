@@ -18,6 +18,7 @@ import {
 } from "./LiquidRouteOverlay";
 
 interface MiosContextValue {
+  miosOpen: boolean;
   openMios: () => void;
   triggerInkNavigate: (
     href: string,
@@ -26,6 +27,7 @@ interface MiosContextValue {
 }
 
 const MiosContext = createContext<MiosContextValue>({
+  miosOpen: false,
   openMios: () => {},
   triggerInkNavigate: () => {},
 });
@@ -131,7 +133,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <MiosContext.Provider
-        value={{ openMios: () => setMiosOpen(true), triggerInkNavigate }}
+        value={{
+          miosOpen,
+          openMios: () => setMiosOpen((prev) => !prev),
+          triggerInkNavigate,
+        }}
       >
         <div
           className={`relative min-h-[100dvh] w-full flex flex-col transition-colors duration-300 ${
@@ -143,13 +149,15 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           <CursorGlow crimsonSurface={crimsonMain} />
 
           <Navbar
-            onOpenMios={() => setMiosOpen(true)}
+            miosOpen={miosOpen}
+            onToggleMios={() => setMiosOpen((prev) => !prev)}
             onNavigate={(href, e) => triggerInkNavigate(href, e)}
           />
 
           <FloatingNavDock
+            miosOpen={miosOpen}
             onTriggerRoute={handleDockRoute}
-            onOpenMios={() => setMiosOpen(true)}
+            onToggleMios={() => setMiosOpen((prev) => !prev)}
           />
 
           <main className="flex-1 w-full">{children}</main>
