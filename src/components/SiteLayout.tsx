@@ -23,6 +23,7 @@ import {
   ActiveInkTransition,
   LiquidRouteOverlay,
 } from "./LiquidRouteOverlay";
+import { pickDarkTransitionEffect } from "./DarkRouteTransitions";
 
 export type ThemeMode = "dark" | "light";
 
@@ -93,6 +94,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [inkTransition, setInkTransition] =
     useState<ActiveInkTransition | null>(null);
   const timersRef = useRef<number[]>([]);
+  const routeVisitCountsRef = useRef<Record<string, number>>({});
   const router = useRouter();
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
@@ -140,7 +142,18 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    setInkTransition({ item, origin, phase: "filling" });
+    const count = routeVisitCountsRef.current[item.href] ?? 0;
+    routeVisitCountsRef.current[item.href] = count + 1;
+    const darkEffect = pickDarkTransitionEffect(item.href, count);
+
+    const swapAt =
+      theme === "dark" ? (darkEffect === "scanline" ? 480 : 820) : 1050;
+    const revealAt =
+      theme === "dark" ? (darkEffect === "scanline" ? 640 : 1140) : 1650;
+    const doneAt =
+      theme === "dark" ? (darkEffect === "scanline" ? 1180 : 1960) : 2600;
+
+    setInkTransition({ item, origin, phase: "filling", darkEffect });
 
     const holdTimer = window.setTimeout(() => {
       setInkTransition((prev) => (prev ? { ...prev, phase: "holding" } : null));
@@ -149,17 +162,17 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       } else {
         window.scrollTo({ top: 0, behavior: "auto" });
       }
-    }, 1050);
+    }, swapAt);
 
     const revealTimer = window.setTimeout(() => {
       setInkTransition((prev) =>
         prev ? { ...prev, phase: "revealing" } : null
       );
-    }, 1650);
+    }, revealAt);
 
     const doneTimer = window.setTimeout(() => {
       setInkTransition(null);
-    }, 2600);
+    }, doneAt);
 
     timersRef.current = [holdTimer, revealTimer, doneTimer];
   };
@@ -212,6 +225,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           <Navbar
             miosOpen={miosOpen}
             theme={theme}
+            onToggleTheme={toggleTheme}
             onToggleMios={() => setMiosOpen((prev) => !prev)}
             onNavigate={(href, e) => triggerInkNavigate(href, e)}
           />

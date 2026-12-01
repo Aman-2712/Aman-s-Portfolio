@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Moon, Sparkles, Sun } from "lucide-react";
 
 const ROUTE_META: Record<string, { code: string; label: string }> = {
   "/": { code: "00", label: "Overview" },
@@ -16,11 +16,13 @@ const ROUTE_META: Record<string, { code: string; label: string }> = {
 export function Navbar({
   miosOpen = false,
   theme = "dark",
+  onToggleTheme,
   onToggleMios,
   onNavigate,
 }: {
   miosOpen?: boolean;
   theme?: "dark" | "light";
+  onToggleTheme?: () => void;
   onToggleMios: () => void;
   onNavigate?: (href: string, e: React.MouseEvent<HTMLElement>) => void;
 }) {
@@ -30,6 +32,7 @@ export function Navbar({
     (pathname === "/about" ||
       pathname === "/projects" ||
       pathname === "/contact");
+  const isDark = theme === "dark";
   const currentRoute = ROUTE_META[pathname] || ROUTE_META["/"];
 
   return (
@@ -37,20 +40,20 @@ export function Navbar({
       className={`sticky top-0 z-40 w-full border-b backdrop-blur-xl transition-colors duration-300 ${
         isCrimsonHeader
           ? "border-white/15 bg-[#460910]/90 text-[#F7F5F0] bg-rich-crimson"
-          : theme === "dark"
-            ? "border-edge bg-black/82 text-ink bg-warm-grid"
+          : isDark
+            ? "border-edge bg-black/88 text-ink bg-warm-grid"
             : "border-edge bg-canvas/88 text-ink bg-warm-grid"
       }`}
     >
-      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-8 md:pl-24">
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-2.5 min-[360px]:px-3 sm:px-8 md:pl-24">
         {/* Left Identity Block (Untruncated across 320px -> 1920px) */}
         <Link
           href="/"
           onClick={(e) => onNavigate?.("/", e)}
-          className="group flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
+          className="group flex min-w-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
         >
           <span
-            className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl font-heading text-xs sm:text-sm font-bold shadow-sm transition-transform group-hover:scale-105 ${
+            className={`flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl font-heading text-[11px] min-[360px]:text-xs sm:text-sm font-bold shadow-sm transition-transform group-hover:scale-105 ${
               isCrimsonHeader
                 ? "bg-[#F7F5F0] text-[#580B13]"
                 : "bg-crimson text-brand-ink"
@@ -60,7 +63,7 @@ export function Navbar({
           </span>
           <div className="min-w-0">
             <span
-              className={`block whitespace-nowrap font-heading text-sm min-[420px]:text-base sm:text-lg font-bold leading-tight tracking-tight ${
+              className={`block whitespace-nowrap font-heading text-[13px] min-[360px]:text-sm min-[420px]:text-base sm:text-lg font-bold leading-tight tracking-tight ${
                 isCrimsonHeader ? "text-[#F7F5F0]" : "text-ink"
               }`}
             >
@@ -100,21 +103,47 @@ export function Navbar({
           <span className="font-semibold">{currentRoute.label}</span>
         </div>
 
-        {/* Right Action Frame (Click-to-toggle MiOs AI + Connect CTA) */}
+        {/* Right Action Frame (Top-Nav Theme Toggle + MiOs AI + Connect CTA) */}
         <div
-          className={`flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-full border p-1 ${
+          className={`flex shrink-0 items-center gap-0.5 min-[360px]:gap-1 sm:gap-1.5 rounded-full border p-0.5 min-[360px]:p-1 ${
             isCrimsonHeader
               ? "border-white/15 bg-[#36060C]/65"
               : "border-edge bg-surface/90 shadow-xs"
           }`}
         >
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={
+                isDark
+                  ? "Switch to Warm Light Theme"
+                  : "Switch to Pure Black Dark Theme"
+              }
+              title={isDark ? "Switch to Light View" : "Switch to Dark View"}
+              className={`inline-flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full transition cursor-pointer focus:outline-none focus-visible:ring-2 ${
+                isCrimsonHeader
+                  ? "text-[#F7F5F0] hover:bg-white/15 focus-visible:ring-white"
+                  : isDark
+                    ? "text-[#F4F7FB] hover:bg-white/12 focus-visible:ring-[#F4F7FB]"
+                    : "text-crimson-bright hover:bg-crimson/12 focus-visible:ring-crimson"
+              }`}
+            >
+              {isDark ? (
+                <Sun className="h-3.5 w-3.5" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" />
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onToggleMios}
             aria-expanded={miosOpen}
             aria-pressed={miosOpen}
             aria-label={miosOpen ? "Close MiOs AI" : "Open MiOs AI"}
-            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 min-[360px]:gap-1.5 rounded-full px-1.5 min-[360px]:px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
               miosOpen
                 ? isCrimsonHeader
                   ? "bg-amber-300 text-[#1A1414] shadow-xs"
@@ -132,7 +161,7 @@ export function Navbar({
           <Link
             href="/contact"
             onClick={(e) => onNavigate?.("/contact", e)}
-            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-2 min-[360px]:px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition focus:outline-none focus-visible:ring-2 ${
               isCrimsonHeader
                 ? "bg-[#F7F5F0] text-[#580B13] hover:bg-white focus-visible:ring-white"
                 : "bg-crimson text-brand-ink hover:bg-crimson-deep focus-visible:ring-crimson-bright"

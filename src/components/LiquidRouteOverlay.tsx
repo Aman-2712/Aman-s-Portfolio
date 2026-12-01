@@ -2,18 +2,22 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { DockNavItem } from "./FloatingNavDock";
+import {
+  DarkRouteTransitionLayer,
+  type DarkTransitionEffect,
+} from "./DarkRouteTransitions";
 
 export interface ActiveInkTransition {
   item: DockNavItem;
   origin: { x: number; y: number };
   phase: "filling" | "holding" | "revealing";
+  darkEffect?: DarkTransitionEffect;
 }
 
 /**
- * Unhurried, Silky Full-Screen Liquid Ink Bleed Curtain (~2.6s total):
- * 1. "filling" (0–1050ms): Liquid ink blooms smoothly outward from the clicked button/icon across the entire viewport.
- * 2. "holding" (1050–1650ms): Calm full-screen color pause while the destination route renders underneath.
- * 3. "revealing" (1650–2600ms): Graceful diagonal wipe (top-right -> bottom-left) unveiling the ready page.
+ * Dual-Theme Route Transition Orchestrator:
+ * - Dark Theme: Pure Black & Cloud signature effects (Eclipse, Spotlight Iris, Obsidian Smoke, Scanline Cut, Silver Laser Grid, Liquid Mercury, Velvet Louvers, Starlight Shockwave).
+ * - Light Theme: Original Liquid Ink Bleed Curtain in Warm Stone & Classic Crimson.
  */
 export function LiquidRouteOverlay({
   transition,
@@ -26,30 +30,23 @@ export function LiquidRouteOverlay({
 
   if (!transition || prefersReduced) return null;
 
-  const { item, origin, phase } = transition;
+  const { item, origin, phase, darkEffect } = transition;
+
+  if (theme === "dark") {
+    return (
+      <DarkRouteTransitionLayer
+        item={item}
+        origin={origin}
+        phase={phase}
+        effect={darkEffect ?? "eclipse"}
+      />
+    );
+  }
+
   const isWarmMain = item.palette === "warm-main";
-  const mainInk =
-    theme === "dark"
-      ? isWarmMain
-        ? "#000000"
-        : "#0B0D12"
-      : isWarmMain
-        ? "#ECE9E2"
-        : "#5C0E16";
-  const accentRim =
-    theme === "dark"
-      ? isWarmMain
-        ? "#E2E8F0"
-        : "#F4F7FB"
-      : isWarmMain
-        ? "#7A121D"
-        : "#ECE9E2";
-  const labelColor =
-    theme === "dark"
-      ? "#F4F7FB"
-      : isWarmMain
-        ? "#7A121D"
-        : "#F7F5F0";
+  const mainInk = isWarmMain ? "#ECE9E2" : "#5C0E16";
+  const accentRim = isWarmMain ? "#7A121D" : "#ECE9E2";
+  const labelColor = isWarmMain ? "#7A121D" : "#F7F5F0";
 
   const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
   const vh = typeof window !== "undefined" ? window.innerHeight : 900;
