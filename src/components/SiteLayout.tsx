@@ -23,7 +23,7 @@ import {
   ActiveInkTransition,
   LiquidRouteOverlay,
 } from "./LiquidRouteOverlay";
-import { pickDarkTransitionEffect } from "./DarkRouteTransitions";
+import { DARK_SMOKE_TIMING } from "./DarkRouteTransitions";
 
 export type ThemeMode = "dark" | "light";
 
@@ -94,7 +94,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [inkTransition, setInkTransition] =
     useState<ActiveInkTransition | null>(null);
   const timersRef = useRef<number[]>([]);
-  const routeVisitCountsRef = useRef<Record<string, number>>({});
+  const transitionSeqRef = useRef(0);
   const router = useRouter();
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
@@ -124,6 +124,17 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
+      FLOATING_NAV_ITEMS.forEach((nav) => {
+        if (nav.href !== pathname) {
+          router.prefetch(nav.href);
+        }
+      });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [pathname, router]);
+
+  useEffect(() => {
     return () => clearTimers();
   }, []);
 
@@ -132,6 +143,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     origin: { x: number; y: number }
   ) => {
     clearTimers();
+    setMiosOpen(false);
 
     if (prefersReduced) {
       if (pathname !== item.href) {
@@ -142,21 +154,19 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const count = routeVisitCountsRef.current[item.href] ?? 0;
-    routeVisitCountsRef.current[item.href] = count + 1;
-    const darkEffect = pickDarkTransitionEffect(item.href, count);
+    transitionSeqRef.current += 1;
+    const seqKey = transitionSeqRef.current;
 
-    const swapAt =
-      theme === "dark" ? (darkEffect === "scanline" ? 480 : 820) : 1050;
-    const revealAt =
-      theme === "dark" ? (darkEffect === "scanline" ? 640 : 1140) : 1650;
-    const doneAt =
-      theme === "dark" ? (darkEffect === "scanline" ? 1180 : 1960) : 2600;
+    const swapAt = theme === "dark" ? DARK_SMOKE_TIMING.swapAt : 1050;
+    const revealAt = theme === "dark" ? DARK_SMOKE_TIMING.revealAt : 1650;
+    const doneAt = theme === "dark" ? DARK_SMOKE_TIMING.doneAt : 2600;
 
-    setInkTransition({ item, origin, phase: "filling", darkEffect });
+    setInkTransition({ key: seqKey, item, origin, phase: "filling" });
 
     const holdTimer = window.setTimeout(() => {
-      setInkTransition((prev) => (prev ? { ...prev, phase: "holding" } : null));
+      setInkTransition((prev) =>
+        prev && prev.key === seqKey ? { ...prev, phase: "holding" } : prev
+      );
       if (pathname !== item.href) {
         router.push(item.href);
       } else {
@@ -166,12 +176,12 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
     const revealTimer = window.setTimeout(() => {
       setInkTransition((prev) =>
-        prev ? { ...prev, phase: "revealing" } : null
+        prev && prev.key === seqKey ? { ...prev, phase: "revealing" } : prev
       );
     }, revealAt);
 
     const doneTimer = window.setTimeout(() => {
-      setInkTransition(null);
+      setInkTransition((prev) => (prev && prev.key === seqKey ? null : prev));
     }, doneAt);
 
     timersRef.current = [holdTimer, revealTimer, doneTimer];
@@ -189,14 +199,14 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       FLOATING_NAV_ITEMS[0];
 
     let origin = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    if (e?.currentTarget) {
+    if (e && (e.clientX > 0 || e.clientY > 0)) {
+      origin = { x: e.clientX, y: e.clientY };
+    } else if (e?.currentTarget) {
       const rect = e.currentTarget.getBoundingClientRect();
       origin = {
         x: rect.left + rect.width / 2,
         y: rect.top + rect.height / 2,
       };
-    } else if (e) {
-      origin = { x: e.clientX, y: e.clientY };
     }
 
     handleDockRoute(targetItem, origin);

@@ -2,21 +2,18 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { DockNavItem } from "./FloatingNavDock";
-import {
-  DarkRouteTransitionLayer,
-  type DarkTransitionEffect,
-} from "./DarkRouteTransitions";
+import { DarkRouteTransitionLayer } from "./DarkRouteTransitions";
 
 export interface ActiveInkTransition {
+  key: number;
   item: DockNavItem;
   origin: { x: number; y: number };
   phase: "filling" | "holding" | "revealing";
-  darkEffect?: DarkTransitionEffect;
 }
 
 /**
  * Dual-Theme Route Transition Orchestrator:
- * - Dark Theme: Pure Black & Cloud signature effects (Eclipse, Spotlight Iris, Obsidian Smoke, Scanline Cut, Silver Laser Grid, Liquid Mercury, Velvet Louvers, Starlight Shockwave).
+ * - Dark Theme: Unified Obsidian Smoke volumetric fog wipe across all icons and links.
  * - Light Theme: Original Liquid Ink Bleed Curtain in Warm Stone & Classic Crimson.
  */
 export function LiquidRouteOverlay({
@@ -30,15 +27,15 @@ export function LiquidRouteOverlay({
 
   if (!transition || prefersReduced) return null;
 
-  const { item, origin, phase, darkEffect } = transition;
+  const { key, item, origin, phase } = transition;
 
   if (theme === "dark") {
     return (
       <DarkRouteTransitionLayer
+        key={key}
         item={item}
         origin={origin}
         phase={phase}
-        effect={darkEffect ?? "eclipse"}
       />
     );
   }
@@ -97,7 +94,7 @@ export function LiquidRouteOverlay({
 
   return (
     <motion.div
-      key={`${item.id}-${Math.round(origin.x)}-${Math.round(origin.y)}`}
+      key={key}
       aria-hidden="true"
       initial={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
       animate={{ clipPath: curtainClip }}
