@@ -7,14 +7,12 @@ import {
   ArrowUpRight,
   Mail,
   Moon,
-  Orbit,
   QrCode,
   Sparkles,
   Sun,
 } from "lucide-react";
 import { PORTFOLIO_IDENTITY, SOCIAL_LINKS } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon, XIcon } from "./BrandIcons";
-import { DARK_GRAPHICS_OPTIONS } from "./DarkGraphicsLayer";
 import { InstagramTreeButton } from "./InstagramTreeButton";
 import { PortfolioQrModal } from "./PortfolioQrModal";
 import { useMios } from "./SiteLayout";
@@ -41,19 +39,8 @@ const FOOTER_LINKS = [
 ];
 
 export function Footer() {
-  const {
-    openMios,
-    triggerInkNavigate,
-    theme,
-    graphicsMode,
-    toggleTheme,
-    cycleGraphicsMode,
-  } = useMios();
+  const { openMios, triggerInkNavigate, theme, toggleTheme } = useMios();
   const [qrOpen, setQrOpen] = useState(false);
-
-  const activeGfx =
-    DARK_GRAPHICS_OPTIONS.find((o) => o.id === graphicsMode) ||
-    DARK_GRAPHICS_OPTIONS[0];
 
   return (
     <footer className="relative overflow-x-clip border-t border-white/12 bg-footer-band pt-16 pb-40 md:pb-14 text-band-ink">
@@ -119,18 +106,6 @@ export function Footer() {
                 <QrCode className="h-3.5 w-3.5" />
                 Business Card QR
               </button>
-
-              {theme === "dark" && (
-                <button
-                  type="button"
-                  onClick={cycleGraphicsMode}
-                  aria-label={`Cycle Graphics Mode (Current: ${activeGfx.label})`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2.5 font-mono text-[11px] font-semibold text-band-ink transition hover:border-white/50 hover:bg-white/12 cursor-pointer"
-                >
-                  <Orbit className="h-3.5 w-3.5 text-band-eyebrow" />
-                  FX: {activeGfx.shortLabel}
-                </button>
-              )}
 
               <button
                 type="button"
