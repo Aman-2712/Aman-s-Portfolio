@@ -63,8 +63,8 @@ export function PortraitFlipCard() {
           className="preserve-3d relative h-full w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D] rounded-[24px]"
         >
           {/* FRONT: Burgundy Red-Shirt Portrait with Luminous Glow */}
-          <div className="backface-hidden absolute inset-0 rounded-[24px] p-[4px] bg-gradient-to-br from-[#7A121D] via-[#9B1C2C] to-[#1A1414]/70 shadow-[0_0_55px_rgba(122,18,29,0.34)]">
-            <div className="relative h-full w-full overflow-hidden rounded-[20px] border-2 border-[#F7F5F0] bg-[#1A1414]">
+          <div className="backface-hidden absolute inset-0 rounded-[24px] p-[4px] bg-gradient-to-br from-[#9B1C2C] via-[#7A121D] to-[#091120] shadow-[0_0_55px_rgba(155,28,44,0.38)]">
+            <div className="relative h-full w-full overflow-hidden rounded-[20px] border-2 border-[#D6CFC2]/70 bg-[#091120]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/nadeem-redshirt.jpg"
@@ -77,19 +77,19 @@ export function PortraitFlipCard() {
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                 style={{
                   opacity: spot.hovered ? 0.65 : 0.2,
-                  background: `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(247,245,240,0.34), rgba(122,18,29,0.18) 38%, transparent 68%)`,
+                  background: `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(236,230,219,0.34), rgba(155,28,44,0.2) 38%, transparent 68%)`,
                 }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-[14px] border border-[#F7F5F0]/65 shadow-[inset_0_0_24px_rgba(122,18,29,0.28)]"
+                className="pointer-events-none absolute inset-3 rounded-[14px] border border-[#ECE6DB]/55 shadow-[inset_0_0_24px_rgba(155,28,44,0.28)]"
               />
             </div>
           </div>
 
           {/* BACK: Matching Burgundy Red-Shirt Studio Ghibli Portrait with Warm Glow */}
-          <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-[24px] p-[4px] bg-gradient-to-br from-[#9A5B13] via-[#7A121D] to-[#580B13] shadow-[0_0_55px_rgba(154,91,19,0.38)]">
-            <div className="relative h-full w-full overflow-hidden rounded-[20px] border-2 border-[#F7F5F0] bg-[#1A1414]">
+          <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-[24px] p-[4px] bg-gradient-to-br from-[#9A5B13] via-[#9B1C2C] to-[#091120] shadow-[0_0_55px_rgba(154,91,19,0.42)]">
+            <div className="relative h-full w-full overflow-hidden rounded-[20px] border-2 border-[#D6CFC2]/70 bg-[#091120]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/nadeem-redshirt-ghibli.jpg"

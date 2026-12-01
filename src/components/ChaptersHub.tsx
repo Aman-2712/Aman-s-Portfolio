@@ -110,30 +110,30 @@ export function ChaptersHub() {
       <div
         className={`group flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
           isHovered
-            ? "border-[#7A121D] bg-[#F7F5F0] -translate-y-1 shadow-[0_18px_40px_rgba(122,18,29,0.16)]"
-            : "border-[#1A1414]/14 bg-[#F7F5F0]/95 shadow-sm hover:border-[#7A121D]/70"
+            ? "border-crimson-bright bg-surface -translate-y-1 shadow-[0_18px_40px_rgba(155,28,44,0.22)]"
+            : "border-edge bg-surface/95 shadow-sm hover:border-crimson-bright/70"
         }`}
       >
         <div className="flex items-center justify-between gap-2">
           <span
             className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
               isHovered
-                ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-                : "border-[#7A121D]/20 bg-[#ECE9E2] text-[#7A121D]"
+                ? "border-crimson bg-crimson text-[#F7F5F0]"
+                : "border-crimson/25 bg-surface-raised text-crimson-bright"
             }`}
           >
             <Icon className="h-4 w-4" />
           </span>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A121D]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-crimson-bright">
             {node.tag}
           </span>
-          <ArrowUpRight className="h-4 w-4 text-[#5A504B] transition group-hover:text-[#7A121D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-4 w-4 text-muted transition group-hover:text-crimson-bright group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
 
-        <h3 className="mt-3 font-heading text-base sm:text-lg font-bold text-[#1A1414]">
+        <h3 className="mt-3 font-heading text-base sm:text-lg font-bold text-ink">
           {node.title}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-[#5A504B]">
+        <p className="mt-1 text-xs leading-relaxed text-muted">
           {node.desc}
         </p>
       </div>
@@ -160,7 +160,7 @@ export function ChaptersHub() {
                 {open && (
                   <path
                     d={pathD}
-                    stroke="rgba(26,20,20,0.12)"
+                    stroke="var(--border-edge-strong)"
                     strokeWidth="2"
                     strokeDasharray="4 6"
                   />
@@ -172,7 +172,7 @@ export function ChaptersHub() {
                     initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
                     animate={{
                       pathLength: 1,
-                      opacity: activeSpoke ? 1 : 0.72,
+                      opacity: activeSpoke ? 1 : 0.78,
                     }}
                     transition={{
                       pathLength: {
@@ -182,7 +182,7 @@ export function ChaptersHub() {
                       },
                       opacity: { duration: 0.2 },
                     }}
-                    stroke={activeSpoke ? "#7A121D" : "#5C0E16"}
+                    stroke={activeSpoke ? "var(--brand-crimson-bright)" : "var(--brand-crimson)"}
                     strokeWidth={activeSpoke ? 3.2 : 2.2}
                     strokeLinecap="round"
                   />
@@ -196,8 +196,8 @@ export function ChaptersHub() {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.3 + idx * 0.05 }}
-                    fill={activeSpoke ? "#7A121D" : "#ECE9E2"}
-                    stroke="#7A121D"
+                    fill={activeSpoke ? "var(--brand-crimson-bright)" : "var(--bg-canvas)"}
+                    stroke="var(--brand-crimson-bright)"
                     strokeWidth="2"
                   />
                 )}
@@ -216,23 +216,23 @@ export function ChaptersHub() {
             whileTap={{ scale: 0.97 }}
             className={`relative flex h-36 w-56 xl:w-60 flex-col items-center justify-center rounded-2xl border-2 px-4 text-center transition-all duration-300 cursor-pointer ${
               open
-                ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-[0_22px_55px_rgba(122,18,29,0.34)]"
-                : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414] shadow-[0_18px_45px_rgba(26,20,20,0.12)] hover:bg-[#7A121D] hover:text-[#F7F5F0]"
+                ? "border-crimson bg-crimson text-[#F7F5F0] shadow-[0_22px_55px_rgba(155,28,44,0.42)]"
+                : "border-crimson bg-surface text-ink shadow-[0_18px_45px_rgba(4,8,18,0.28)] hover:bg-crimson hover:text-[#F7F5F0]"
             }`}
           >
             {/* Outer subtle pulse halo when collapsed */}
             {!open && !prefersReduced && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 rounded-3xl border border-[#7A121D]/35 animate-ping opacity-40"
+                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/40 animate-ping opacity-40"
               />
             )}
 
             <span
               className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
                 open
-                  ? "bg-[#ECE9E2] text-[#5C0E16]"
-                  : "bg-[#7A121D]/12 text-[#7A121D]"
+                  ? "bg-[#ECE6DB] text-[#580B13]"
+                  : "bg-crimson/15 text-crimson-bright"
               }`}
             >
               <Layers className="h-5 w-5" />
@@ -242,7 +242,7 @@ export function ChaptersHub() {
             </span>
             <span
               className={`mt-1 whitespace-nowrap font-mono text-[9.5px] xl:text-[10px] uppercase tracking-wider ${
-                open ? "text-amber-200" : "text-[#7A121D]"
+                open ? "text-amber-200" : "text-crimson-bright"
               }`}
             >
               {open ? "6 Connected · Click to Fold" : "Click to Expand (6)"}
@@ -320,8 +320,8 @@ export function ChaptersHub() {
           aria-expanded={open}
           className={`flex w-full max-w-xs flex-col items-center justify-center rounded-2xl border-2 px-6 py-5 text-center shadow-md transition-all cursor-pointer ${
             open
-              ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-              : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414]"
+              ? "border-crimson bg-crimson text-[#F7F5F0]"
+              : "border-crimson bg-surface text-ink"
           }`}
         >
           <Layers className="h-5 w-5" />
@@ -330,7 +330,7 @@ export function ChaptersHub() {
           </span>
           <span
             className={`mt-1 font-mono text-[10px] uppercase tracking-widest ${
-              open ? "text-amber-200" : "text-[#7A121D]"
+              open ? "text-amber-200" : "text-crimson-bright"
             }`}
           >
             {open ? "6 Connected · Tap to Close" : "Tap to Expand (6)"}
@@ -344,7 +344,7 @@ export function ChaptersHub() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.3 }}
-              className="relative mt-6 w-full max-w-md space-y-3 pl-6 border-l-2 border-[#7A121D]/40"
+              className="relative mt-6 w-full max-w-md space-y-3 pl-6 border-l-2 border-crimson/45"
             >
               {CHAPTER_NODES.map((node, idx) => (
                 <motion.div
@@ -356,7 +356,7 @@ export function ChaptersHub() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-6 top-1/2 h-[2px] w-5 bg-[#7A121D]/60"
+                    className="absolute -left-6 top-1/2 h-[2px] w-5 bg-crimson/65"
                   />
                   {node.href ? (
                     <Link

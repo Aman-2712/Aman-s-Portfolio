@@ -79,21 +79,21 @@ export function JourneyBuildHub() {
         aria-pressed={isActive}
         className={`w-full text-left rounded-2xl border p-4 transition-all duration-300 cursor-pointer touch-manipulation ${
           isActive
-            ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] -translate-y-0.5 shadow-[0_18px_40px_rgba(122,18,29,0.22)]"
-            : "border-[#1A1414]/14 bg-[#F7F5F0] text-[#1A1414] shadow-sm hover:border-[#7A121D]/65"
+            ? "border-crimson bg-crimson text-[#F7F5F0] -translate-y-0.5 shadow-[0_18px_40px_rgba(155,28,44,0.28)]"
+            : "border-edge bg-surface text-ink shadow-sm hover:border-crimson-bright/65"
         }`}
       >
         <div className="flex items-center justify-between gap-2">
           <span
             className={`font-mono text-xs font-bold ${
-              isActive ? "text-amber-300" : "text-[#7A121D]"
+              isActive ? "text-amber-300" : "text-crimson-bright"
             }`}
           >
             STEP 0{idx + 1}
           </span>
           <span
             className={`h-2 w-2 rounded-full ${
-              isActive ? "bg-amber-300" : "bg-[#7A121D]/30"
+              isActive ? "bg-amber-300" : "bg-crimson/35"
             }`}
           />
         </div>
@@ -102,7 +102,7 @@ export function JourneyBuildHub() {
         </h4>
         <p
           className={`mt-1 text-xs leading-relaxed ${
-            isActive ? "text-[#E3DFD6]/90" : "text-[#5A504B]"
+            isActive ? "text-[#ECE6DB]/90" : "text-muted"
           }`}
         >
           {stage.detail}
@@ -131,7 +131,7 @@ export function JourneyBuildHub() {
                 {open && (
                   <path
                     d={pathD}
-                    stroke="rgba(26,20,20,0.12)"
+                    stroke="var(--border-edge-strong)"
                     strokeWidth="2"
                     strokeDasharray="4 6"
                   />
@@ -142,7 +142,7 @@ export function JourneyBuildHub() {
                     initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
                     animate={{
                       pathLength: 1,
-                      opacity: activeSpoke ? 1 : 0.65,
+                      opacity: activeSpoke ? 1 : 0.72,
                     }}
                     transition={{
                       pathLength: {
@@ -152,7 +152,7 @@ export function JourneyBuildHub() {
                       },
                       opacity: { duration: 0.2 },
                     }}
-                    stroke={activeSpoke ? "#7A121D" : "#5C0E16"}
+                    stroke={activeSpoke ? "var(--brand-crimson-bright)" : "var(--brand-crimson)"}
                     strokeWidth={activeSpoke ? 3.2 : 2}
                     strokeLinecap="round"
                   />
@@ -172,21 +172,21 @@ export function JourneyBuildHub() {
             whileTap={{ scale: 0.97 }}
             className={`relative flex h-36 w-56 xl:w-60 flex-col items-center justify-center rounded-2xl border-2 px-4 text-center transition-all duration-300 cursor-pointer touch-manipulation ${
               open
-                ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-[0_22px_55px_rgba(122,18,29,0.34)]"
-                : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414] shadow-[0_18px_45px_rgba(26,20,20,0.12)] hover:bg-[#7A121D] hover:text-[#F7F5F0]"
+                ? "border-crimson bg-crimson text-[#F7F5F0] shadow-[0_22px_55px_rgba(155,28,44,0.4)]"
+                : "border-crimson bg-surface text-ink shadow-[0_18px_45px_rgba(4,8,18,0.28)] hover:bg-crimson hover:text-[#F7F5F0]"
             }`}
           >
             {!open && !prefersReduced && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 rounded-3xl border border-[#7A121D]/35 animate-ping opacity-40"
+                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/40 animate-ping opacity-40"
               />
             )}
             <span
               className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
                 open
-                  ? "bg-[#ECE9E2] text-[#5C0E16]"
-                  : "bg-[#7A121D]/12 text-[#7A121D]"
+                  ? "bg-[#ECE6DB] text-[#580B13]"
+                  : "bg-crimson/15 text-crimson-bright"
               }`}
             >
               <Compass className="h-5 w-5" />
@@ -196,7 +196,7 @@ export function JourneyBuildHub() {
             </span>
             <span
               className={`mt-1 whitespace-nowrap font-mono text-[9.5px] xl:text-[10px] uppercase tracking-wider ${
-                open ? "text-amber-200" : "text-[#7A121D]"
+                open ? "text-amber-200" : "text-crimson-bright"
               }`}
             >
               {open ? "8-Step Loop · Click to Fold" : "Click to Expand (8)"}
@@ -257,8 +257,8 @@ export function JourneyBuildHub() {
           aria-expanded={open}
           className={`flex w-full max-w-xs flex-col items-center justify-center rounded-2xl border-2 px-6 py-5 text-center shadow-md transition-all cursor-pointer touch-manipulation ${
             open
-              ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-              : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414]"
+              ? "border-crimson bg-crimson text-[#F7F5F0]"
+              : "border-crimson bg-surface text-ink"
           }`}
         >
           <Compass className="h-5 w-5" />
@@ -267,7 +267,7 @@ export function JourneyBuildHub() {
           </span>
           <span
             className={`mt-1 font-mono text-[10px] uppercase tracking-widest ${
-              open ? "text-amber-200" : "text-[#7A121D]"
+              open ? "text-amber-200" : "text-crimson-bright"
             }`}
           >
             {open ? "8-Step Loop · Tap to Close" : "Tap to Expand (8)"}
@@ -281,7 +281,7 @@ export function JourneyBuildHub() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.3 }}
-              className="relative mt-6 w-full max-w-xl space-y-3 pl-6 border-l-2 border-[#7A121D]/40"
+              className="relative mt-6 w-full max-w-xl space-y-3 pl-6 border-l-2 border-crimson/45"
             >
               {JOURNEY_STAGES.map((stage, idx) => (
                 <motion.div
@@ -293,7 +293,7 @@ export function JourneyBuildHub() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-6 top-1/2 h-[2px] w-5 bg-[#7A121D]/60"
+                    className="absolute -left-6 top-1/2 h-[2px] w-5 bg-crimson/65"
                   />
                   {renderStepCard(idx, selectedIdx === idx)}
                 </motion.div>

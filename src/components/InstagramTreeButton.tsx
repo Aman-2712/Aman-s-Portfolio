@@ -72,11 +72,11 @@ export function InstagramTreeButton({
   const btnStyle =
     variant === "dark"
       ? open
-        ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-        : "border-white/15 bg-white/5 text-[#ECE9E2] hover:border-[#7A121D] hover:bg-[#7A121D]"
+        ? "border-crimson bg-crimson text-[#F7F5F0]"
+        : "border-white/15 bg-white/5 text-[#ECE6DB] hover:border-crimson hover:bg-crimson"
       : open
-        ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-md"
-        : "border-[#1A1414]/12 bg-[#F7F5F0] text-[#1A1414] shadow-xs hover:border-[#7A121D] hover:bg-[#7A121D] hover:text-[#F7F5F0]";
+        ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md"
+        : "border-edge bg-surface text-ink shadow-xs hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0]";
 
   const trunkRatioX = (layout.trunkX / layout.width) * 440;
 
@@ -123,7 +123,7 @@ export function InstagramTreeButton({
               {direction === "down" && (
                 <svg
                   viewBox="0 0 440 28"
-                  className="h-6 sm:h-7 w-full text-[#7A121D]"
+                  className="h-6 sm:h-7 w-full text-crimson-bright"
                   fill="none"
                   aria-hidden="true"
                 >
@@ -147,7 +147,7 @@ export function InstagramTreeButton({
               )}
 
               {/* 3 Tree Leaf Cards — full handles visible on mobile & desktop */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-2xl border border-[#7A121D]/30 bg-[#F7F5F0] p-2.5 shadow-[0_18px_50px_rgba(26,20,20,0.28)]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-2xl border border-crimson/35 bg-surface p-2.5 shadow-[0_18px_50px_rgba(4,8,18,0.48)]">
                 {IG_ACCOUNTS.map((acc) => (
                   <a
                     key={acc.id}
@@ -155,22 +155,22 @@ export function InstagramTreeButton({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setOpen(false)}
-                    className="group flex sm:flex-col items-center justify-between sm:justify-center gap-2 rounded-xl border border-[#1A1414]/10 bg-[#ECE9E2] px-3 py-2.5 text-left sm:text-center transition hover:border-[#7A121D] hover:bg-[#7A121D] hover:text-[#F7F5F0]"
+                    className="group flex sm:flex-col items-center justify-between sm:justify-center gap-2 rounded-xl border border-edge bg-surface-raised px-3 py-2.5 text-left sm:text-center transition hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0]"
                   >
                     <div className="flex sm:flex-col items-center gap-2.5 sm:gap-1.5 min-w-0">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F7F5F0] text-[#7A121D] group-hover:bg-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface text-crimson-bright group-hover:bg-white group-hover:text-[#7A121D]">
                         <InstagramIcon className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0">
-                        <span className="block font-mono text-[10px] font-bold uppercase tracking-wide text-[#1A1414] group-hover:text-[#F7F5F0]">
+                        <span className="block font-mono text-[10px] font-bold uppercase tracking-wide text-ink group-hover:text-[#F7F5F0]">
                           {acc.tag || "Profile"}
                         </span>
-                        <span className="block font-mono text-[10px] leading-tight text-[#5A504B] break-all sm:whitespace-nowrap group-hover:text-[#F7F5F0]/90">
+                        <span className="block font-mono text-[10px] leading-tight text-muted break-all sm:whitespace-nowrap group-hover:text-[#F7F5F0]/90">
                           {acc.handle}
                         </span>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#7A121D] group-hover:text-[#F7F5F0]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-crimson-bright group-hover:text-[#F7F5F0]" />
                   </a>
                 ))}
               </div>
@@ -178,7 +178,7 @@ export function InstagramTreeButton({
               {direction === "up" && (
                 <svg
                   viewBox="0 0 440 28"
-                  className="h-6 sm:h-7 w-full text-[#7A121D]"
+                  className="h-6 sm:h-7 w-full text-crimson-bright"
                   fill="none"
                   aria-hidden="true"
                 >

@@ -8,7 +8,9 @@ import {
   GitBranch,
   Home,
   Mail,
+  Moon,
   Sparkles,
+  Sun,
   User,
 } from "lucide-react";
 
@@ -83,10 +85,14 @@ export const FLOATING_NAV_ITEMS: DockNavItem[] = [
 
 export function FloatingNavDock({
   miosOpen = false,
+  theme = "dark",
+  onToggleTheme,
   onTriggerRoute,
   onToggleMios,
 }: {
   miosOpen?: boolean;
+  theme?: "dark" | "light";
+  onToggleTheme?: () => void;
   onTriggerRoute: (
     item: DockNavItem,
     origin: { x: number; y: number }
@@ -95,6 +101,7 @@ export function FloatingNavDock({
 }) {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
+  const isDark = theme === "dark";
 
   const handleClick = (
     e: React.MouseEvent<HTMLButtonElement>,
@@ -109,10 +116,14 @@ export function FloatingNavDock({
 
   return (
     <>
-      {/* Desktop Floating Left Capsule Dock */}
+      {/* Desktop Floating Left Capsule Dock (Midnight Navy Stone Pill in Dark Mode) */}
       <nav
         aria-label="Floating Left Icon Navigation"
-        className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-1.5 lg:gap-2 max-h-[calc(100dvh-5.5rem)] rounded-full border border-white/15 bg-[#1B1314]/92 px-2 py-2.5 shadow-[0_22px_55px_rgba(26,20,20,0.38)] backdrop-blur-xl"
+        className={`fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-1.5 lg:gap-2 max-h-[calc(100dvh-4.5rem)] rounded-full border px-2 py-2.5 shadow-[0_22px_55px_rgba(4,8,18,0.52)] backdrop-blur-xl ${
+          isDark
+            ? "border-[#D6CFC2]/16 bg-[#0B1325]/92"
+            : "border-white/15 bg-[#1B1314]/92"
+        }`}
       >
         {/* Top MiOs AI Toggle Circle */}
         <button
@@ -122,19 +133,19 @@ export function FloatingNavDock({
           aria-pressed={miosOpen}
           aria-label={miosOpen ? "Close MiOs AI" : "Open MiOs AI"}
           title={miosOpen ? "Close MiOs AI" : "Ask MiOs AI"}
-          className={`group relative flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full shadow-inner transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5F0] ${
+          className={`group relative flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full shadow-inner transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE6DB] ${
             miosOpen
-              ? "bg-amber-300 text-[#4A0911] ring-2 ring-amber-200/70"
-              : "bg-gradient-to-b from-[#4B4141] to-[#2D2525] text-[#F7F5F0] hover:from-[#7A121D] hover:to-[#580B13]"
+              ? "bg-amber-300 text-[#091120] ring-2 ring-amber-200/70"
+              : "bg-gradient-to-b from-[#1A2947] to-[#0E182D] text-[#ECE6DB] hover:from-[#9B1C2C] hover:to-[#6B0F1B]"
           }`}
         >
           <Sparkles className="h-4 w-4 transition-transform group-hover:scale-110" />
-          <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full border border-[#7A121D]/30 bg-[#1A1414] px-3 py-1 font-mono text-[11px] font-semibold text-[#F7F5F0] opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100">
+          <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full border border-[#D6CFC2]/20 bg-[#091120] px-3 py-1 font-mono text-[11px] font-semibold text-[#ECE6DB] opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100">
             {miosOpen ? "Close MiOs AI" : "MiOs AI"}
           </span>
         </button>
 
-        <div className="my-0.5 h-px w-6 bg-white/15" aria-hidden="true" />
+        <div className="my-0.5 h-px w-6 bg-[#D6CFC2]/15" aria-hidden="true" />
 
         {/* Route Icons */}
         {FLOATING_NAV_ITEMS.map((item) => {
@@ -154,7 +165,7 @@ export function FloatingNavDock({
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
               title={item.label}
-              className="group relative flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7F5F0]"
+              className="group relative flex h-10 w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE6DB]"
             >
               {active && (
                 <motion.span
@@ -166,8 +177,8 @@ export function FloatingNavDock({
                   }
                   className={`absolute inset-0 rounded-full ${
                     isWarmMain
-                      ? "bg-[#F7F5F0] shadow-[0_0_16px_rgba(247,245,240,0.3)] ring-2 ring-[#7A121D]/45"
-                      : "bg-[#8E1622] shadow-[0_0_18px_rgba(142,22,34,0.55)] ring-2 ring-amber-200/75"
+                      ? "bg-[#ECE6DB] shadow-[0_0_16px_rgba(236,230,219,0.28)] ring-2 ring-[#9B1C2C]/45"
+                      : "bg-[#9B1C2C] shadow-[0_0_18px_rgba(155,28,44,0.6)] ring-2 ring-[#D6CFC2]/65"
                   }`}
                 />
               )}
@@ -177,8 +188,8 @@ export function FloatingNavDock({
                   active
                     ? isWarmMain
                       ? "text-[#7A121D] scale-105"
-                      : "text-[#F7F5F0] scale-105"
-                    : "text-[#ECE9E2]/70 group-hover:text-white group-hover:scale-105"
+                      : "text-[#ECE6DB] scale-105"
+                    : "text-[#C7BFB1]/75 group-hover:text-white group-hover:scale-105"
                 }`}
               />
 
@@ -186,8 +197,8 @@ export function FloatingNavDock({
               <span
                 className={`pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-semibold opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 ${
                   isWarmMain
-                    ? "border-[#7A121D]/30 bg-[#F7F5F0] text-[#7A121D]"
-                    : "border-white/20 bg-[#7A121D] text-[#F7F5F0]"
+                    ? "border-[#9B1C2C]/35 bg-[#ECE6DB] text-[#7A121D]"
+                    : "border-white/20 bg-[#9B1C2C] text-[#ECE6DB]"
                 }`}
               >
                 {item.label}
@@ -195,12 +206,38 @@ export function FloatingNavDock({
             </button>
           );
         })}
+
+        {onToggleTheme && (
+          <>
+            <div className="my-0.5 h-px w-6 bg-[#D6CFC2]/15" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? "Switch to Warm Light Theme" : "Switch to Midnight Dark Theme"}
+              title={isDark ? "Switch to Light View" : "Switch to Dark View"}
+              className="group relative flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-full text-[#C7BFB1]/80 transition hover:bg-white/10 hover:text-amber-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE6DB]"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 text-amber-200" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+              <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full border border-[#D6CFC2]/20 bg-[#091120] px-3 py-1 font-mono text-[11px] font-semibold text-[#ECE6DB] opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100">
+                {isDark ? "Light View" : "Dark View"}
+              </span>
+            </button>
+          </>
+        )}
       </nav>
 
-      {/* Mobile Bottom Floating Capsule Dock (with MiOs AI toggle + high-contrast route icons) */}
+      {/* Mobile Bottom Floating Capsule Dock */}
       <nav
         aria-label="Mobile Floating Icon Navigation"
-        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 flex md:hidden items-center gap-0.5 min-[380px]:gap-1 max-w-[calc(100vw-1rem)] rounded-full border border-white/15 bg-[#1B1314]/94 p-1.5 shadow-[0_18px_42px_rgba(18,5,8,0.42)] backdrop-blur-xl touch-manipulation"
+        className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 flex md:hidden items-center gap-0.5 min-[380px]:gap-1 max-w-[calc(100vw-1rem)] rounded-full border p-1.5 shadow-[0_18px_42px_rgba(4,8,18,0.52)] backdrop-blur-xl touch-manipulation ${
+          isDark
+            ? "border-[#D6CFC2]/16 bg-[#0B1325]/94"
+            : "border-white/15 bg-[#1B1314]/94"
+        }`}
       >
         <button
           type="button"
@@ -210,14 +247,14 @@ export function FloatingNavDock({
           aria-label={miosOpen ? "Close MiOs AI" : "Open MiOs AI"}
           className={`relative flex h-9 w-9 min-[380px]:h-10 min-[380px]:w-10 items-center justify-center rounded-full transition cursor-pointer ${
             miosOpen
-              ? "bg-amber-300 text-[#4A0911] ring-1 ring-amber-200"
-              : "bg-white/10 text-amber-200 hover:bg-[#7A121D] hover:text-white"
+              ? "bg-amber-300 text-[#091120] ring-1 ring-amber-200"
+              : "bg-white/10 text-amber-200 hover:bg-[#9B1C2C] hover:text-white"
           }`}
         >
           <Sparkles className="h-[17px] w-[17px]" />
         </button>
 
-        <div className="mx-0.5 h-5 w-px bg-white/15" aria-hidden="true" />
+        <div className="mx-0.5 h-5 w-px bg-[#D6CFC2]/15" aria-hidden="true" />
 
         {FLOATING_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -246,8 +283,8 @@ export function FloatingNavDock({
                   }
                   className={`absolute inset-0 rounded-full ${
                     isWarmMain
-                      ? "bg-[#F7F5F0] shadow-sm"
-                      : "bg-[#8E1622] ring-1 ring-amber-200/75 shadow-sm"
+                      ? "bg-[#ECE6DB] shadow-sm"
+                      : "bg-[#9B1C2C] ring-1 ring-[#D6CFC2]/70 shadow-sm"
                   }`}
                 />
               )}
@@ -256,8 +293,8 @@ export function FloatingNavDock({
                   active
                     ? isWarmMain
                       ? "text-[#7A121D]"
-                      : "text-[#F7F5F0]"
-                    : "text-[#ECE9E2]/75"
+                      : "text-[#ECE6DB]"
+                    : "text-[#C7BFB1]/80"
                 }`}
               />
             </button>

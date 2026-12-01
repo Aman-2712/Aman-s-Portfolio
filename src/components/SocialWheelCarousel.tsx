@@ -172,8 +172,8 @@ function WheelOrb({
       <span
         className={`relative flex h-full w-full items-center justify-center rounded-full transition-all duration-300 ${
           isActive
-            ? "border-2 border-amber-300 bg-[#F7F5F0] text-[#7A121D] shadow-[0_18px_46px_rgba(18,2,5,0.48),0_0_28px_rgba(252,211,77,0.22),0_0_0_6px_rgba(252,211,77,0.14)] group-hover:scale-105 group-hover:bg-white"
-            : "border border-[#F7F5F0]/35 bg-[#F7F5F0]/12 text-[#F7F5F0] backdrop-blur-md shadow-[0_12px_30px_rgba(18,2,5,0.3)] ring-1 ring-inset ring-white/15 group-hover:border-[#F7F5F0] group-hover:bg-[#F7F5F0] group-hover:text-[#7A121D]"
+            ? "border-2 border-amber-300 bg-[#ECE6DB] text-[#580B13] shadow-[0_18px_46px_rgba(4,8,18,0.55),0_0_28px_rgba(252,211,77,0.22),0_0_0_6px_rgba(252,211,77,0.14)] group-hover:scale-105 group-hover:bg-white"
+            : "border border-[#D6CFC2]/30 bg-[#091120]/55 text-[#ECE6DB] backdrop-blur-md shadow-[0_12px_30px_rgba(4,8,18,0.4)] ring-1 ring-inset ring-white/10 group-hover:border-[#ECE6DB] group-hover:bg-[#ECE6DB] group-hover:text-[#580B13]"
         }`}
       >
         <span

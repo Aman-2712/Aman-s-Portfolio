@@ -28,15 +28,15 @@ export function HomeView() {
 
   return (
     <>
-      {/* HERO SECTION — ARCHITECTURAL GRID TEMPLATE */}
-      <section className="relative overflow-x-clip bg-[#ECE9E2] pt-10 pb-16 sm:pt-16 sm:pb-24 bg-warm-grid">
+      {/* HERO SECTION — MIDNIGHT NAVY ARCHITECTURAL GRID (DARK) / WARM GRID (LIGHT) */}
+      <section className="relative overflow-x-clip bg-canvas pt-10 pb-16 sm:pt-16 sm:pb-24 bg-warm-grid">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#7A121D]/10 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-crimson/14 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-[#7A121D]/6 blur-3xl"
+          className="pointer-events-none absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-crimson/10 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
@@ -47,28 +47,28 @@ export function HomeView() {
               transition={{ duration: 0.55 }}
               className="lg:col-span-7"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#1A1414]/12 bg-[#F7F5F0] px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.15em] text-[#433B37] shadow-xs">
-                <span className="h-2 w-2 rounded-full bg-[#15803D] animate-pulse" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.15em] text-stone shadow-xs">
+                <span className="h-2 w-2 rounded-full bg-[#22C55E] animate-pulse" />
                 <span>{PORTFOLIO_IDENTITY.availability}</span>
               </div>
 
-              <p className="mt-6 font-mono text-xs font-semibold tracking-[0.2em] text-[#7A121D]">
+              <p className="mt-6 font-mono text-xs font-semibold tracking-[0.2em] text-crimson-bright">
                 {PORTFOLIO_IDENTITY.heroLabel}
               </p>
 
-              <h1 className="mt-4 font-heading text-[2rem] min-[380px]:text-4xl sm:text-6xl lg:text-[3.9rem] font-bold leading-[1.06] tracking-tight text-[#1A1414]">
+              <h1 className="mt-4 font-heading text-[2rem] min-[380px]:text-4xl sm:text-6xl lg:text-[3.9rem] font-bold leading-[1.06] tracking-tight text-ink">
                 Hey, I&apos;m{" "}
-                <span className="text-[#7A121D]">
+                <span className="text-crimson-bright">
                   {PORTFOLIO_IDENTITY.fullName}
                 </span>
                 .
               </h1>
 
-              <p className="mt-4 font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1A1414]/90">
+              <p className="mt-4 font-heading text-xl sm:text-2xl font-bold tracking-tight text-stone">
                 {PORTFOLIO_IDENTITY.heroStatement}
               </p>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5A504B]">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
                 {PORTFOLIO_IDENTITY.heroParagraph}
               </p>
 
@@ -76,7 +76,7 @@ export function HomeView() {
                 <Link
                   href="/projects"
                   onClick={(e) => triggerInkNavigate("/projects", e)}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#7A121D] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#580B13]"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-crimson px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-crimson-deep"
                 >
                   Explore My Work
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -85,14 +85,14 @@ export function HomeView() {
                 <Link
                   href="/contact"
                   onClick={(e) => triggerInkNavigate("/contact", e)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#1A1414]/20 bg-[#F7F5F0] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#1A1414] transition-all hover:-translate-y-0.5 hover:border-[#7A121D] hover:text-[#7A121D]"
+                  className="inline-flex items-center gap-2 rounded-full border border-edge-strong bg-surface px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-ink transition-all hover:-translate-y-0.5 hover:border-crimson-bright hover:text-crimson-bright"
                 >
                   Let&apos;s Connect
                 </Link>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-2 sm:gap-2.5">
-                <span className="w-full min-[380px]:w-auto mr-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
+                <span className="w-full min-[380px]:w-auto mr-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                   Socials:
                 </span>
                 {PRIMARY_SOCIALS.map((item) => (
@@ -103,7 +103,7 @@ export function HomeView() {
                     rel="noopener noreferrer"
                     title={`${item.label} (${item.handle})`}
                     aria-label={`${item.label} — ${item.handle}`}
-                    className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#1A1414]/12 bg-[#F7F5F0] text-[#1A1414] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#7A121D] hover:bg-[#7A121D] hover:text-[#F7F5F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
+                    className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink shadow-xs transition-all hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
                   >
                     <PrimaryBadgeIcon platform={item.platform} />
                   </a>
@@ -125,21 +125,21 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* SECOND BAND — PLAIN RICH DARK RED GRADIENT + LIGHT WARM GREY DESIGN */}
-      <section className="border-y border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#F7F5F0]">
+      {/* SECOND BAND — VELVET CRIMSON TO MIDNIGHT NAVY GRADIENT */}
+      <section className="border-y border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#ECE6DB]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
                 Identity &amp; Vision
               </p>
-              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#F7F5F0]">
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
                 {PORTFOLIO_IDENTITY.primaryTagline}
               </h2>
-              <p className="mt-4 font-heading text-lg font-semibold text-[#ECE9E2]/90">
+              <p className="mt-4 font-heading text-lg font-semibold text-[#C7BFB1]">
                 {PORTFOLIO_IDENTITY.alternativeTagline}
               </p>
-              <p className="mt-5 text-base leading-relaxed text-[#E3DFD6]/85">
+              <p className="mt-5 text-base leading-relaxed text-[#C7BFB1]/90">
                 {PORTFOLIO_IDENTITY.currentStatus}
               </p>
 
@@ -147,7 +147,7 @@ export function HomeView() {
                 <Link
                   href="/skills"
                   onClick={(e) => triggerInkNavigate("/skills", e)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#ECE9E2] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#5C0E16] transition hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#ECE6DB] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#580B13] transition hover:bg-white"
                 >
                   <GitBranch className="h-3.5 w-3.5" />
                   Explore Skill Tree
@@ -155,7 +155,7 @@ export function HomeView() {
                 <Link
                   href="/about"
                   onClick={(e) => triggerInkNavigate("/about", e)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#ECE9E2]/35 bg-white/5 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] transition hover:border-[#F7F5F0] hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#ECE6DB]/35 bg-[#091120]/40 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#ECE6DB] transition hover:border-[#ECE6DB] hover:bg-[#091120]/70"
                 >
                   Read My Story
                 </Link>
@@ -170,16 +170,16 @@ export function HomeView() {
       </section>
 
       {/* MULTI-PAGE EXPLORATION DIRECTORY — ANIMATED RADIAL CHAPTERS MINDMAP */}
-      <section className="bg-[#ECE9E2] py-20 sm:py-28 bg-warm-grid">
+      <section className="bg-canvas py-20 sm:py-28 bg-warm-grid">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="mb-12 flex flex-col items-center text-center">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#7A121D]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-crimson-bright">
               Navigate Portfolio
             </p>
-            <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#1A1414]">
+            <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-ink">
               Explore Each Chapter.
             </h2>
-            <p className="mt-3 max-w-lg text-sm text-[#5A504B]">
+            <p className="mt-3 max-w-lg text-sm text-muted">
               Click the centered Chapters hub to animate all 6 connected
               branches outward.
             </p>

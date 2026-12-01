@@ -41,7 +41,7 @@ export function JourneyExperienceSections() {
       {/* SECTION 8: ENTREPRENEURSHIP & 8-STEP BUILD STRUCTURE */}
       <section
         id="journey"
-        className="relative border-b border-[#1A1414]/10 bg-[#ECE9E2] py-20 sm:py-28 bg-warm-grid"
+        className="relative border-b border-edge bg-canvas py-20 sm:py-28 bg-warm-grid"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <motion.div
@@ -51,14 +51,14 @@ export function JourneyExperienceSections() {
             transition={{ duration: 0.5 }}
             className="max-w-3xl"
           >
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7A121D]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-crimson-bright">
               05 · Entrepreneurship &amp; Build Structure
             </p>
-            <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#1A1414]">
-              Building <span className="text-[#7A121D]">Beyond</span> the
+            <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-ink">
+              Building <span className="text-crimson-bright">Beyond</span> the
               Classroom.
             </h2>
-            <p className="mt-4 text-base text-[#5A504B]">
+            <p className="mt-4 text-base text-muted">
               Engineering teaches how systems work. Entrepreneurship,
               freelancing, and motivating people teach who technology matters
               to—and the exact 8-step structure I follow to build anything.
@@ -66,62 +66,62 @@ export function JourneyExperienceSections() {
           </motion.div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-7 shadow-sm">
+            <div className="rounded-2xl border border-edge bg-surface p-7 shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-[#15803D]">
+                <span className="font-mono text-[11px] font-semibold text-[#4ADE80]">
                   ● LIVE + AEI ENGINE
                 </span>
                 <a
                   href="https://nexoraedu.co.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#7A121D] hover:underline"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-crimson-bright hover:underline"
                 >
                   nexoraedu.co.in <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-              <h3 className="mt-4 font-heading text-2xl font-bold text-[#1A1414]">
+              <h3 className="mt-4 font-heading text-2xl font-bold text-ink">
                 NEXORA
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5A504B]">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 EdTech platform we are building to help students, employees, and
                 learners grow—featuring Nexora Edu and Adaptive Educational
                 Intelligence (AEI).
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-7 shadow-sm">
+            <div className="rounded-2xl border border-edge bg-surface p-7 shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-[#7A121D]">
+                <span className="font-mono text-[11px] font-semibold text-crimson-bright">
                   ● AI HIRING PLATFORM
                 </span>
-                <span className="font-mono text-[11px] text-[#5A504B]/70">
+                <span className="font-mono text-[11px] text-muted">
                   B2B PRODUCT
                 </span>
               </div>
-              <h3 className="mt-4 font-heading text-2xl font-bold text-[#1A1414]">
+              <h3 className="mt-4 font-heading text-2xl font-bold text-ink">
                 HIRECUE
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5A504B]">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 An intelligent AI resume screening and interview platform built
                 to help companies evaluate candidates faster and make hiring
                 effortless.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-7 shadow-sm">
+            <div className="rounded-2xl border border-edge bg-surface p-7 shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-[#9A5B13]">
+                <span className="font-mono text-[11px] font-semibold text-amber-300">
                   ● CLOTHING BRAND
                 </span>
-                <span className="font-mono text-[11px] text-[#5A504B]/70">
+                <span className="font-mono text-[11px] text-muted">
                   BUILDING
                 </span>
               </div>
-              <h3 className="mt-4 font-heading text-2xl font-bold text-[#1A1414]">
+              <h3 className="mt-4 font-heading text-2xl font-bold text-ink">
                 THE AURA CLUB
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5A504B]">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 An emerging clothing brand focused on minimal aesthetics,
                 original embroidery, personalized tees, and future activewear.
               </p>
@@ -131,12 +131,12 @@ export function JourneyExperienceSections() {
           {/* Interactive 8-Step Build Structure Hub (matching Chapters style) */}
           <div className="mt-20">
             <div className="mb-10 flex flex-col items-center text-center">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7A121D]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-crimson-bright">
                 My 8-Step Structure
               </p>
-              <h3 className="mt-2 font-heading text-2xl sm:text-4xl font-bold tracking-tight text-[#1A1414]">
+              <h3 className="mt-2 font-heading text-2xl sm:text-4xl font-bold tracking-tight text-ink">
                 The Process I Follow To{" "}
-                <span className="text-[#7A121D]">Build Anything</span>.
+                <span className="text-crimson-bright">Build Anything</span>.
               </h3>
             </div>
 
@@ -145,10 +145,10 @@ export function JourneyExperienceSections() {
         </div>
       </section>
 
-      {/* SECTION 9: EXPERIENCE, LEADERSHIP — PLAIN RICH DARK RED GRADIENT + WARM GREY CARDS */}
+      {/* SECTION 9: EXPERIENCE, LEADERSHIP — CRIMSON-MIDNIGHT GRADIENT + NAVY SURFACE CARDS */}
       <section
         id="experience"
-        className="relative border-b border-white/10 bg-rich-crimson py-24 sm:py-32 text-[#F7F5F0]"
+        className="relative border-b border-white/10 bg-rich-crimson py-24 sm:py-32 text-[#ECE6DB]"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -156,15 +156,15 @@ export function JourneyExperienceSections() {
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
                 06 · Experience &amp; Leadership
               </p>
-              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#F7F5F0]">
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
                 Practical{" "}
-                <span className="text-[#ECE9E2] underline decoration-amber-300/60 underline-offset-8">
+                <span className="text-[#C7BFB1] underline decoration-amber-300/60 underline-offset-8">
                   Collaboration
                 </span>{" "}
                 &amp; Ownership.
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#E3DFD6]/85">
+            <p className="max-w-md text-sm text-[#C7BFB1]/90">
               Real founder ownership and venture execution—focused cleanly on
               what we are actively building.
             </p>
@@ -178,46 +178,46 @@ export function JourneyExperienceSections() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-2xl border border-[#1A1414]/10 bg-[#F7F5F0] p-6 sm:p-7 shadow-sm"
+                className="rounded-2xl border border-edge bg-surface p-6 sm:p-7 shadow-md"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1A1414]/10 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-edge pb-4">
                   <div>
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#7A121D]">
+                    <div className="flex items-center gap-2 font-mono text-xs font-semibold text-crimson-bright">
                       <Briefcase className="h-3.5 w-3.5" />
                       <span>{exp.organization}</span>
                     </div>
-                    <h3 className="mt-1.5 font-heading text-xl font-bold text-[#1A1414]">
+                    <h3 className="mt-1.5 font-heading text-xl font-bold text-ink">
                       {exp.role}
                     </h3>
                   </div>
-                  <span className="rounded-full border border-[#1A1414]/10 bg-[#ECE9E2] px-3 py-1 font-mono text-[11px] font-medium text-[#5A504B]">
+                  <span className="rounded-full border border-edge bg-surface-raised px-3 py-1 font-mono text-[11px] font-medium text-muted">
                     {exp.duration}
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#433B37]">
+                <p className="mt-4 text-sm leading-relaxed text-stone">
                   {exp.description}
                 </p>
 
                 <div className="mt-5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5A504B]">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                     Responsibilities
                   </p>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[#5A504B]">
+                  <ul className="mt-2 space-y-1.5 text-sm text-muted">
                     {exp.responsibilities.map((item) => (
                       <li key={item} className="flex gap-2">
-                        <span className="text-[#7A121D] font-bold">—</span>
+                        <span className="text-crimson-bright font-bold">—</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 rounded-xl border border-[#7A121D]/15 bg-[#ECE9E2]/80 p-3.5">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A121D]">
+                <div className="mt-5 rounded-xl border border-crimson/25 bg-surface-raised p-3.5">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-crimson-bright">
                     Key Learning
                   </p>
-                  <p className="mt-1 text-xs sm:text-sm text-[#1A1414]">
+                  <p className="mt-1 text-xs sm:text-sm text-ink">
                     {exp.keyLearning}
                   </p>
                 </div>
@@ -230,19 +230,19 @@ export function JourneyExperienceSections() {
       {/* SECTION 10: INTERACTIVE ACHIEVEMENTS & MILESTONES */}
       <section
         id="achievements"
-        className="relative border-b border-[#1A1414]/10 bg-[#ECE9E2] py-20 sm:py-28 bg-warm-grid"
+        className="relative border-b border-edge bg-canvas py-20 sm:py-28 bg-warm-grid"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7A121D]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-crimson-bright">
                 07 · Milestones &amp; Logs
               </p>
-              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#1A1414]">
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-ink">
                 Achievements &amp;{" "}
-                <span className="text-[#7A121D]">Milestones</span>.
+                <span className="text-crimson-bright">Milestones</span>.
               </h2>
-              <p className="mt-2 text-sm text-[#5A504B]">
+              <p className="mt-2 text-sm text-muted">
                 Click any milestone node to inspect details and filter by stage.
               </p>
             </div>
@@ -262,8 +262,8 @@ export function JourneyExperienceSections() {
                   }}
                   className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition cursor-pointer touch-manipulation ${
                     achFilter === cat
-                      ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-                      : "border-[#1A1414]/12 bg-[#F7F5F0] text-[#5A504B] hover:text-[#1A1414]"
+                      ? "border-crimson bg-crimson text-[#F7F5F0]"
+                      : "border-edge bg-surface text-muted hover:text-ink"
                   }`}
                 >
                   {cat}
@@ -274,7 +274,7 @@ export function JourneyExperienceSections() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Interactive Timeline Cards */}
-            <div className="lg:col-span-6 relative space-y-3 pl-6 border-l-2 border-[#7A121D]/30">
+            <div className="lg:col-span-6 relative space-y-3 pl-6 border-l-2 border-crimson/40">
               {visibleAchievements.map((entry) => {
                 const isSelected = spotlightAch?.id === entry.id;
                 return (
@@ -286,25 +286,25 @@ export function JourneyExperienceSections() {
                     aria-pressed={isSelected}
                     className={`relative w-full text-left rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer touch-manipulation ${
                       isSelected
-                        ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-md translate-x-1"
-                        : "border-[#1A1414]/12 bg-[#F7F5F0] text-[#1A1414] hover:border-[#7A121D]/55"
+                        ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md translate-x-1"
+                        : "border-edge bg-surface text-ink hover:border-crimson-bright/60"
                     }`}
                   >
                     {/* Node dot on timeline */}
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[31px] top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-[#ECE9E2] ${
-                        isSelected ? "bg-[#7A121D]" : "bg-[#1A1414]/30"
+                      className={`absolute -left-[31px] top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-2 border-canvas ${
+                        isSelected ? "bg-crimson-bright" : "bg-muted/50"
                       }`}
                     />
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
-                          isSelected ? "text-amber-200" : "text-[#7A121D]"
+                          isSelected ? "text-amber-200" : "text-crimson-bright"
                         }`}
                       >
                         {entry.verified ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#22C55E]" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#4ADE80]" />
                         ) : (
                           <Award className="h-3.5 w-3.5" />
                         )}
@@ -312,7 +312,7 @@ export function JourneyExperienceSections() {
                       </span>
                       <span
                         className={`font-mono text-[10px] ${
-                          isSelected ? "text-[#E3DFD6]/80" : "text-[#5A504B]"
+                          isSelected ? "text-[#ECE6DB]/80" : "text-muted"
                         }`}
                       >
                         {entry.dateOrStage}
@@ -329,7 +329,7 @@ export function JourneyExperienceSections() {
             {/* Right Interactive Milestone Spotlight */}
             {spotlightAch && (
               <div className="lg:col-span-6 flex">
-                <div className="flex w-full flex-col justify-between rounded-3xl border border-[#7A121D]/25 bg-rich-crimson p-7 sm:p-9 text-[#F7F5F0] shadow-lg">
+                <div className="flex w-full flex-col justify-between rounded-3xl border border-crimson/35 bg-rich-crimson p-7 sm:p-9 text-[#ECE6DB] shadow-lg">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={spotlightAch.id}
@@ -346,15 +346,15 @@ export function JourneyExperienceSections() {
                               ? "● Verified Milestone"
                               : "Editable Log Slot"}
                           </span>
-                          <span className="font-mono text-xs text-[#E3DFD6]/80">
+                          <span className="font-mono text-xs text-[#C7BFB1]/85">
                             {spotlightAch.dateOrStage}
                           </span>
                         </div>
 
-                        <h3 className="mt-6 font-heading text-2xl sm:text-3xl font-bold text-[#F7F5F0]">
+                        <h3 className="mt-6 font-heading text-2xl sm:text-3xl font-bold text-[#ECE6DB]">
                           {spotlightAch.title}
                         </h3>
-                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#E3DFD6]/90">
+                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#C7BFB1]">
                           {spotlightAch.summary}
                         </p>
                       </div>
@@ -368,7 +368,7 @@ export function JourneyExperienceSections() {
                             href="https://nexoraedu.co.in"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#ECE9E2] px-4 py-2 font-mono text-xs font-semibold text-[#5C0E16] transition hover:bg-white"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#ECE6DB] px-4 py-2 font-mono text-xs font-semibold text-[#580B13] transition hover:bg-white"
                           >
                             Visit nexoraedu.co.in{" "}
                             <ArrowUpRight className="h-3.5 w-3.5" />

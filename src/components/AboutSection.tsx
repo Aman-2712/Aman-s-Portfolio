@@ -7,7 +7,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#F7F5F0]"
+      className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#ECE6DB]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
         <motion.div
@@ -20,9 +20,9 @@ export function AboutSection() {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
               01 · About Me
             </p>
-            <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#F7F5F0]">
+            <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
               More Than Just a{" "}
-              <span className="text-[#ECE9E2] underline decoration-amber-300/60 underline-offset-8">
+              <span className="text-[#C7BFB1] underline decoration-amber-300/60 underline-offset-8">
                 Developer.
               </span>
             </h1>
@@ -34,7 +34,7 @@ export function AboutSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-7 space-y-6 text-base sm:text-[17px] leading-[1.7] text-[#E3DFD6]"
+            className="lg:col-span-7 space-y-6 text-base sm:text-[17px] leading-[1.7] text-[#C7BFB1]"
           >
             <p>
               I&apos;m a third-year engineering student driven by genuine curiosity
@@ -48,7 +48,7 @@ export function AboutSection() {
               but to experiment, test ideas in the real world, and understand
               what creates genuine value for people.
             </p>
-              <p>
+            <p>
               Alongside engineering and startups, I freelance to build real
               digital products, co-build{" "}
               <a
@@ -59,20 +59,20 @@ export function AboutSection() {
               >
                 Nexora Edu <ArrowUpRight className="h-3.5 w-3.5" />
               </a>{" "}
-              and <strong>HireCue</strong>, develop{" "}
-              <span className="font-semibold text-white">THE AURA CLUB</span>,
+              and <strong className="text-[#ECE6DB]">HireCue</strong>, develop{" "}
+              <span className="font-semibold text-[#ECE6DB]">THE AURA CLUB</span>,
               and share motivational content to help people stay consistent and
               keep pushing forward.
             </p>
 
-            <blockquote className="mt-8 rounded-2xl border-l-4 border-[#ECE9E2] bg-[#ECE9E2] p-6 sm:p-7 text-[#1A1414] shadow-md">
+            <blockquote className="mt-8 rounded-2xl border border-edge border-l-4 border-l-crimson-bright bg-surface p-6 sm:p-7 text-ink shadow-md">
               <p className="font-heading text-xl sm:text-2xl font-semibold leading-snug">
                 &ldquo;I don&apos;t want to limit myself to learning how
                 technology works. I want to understand how it can be used to
                 build products, solve problems, and create meaningful
                 impact.&rdquo;
               </p>
-              <footer className="mt-3 font-mono text-xs font-semibold tracking-wider text-[#7A121D]">
+              <footer className="mt-3 font-mono text-xs font-semibold tracking-wider text-crimson-bright">
                 — Shaik. Nadeem Ahmed
               </footer>
             </blockquote>
@@ -103,15 +103,15 @@ export function AboutSection() {
             ].map((item) => (
               <div
                 key={item.num}
-                className="rounded-2xl border border-white/15 bg-[#ECE9E2] p-6 text-[#1A1414] shadow-md transition hover:-translate-y-0.5"
+                className="rounded-2xl border border-edge bg-surface p-6 text-ink shadow-md transition hover:-translate-y-0.5 hover:border-crimson-bright/60"
               >
-                <span className="font-mono text-xs font-bold text-[#7A121D]">
+                <span className="font-mono text-xs font-bold text-crimson-bright">
                   {item.num}
                 </span>
-                <h2 className="mt-2 font-heading text-lg font-bold text-[#1A1414]">
+                <h2 className="mt-2 font-heading text-lg font-bold text-ink">
                   {item.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#5A504B]">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {item.desc}
                 </p>
               </div>

@@ -42,9 +42,9 @@ export function RedShirtShowcase() {
       <motion.div
         animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
         transition={{ type: "spring", stiffness: 180, damping: 20 }}
-        className="relative overflow-hidden rounded-[26px] border-2 border-[#7A121D]/45 bg-[#F7F5F0] p-2.5 shadow-[0_0_55px_rgba(122,18,29,0.28)]"
+        className="relative overflow-hidden rounded-[26px] border-2 border-[#D6CFC2]/25 bg-surface p-2.5 shadow-[0_0_55px_rgba(155,28,44,0.34)]"
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#1A1414]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#060B16]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/nadeem-portrait.jpg"

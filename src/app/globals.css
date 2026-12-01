@@ -1,36 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --bg-warm: #ece9e2;
-  --bg-stone: #e3dfd6;
-  --bg-paper: #f7f5f0;
-  --text-ink: #1a1414;
-  --text-muted: #5a504b;
-  --accent-crimson: #7a121d;
-  --accent-burgundy: #9b1c2c;
-  --accent-crimson-deep: #580b13;
-  --border-warm: rgba(26, 20, 20, 0.12);
+:root,
+[data-theme="dark"] {
+  /* Palette: Midnight Navy, Warm Stone Grey, Crimson Red */
+  --bg-canvas: #091120;
+  --bg-surface: #0f1b31;
+  --bg-surface-raised: #172643;
+  --bg-surface-recessed: #060b16;
+
+  --ink-primary: #ece6db;
+  --ink-stone: #c7bfb1;
+  --ink-muted: #938a7e;
+  --border-edge: rgba(214, 207, 194, 0.14);
+  --border-edge-strong: rgba(214, 207, 194, 0.25);
+
+  --brand-crimson: #9b1c2c;
+  --brand-crimson-bright: #e24a5c;
+  --brand-crimson-deep: #6b0f1b;
+
+  --grid-line: rgba(214, 207, 194, 0.055);
+  --dot-line: rgba(214, 207, 194, 0.16);
+  --dot-crimson: rgba(226, 74, 92, 0.28);
+
+  --scroll-track: #070d18;
+  --scroll-thumb: #2b3854;
+  --scroll-thumb-hover: #9b1c2c;
+
+  --status-live-bg: rgba(21, 128, 61, 0.22);
+  --status-live-text: #4ade80;
+  --status-live-border: rgba(74, 222, 128, 0.35);
+
+  --status-amber-bg: rgba(180, 83, 9, 0.22);
+  --status-amber-text: #fcd34d;
+  --status-amber-border: rgba(252, 211, 77, 0.32);
+
+  --status-crimson-bg: rgba(155, 28, 44, 0.26);
+  --status-crimson-text: #fda4af;
+  --status-crimson-border: rgba(226, 74, 92, 0.4);
+
+  --alert-error-bg: rgba(127, 29, 29, 0.32);
+  --alert-error-text: #fecaca;
+  --alert-error-border: rgba(248, 113, 113, 0.4);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #ece9e2;
+  --bg-surface: #f7f5f0;
+  --bg-surface-raised: #e3dfd6;
+  --bg-surface-recessed: #dcd7cc;
+
+  --ink-primary: #1a1414;
+  --ink-stone: #433b37;
+  --ink-muted: #5a504b;
+  --border-edge: rgba(26, 20, 20, 0.12);
+  --border-edge-strong: rgba(26, 20, 20, 0.22);
+
+  --brand-crimson: #7a121d;
+  --brand-crimson-bright: #7a121d;
+  --brand-crimson-deep: #580b13;
+
+  --grid-line: rgba(26, 20, 20, 0.068);
+  --dot-line: rgba(26, 20, 20, 0.16);
+  --dot-crimson: rgba(122, 18, 29, 0.22);
+
+  --scroll-track: #e3dfd6;
+  --scroll-thumb: #b8afa6;
+  --scroll-thumb-hover: #7a121d;
+
+  --status-live-bg: #dcfce7;
+  --status-live-text: #15803d;
+  --status-live-border: rgba(21, 128, 61, 0.28);
+
+  --status-amber-bg: #fef3c7;
+  --status-amber-text: #9a5b13;
+  --status-amber-border: rgba(154, 91, 19, 0.3);
+
+  --status-crimson-bg: rgba(122, 18, 29, 0.1);
+  --status-crimson-text: #7a121d;
+  --status-crimson-border: rgba(122, 18, 29, 0.28);
+
+  --alert-error-bg: #fef2f2;
+  --alert-error-text: #7f1d1d;
+  --alert-error-border: rgba(220, 38, 38, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--bg-warm);
-  --color-foreground: var(--text-ink);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-raised: var(--bg-surface-raised);
+  --color-surface-recessed: var(--bg-surface-recessed);
+  --color-ink: var(--ink-primary);
+  --color-stone: var(--ink-stone);
+  --color-muted: var(--ink-muted);
+  --color-crimson: var(--brand-crimson);
+  --color-crimson-bright: var(--brand-crimson-bright);
+  --color-crimson-deep: var(--brand-crimson-deep);
+  --color-edge: var(--border-edge);
+  --color-edge-strong: var(--border-edge-strong);
   --font-heading: "Ancola", var(--font-ancola-fallback), ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Alro", var(--font-alro-fallback), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  background-color: #ece9e2;
-  color: #1a1414;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background-color: #ece9e2;
-  color: #1a1414;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
   font-family: "Alro", var(--font-alro-fallback), system-ui, sans-serif;
   overflow-x: clip;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -59,48 +143,56 @@ body {
   transform: rotateY(180deg);
 }
 
-/* Custom warm-crimson scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #e3dfd6;
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b8afa6;
+  background: var(--scroll-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7a121d;
+  background: var(--scroll-thumb-hover);
 }
 
-/* Crisp Architectural Grid & Dot Templates (Warm Light Sections) */
+/* Crisp Architectural Grid & Dot Templates (Midnight Navy in Dark / Warm Stone in Light) */
 .bg-warm-grid {
   background-size: 48px 48px;
   background-repeat: repeat;
   background-image:
-    linear-gradient(to right, rgba(26, 20, 20, 0.068) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(26, 20, 20, 0.068) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
 }
 
 .bg-warm-dots {
-  background-image: radial-gradient(circle, rgba(26, 20, 20, 0.16) 1.3px, transparent 1.3px);
+  background-image: radial-gradient(circle, var(--dot-line) 1.3px, transparent 1.3px);
   background-size: 20px 20px;
   background-repeat: repeat;
 }
 
 .bg-warm-dots-crimson {
-  background-image: radial-gradient(circle, rgba(122, 18, 29, 0.22) 1.35px, transparent 1.35px);
+  background-image: radial-gradient(circle, var(--dot-crimson) 1.35px, transparent 1.35px);
   background-size: 20px 20px;
   background-repeat: repeat;
 }
 
-/* Smooth Plain Rich Dark Red Gradient Surfaces (zero grid/dots on red) */
+/* Velvet Crimson-to-Midnight Navy Gradient Surfaces */
 .bg-rich-crimson {
+  background-color: #3d0912;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 14% 12%, rgba(168, 28, 46, 0.48), transparent 62%),
+    radial-gradient(ellipse 72% 58% at 88% 86%, rgba(8, 15, 29, 0.88), transparent 65%),
+    linear-gradient(155deg, #5c0f1b 0%, #3d0912 50%, #0d1426 100%);
+}
+
+[data-theme="light"] .bg-rich-crimson {
   background-color: #5c0e16;
   background-image:
     radial-gradient(ellipse 75% 55% at 14% 12%, rgba(168, 32, 48, 0.42), transparent 62%),
@@ -109,11 +201,58 @@ body {
 }
 
 .bg-deep-oxblood {
+  background-color: #070d1a;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 28%, rgba(155, 28, 44, 0.44), transparent 66%),
+    radial-gradient(ellipse 80% 55% at 82% 90%, rgba(9, 17, 32, 0.92), transparent 66%),
+    linear-gradient(165deg, #27070d 0%, #101526 55%, #060b15 100%);
+}
+
+[data-theme="light"] .bg-deep-oxblood {
   background-color: #36070d;
   background-image:
     radial-gradient(ellipse 68% 58% at 50% 25%, rgba(122, 18, 29, 0.48), transparent 65%),
     radial-gradient(ellipse 80% 50% at 80% 90%, rgba(26, 8, 10, 0.72), transparent 65%),
     linear-gradient(165deg, #420910 0%, #2b060a 60%, #190406 100%);
+}
+
+.bg-footer-band {
+  background-color: #060b16;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(155, 28, 44, 0.3), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(19, 34, 62, 0.42), transparent 58%);
+}
+
+[data-theme="light"] .bg-footer-band {
+  background-color: #160709;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(122, 18, 29, 0.34), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(92, 14, 22, 0.28), transparent 55%);
+}
+
+/* Theme-Safe Semantic Status Pills */
+.badge-live {
+  background-color: var(--status-live-bg);
+  color: var(--status-live-text);
+  border-color: var(--status-live-border);
+}
+
+.badge-amber {
+  background-color: var(--status-amber-bg);
+  color: var(--status-amber-text);
+  border-color: var(--status-amber-border);
+}
+
+.badge-crimson {
+  background-color: var(--status-crimson-bg);
+  color: var(--status-crimson-text);
+  border-color: var(--status-crimson-border);
+}
+
+.alert-error-box {
+  background-color: var(--alert-error-bg);
+  color: var(--alert-error-text);
+  border-color: var(--alert-error-border);
 }
 
 @media (prefers-reduced-motion: reduce) {

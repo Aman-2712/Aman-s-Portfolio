@@ -71,19 +71,19 @@ export function InterestsSection() {
     <>
       <section
         id="interests"
-        className="relative border-b border-[#1A1414]/10 bg-[#ECE9E2] py-24 sm:py-32 bg-warm-grid"
+        className="relative border-b border-edge bg-canvas py-24 sm:py-32 bg-warm-grid"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#7A121D]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-crimson-bright">
                 02 · What I Do
               </p>
-              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#1A1414]">
-                Areas of <span className="text-[#7A121D]">Interest</span> &amp;
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-ink">
+                Areas of <span className="text-crimson-bright">Interest</span> &amp;
                 Exploration.
               </h2>
-              <p className="mt-4 text-base text-[#5A504B]">
+              <p className="mt-4 text-base text-muted">
                 Select any discipline below to explore how I connect code,
                 AI, startups, freelancing, and motivation in practice.
               </p>
@@ -98,11 +98,11 @@ export function InterestsSection() {
                   )
                 }
                 aria-label="Previous discipline"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1A1414]/15 bg-[#F7F5F0] text-[#1A1414] transition hover:border-[#7A121D] hover:text-[#7A121D] cursor-pointer touch-manipulation"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-surface text-ink transition hover:border-crimson-bright hover:text-crimson-bright cursor-pointer touch-manipulation"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
-              <span className="rounded-full border border-[#1A1414]/12 bg-[#F7F5F0] px-3.5 py-1.5 font-mono text-xs font-bold text-[#7A121D]">
+              <span className="rounded-full border border-edge bg-surface px-3.5 py-1.5 font-mono text-xs font-bold text-crimson-bright">
                 0{activeIdx + 1} / 0{INTEREST_CARDS.length}
               </span>
               <button
@@ -111,7 +111,7 @@ export function InterestsSection() {
                   setActiveIdx((prev) => (prev + 1) % INTEREST_CARDS.length)
                 }
                 aria-label="Next discipline"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1A1414]/15 bg-[#F7F5F0] text-[#1A1414] transition hover:border-[#7A121D] hover:text-[#7A121D] cursor-pointer touch-manipulation"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-edge bg-surface text-ink transition hover:border-crimson-bright hover:text-crimson-bright cursor-pointer touch-manipulation"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -134,16 +134,16 @@ export function InterestsSection() {
                     aria-pressed={active}
                     className={`group flex items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer touch-manipulation ${
                       active
-                        ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-md lg:translate-x-1.5"
-                        : "border-[#1A1414]/12 bg-[#F7F5F0] text-[#1A1414] hover:border-[#7A121D]/55"
+                        ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md lg:translate-x-1.5"
+                        : "border-edge bg-surface text-ink hover:border-crimson-bright/60"
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                           active
-                            ? "bg-[#ECE9E2] text-[#5C0E16]"
-                            : "bg-[#ECE9E2] text-[#7A121D] border border-[#7A121D]/15"
+                            ? "bg-[#ECE6DB] text-[#580B13]"
+                            : "bg-surface-raised text-crimson-bright border border-crimson/20"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -151,7 +151,7 @@ export function InterestsSection() {
                       <div className="min-w-0">
                         <span
                           className={`block font-mono text-[10px] font-bold tracking-wider ${
-                            active ? "text-amber-200" : "text-[#7A121D]"
+                            active ? "text-amber-200" : "text-crimson-bright"
                           }`}
                         >
                           {card.index}
@@ -164,7 +164,7 @@ export function InterestsSection() {
 
                     <span
                       className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                        active ? "bg-amber-300" : "bg-[#7A121D]/25"
+                        active ? "bg-amber-300" : "bg-crimson/35"
                       }`}
                     />
                   </button>
@@ -172,9 +172,9 @@ export function InterestsSection() {
               })}
             </div>
 
-            {/* Right Interactive Spotlight Card (Rich Dark Red Gradient) */}
+            {/* Right Interactive Spotlight Card (Crimson-Midnight Gradient) */}
             <div className="lg:col-span-7 flex">
-              <div className="flex w-full flex-col justify-between rounded-3xl border border-[#7A121D]/30 bg-rich-crimson p-7 sm:p-10 text-[#F7F5F0] shadow-xl">
+              <div className="flex w-full flex-col justify-between rounded-3xl border border-crimson/35 bg-rich-crimson p-7 sm:p-10 text-[#ECE6DB] shadow-xl">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentCard.id}

@@ -79,27 +79,27 @@ export function ProjectsHub() {
     <article
       className={`flex h-full flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
         highlighted
-          ? "border-[#7A121D] bg-[#F7F5F0] -translate-y-1 shadow-[0_18px_40px_rgba(122,18,29,0.16)]"
+          ? "border-crimson-bright bg-surface -translate-y-1 shadow-[0_18px_40px_rgba(155,28,44,0.24)]"
           : dimmed
-            ? "border-[#1A1414]/10 bg-[#F7F5F0]/55 opacity-45"
-            : "border-[#1A1414]/15 bg-[#F7F5F0] shadow-sm hover:border-[#7A121D]"
+            ? "border-edge bg-surface/55 opacity-45"
+            : "border-edge bg-surface shadow-sm hover:border-crimson-bright"
       }`}
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-[#7A121D]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-crimson-bright">
             <FolderGit2 className="h-3.5 w-3.5" />
             {proj.category}
           </span>
-          <span className="rounded-full border border-[#15803D]/25 bg-[#DCFCE7] px-2 py-0.5 font-mono text-[9px] font-semibold text-[#15803D]">
+          <span className="badge-live rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold">
             ● GITHUB
           </span>
         </div>
 
-        <h4 className="mt-2.5 font-heading text-base sm:text-lg font-bold text-[#1A1414]">
+        <h4 className="mt-2.5 font-heading text-base sm:text-lg font-bold text-ink">
           {proj.title}
         </h4>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#5A504B] line-clamp-2">
+        <p className="mt-1.5 text-xs leading-relaxed text-muted line-clamp-2">
           {proj.shortDescription}
         </p>
 
@@ -107,7 +107,7 @@ export function ProjectsHub() {
           {proj.technologies.slice(0, 3).map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-[#1A1414]/10 bg-[#ECE9E2] px-2 py-0.5 font-mono text-[9px] text-[#433B37]"
+              className="rounded-full border border-edge bg-surface-raised px-2 py-0.5 font-mono text-[9px] text-stone"
             >
               {tech}
             </span>
@@ -115,12 +115,12 @@ export function ProjectsHub() {
         </div>
       </div>
 
-      <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-[#1A1414]/10 pt-2.5 font-mono text-[11px]">
+      <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-edge pt-2.5 font-mono text-[11px]">
         <a
           href={proj.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-[#1A1414] hover:text-[#7A121D] touch-manipulation"
+          className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-crimson-bright touch-manipulation"
         >
           <GitHubIcon className="h-3.5 w-3.5" />
           GitHub ↗
@@ -130,7 +130,7 @@ export function ProjectsHub() {
             href={proj.liveDemoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[#15803D] hover:underline touch-manipulation"
+            className="inline-flex items-center gap-1 font-semibold text-[#4ADE80] hover:underline touch-manipulation"
           >
             <Layers className="h-3.5 w-3.5" />
             Live App
@@ -155,8 +155,8 @@ export function ProjectsHub() {
               }}
               className={`rounded-full border px-3.5 py-2 font-mono text-xs font-medium transition cursor-pointer touch-manipulation ${
                 selectedCategory === cat
-                  ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-                  : "border-[#1A1414]/12 bg-[#F7F5F0] text-[#5A504B] hover:text-[#1A1414]"
+                  ? "border-crimson bg-crimson text-[#F7F5F0]"
+                  : "border-edge bg-surface text-muted hover:text-ink"
               }`}
             >
               {cat}
@@ -168,11 +168,11 @@ export function ProjectsHub() {
           href="https://github.com/Aman-2712"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-[#1A1414]/15 bg-[#F7F5F0] px-4 py-2 font-mono text-xs font-medium text-[#1A1414] transition hover:border-[#7A121D] hover:text-[#7A121D]"
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-edge bg-surface px-4 py-2 font-mono text-xs font-medium text-ink transition hover:border-crimson-bright hover:text-crimson-bright"
         >
           <GitHubIcon className="h-4 w-4" />
           github.com/Aman-2712
-          <ExternalLink className="h-3 w-3 text-[#5A504B]" />
+          <ExternalLink className="h-3 w-3 text-muted" />
         </a>
       </div>
 
@@ -196,7 +196,7 @@ export function ProjectsHub() {
                 {open && (
                   <path
                     d={pathD}
-                    stroke="rgba(26,20,20,0.12)"
+                    stroke="var(--border-edge-strong)"
                     strokeWidth="2"
                     strokeDasharray="4 6"
                   />
@@ -207,7 +207,7 @@ export function ProjectsHub() {
                     initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
                     animate={{
                       pathLength: 1,
-                      opacity: !match ? 0.16 : activeSpoke ? 1 : 0.72,
+                      opacity: !match ? 0.16 : activeSpoke ? 1 : 0.78,
                     }}
                     transition={{
                       pathLength: {
@@ -217,7 +217,7 @@ export function ProjectsHub() {
                       },
                       opacity: { duration: 0.2 },
                     }}
-                    stroke={activeSpoke ? "#7A121D" : "#5C0E16"}
+                    stroke={activeSpoke ? "var(--brand-crimson-bright)" : "var(--brand-crimson)"}
                     strokeWidth={activeSpoke ? 3.2 : 2.2}
                     strokeLinecap="round"
                   />
@@ -232,10 +232,10 @@ export function ProjectsHub() {
               initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
               animate={{
                 pathLength: 1,
-                opacity: hoveredId === "github-all" ? 1 : 0.72,
+                opacity: hoveredId === "github-all" ? 1 : 0.78,
               }}
               transition={{ duration: 0.55, delay: 0.3 }}
-              stroke={hoveredId === "github-all" ? "#7A121D" : "#5C0E16"}
+              stroke={hoveredId === "github-all" ? "var(--brand-crimson-bright)" : "var(--brand-crimson)"}
               strokeWidth={hoveredId === "github-all" ? 3.2 : 2.2}
               strokeLinecap="round"
             />
@@ -252,21 +252,21 @@ export function ProjectsHub() {
             whileTap={{ scale: 0.97 }}
             className={`relative flex h-32 w-56 xl:w-60 flex-col items-center justify-center rounded-2xl border-2 px-4 text-center transition-all duration-300 cursor-pointer touch-manipulation ${
               open
-                ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0] shadow-[0_22px_55px_rgba(122,18,29,0.34)]"
-                : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414] shadow-[0_18px_45px_rgba(26,20,20,0.12)] hover:bg-[#7A121D] hover:text-[#F7F5F0]"
+                ? "border-crimson bg-crimson text-[#F7F5F0] shadow-[0_22px_55px_rgba(155,28,44,0.4)]"
+                : "border-crimson bg-surface text-ink shadow-[0_18px_45px_rgba(4,8,18,0.28)] hover:bg-crimson hover:text-[#F7F5F0]"
             }`}
           >
             {!open && !prefersReduced && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 rounded-3xl border border-[#7A121D]/35 animate-ping opacity-40"
+                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/40 animate-ping opacity-40"
               />
             )}
             <span
               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
                 open
-                  ? "bg-[#ECE9E2] text-[#5C0E16]"
-                  : "bg-[#7A121D]/12 text-[#7A121D]"
+                  ? "bg-[#ECE6DB] text-[#580B13]"
+                  : "bg-crimson/15 text-crimson-bright"
               }`}
             >
               <GitHubIcon className="h-5 w-5" />
@@ -276,7 +276,7 @@ export function ProjectsHub() {
             </span>
             <span
               className={`mt-1 whitespace-nowrap font-mono text-[9.5px] xl:text-[10px] uppercase tracking-wider ${
-                open ? "text-amber-200" : "text-[#7A121D]"
+                open ? "text-amber-200" : "text-crimson-bright"
               }`}
             >
               {open ? "5 Repos · Click to Fold" : "Click to Expand (5)"}
@@ -361,7 +361,7 @@ export function ProjectsHub() {
                 href="https://github.com/Aman-2712"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col justify-between rounded-2xl border border-[#7A121D]/25 bg-rich-crimson p-5 text-[#F7F5F0] shadow-md transition hover:-translate-y-1"
+                className="flex flex-col justify-between rounded-2xl border border-crimson/35 bg-rich-crimson p-5 text-[#ECE6DB] shadow-md transition hover:-translate-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-200">
@@ -372,7 +372,7 @@ export function ProjectsHub() {
                 <p className="mt-3 font-heading text-lg font-bold">
                   github.com/Aman-2712
                 </p>
-                <p className="mt-1 text-xs text-[#E3DFD6]/85">
+                <p className="mt-1 text-xs text-[#C7BFB1]/90">
                   Browse all source code, commits, and ongoing experiments
                   directly on GitHub.
                 </p>
@@ -390,8 +390,8 @@ export function ProjectsHub() {
           aria-expanded={open}
           className={`flex w-full max-w-xs flex-col items-center justify-center rounded-2xl border-2 px-6 py-5 text-center shadow-md transition-all cursor-pointer touch-manipulation ${
             open
-              ? "border-[#7A121D] bg-[#7A121D] text-[#F7F5F0]"
-              : "border-[#7A121D] bg-[#F7F5F0] text-[#1A1414]"
+              ? "border-crimson bg-crimson text-[#F7F5F0]"
+              : "border-crimson bg-surface text-ink"
           }`}
         >
           <GitHubIcon className="h-5 w-5" />
@@ -400,7 +400,7 @@ export function ProjectsHub() {
           </span>
           <span
             className={`mt-1 font-mono text-[10px] uppercase tracking-widest ${
-              open ? "text-amber-200" : "text-[#7A121D]"
+              open ? "text-amber-200" : "text-crimson-bright"
             }`}
           >
             {open
@@ -416,7 +416,7 @@ export function ProjectsHub() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.3 }}
-              className="relative mt-6 w-full max-w-xl space-y-3.5 pl-6 border-l-2 border-[#7A121D]/40"
+              className="relative mt-6 w-full max-w-xl space-y-3.5 pl-6 border-l-2 border-crimson/45"
             >
               {visibleProjects.map((proj, idx) => (
                 <motion.div
@@ -428,7 +428,7 @@ export function ProjectsHub() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-6 top-1/2 h-[2px] w-5 bg-[#7A121D]/60"
+                    className="absolute -left-6 top-1/2 h-[2px] w-5 bg-crimson/65"
                   />
                   {renderProjectCard(proj, false, false)}
                 </motion.div>

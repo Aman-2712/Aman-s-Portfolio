@@ -17,8 +17,10 @@ export interface ActiveInkTransition {
  */
 export function LiquidRouteOverlay({
   transition,
+  theme = "dark",
 }: {
   transition: ActiveInkTransition | null;
+  theme?: "dark" | "light";
 }) {
   const prefersReduced = useReducedMotion();
 
@@ -26,9 +28,28 @@ export function LiquidRouteOverlay({
 
   const { item, origin, phase } = transition;
   const isWarmMain = item.palette === "warm-main";
-  const mainInk = isWarmMain ? "#ECE9E2" : "#5C0E16";
-  const accentRim = isWarmMain ? "#7A121D" : "#ECE9E2";
-  const labelColor = isWarmMain ? "#7A121D" : "#F7F5F0";
+  const mainInk =
+    theme === "dark"
+      ? isWarmMain
+        ? "#091120"
+        : "#4E0B15"
+      : isWarmMain
+        ? "#ECE9E2"
+        : "#5C0E16";
+  const accentRim =
+    theme === "dark"
+      ? isWarmMain
+        ? "#9B1C2C"
+        : "#C7BFB1"
+      : isWarmMain
+        ? "#7A121D"
+        : "#ECE9E2";
+  const labelColor =
+    theme === "dark"
+      ? "#ECE6DB"
+      : isWarmMain
+        ? "#7A121D"
+        : "#F7F5F0";
 
   const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
   const vh = typeof window !== "undefined" ? window.innerHeight : 900;

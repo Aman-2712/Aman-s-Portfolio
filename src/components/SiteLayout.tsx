@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { MotionConfig, useReducedMotion } from "framer-motion";
 import { Navbar } from "./Navbar";
@@ -17,8 +24,12 @@ import {
   LiquidRouteOverlay,
 } from "./LiquidRouteOverlay";
 
+export type ThemeMode = "dark" | "light";
+
 interface MiosContextValue {
   miosOpen: boolean;
+  theme: ThemeMode;
+  toggleTheme: () => void;
   openMios: () => void;
   triggerInkNavigate: (
     href: string,
@@ -28,6 +39,8 @@ interface MiosContextValue {
 
 const MiosContext = createContext<MiosContextValue>({
   miosOpen: false,
+  theme: "dark",
+  toggleTheme: () => {},
   openMios: () => {},
   triggerInkNavigate: () => {},
 });
@@ -44,8 +57,39 @@ export function isCrimsonMainRoute(pathname: string) {
   );
 }
 
+const THEME_STORAGE_KEY = "portfolio-theme";
+const THEME_EVENT_NAME = "portfolio-theme-change";
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT_NAME, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT_NAME, callback);
+  };
+}
+
+function getThemeSnapshot(): ThemeMode {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "light"
+      ? "light"
+      : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+function getThemeServerSnapshot(): ThemeMode {
+  return "dark";
+}
+
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [miosOpen, setMiosOpen] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
   const [inkTransition, setInkTransition] =
     useState<ActiveInkTransition | null>(null);
   const timersRef = useRef<number[]>([]);
@@ -53,6 +97,24 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const crimsonMain = isCrimsonMainRoute(pathname);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", theme === "dark" ? "#091120" : "#ECE9E2");
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next: ThemeMode = theme === "dark" ? "light" : "dark";
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(new Event(THEME_EVENT_NAME));
+  };
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -78,10 +140,8 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Phase 1 (0 -> 1050ms): Unhurried fluid expansion from clicked icon/button
     setInkTransition({ item, origin, phase: "filling" });
 
-    // Phase 2 (1050 -> 1650ms): Hold full-screen color calmly while route loads
     const holdTimer = window.setTimeout(() => {
       setInkTransition((prev) => (prev ? { ...prev, phase: "holding" } : null));
       if (pathname !== item.href) {
@@ -91,7 +151,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       }
     }, 1050);
 
-    // Phase 3 (1650 -> 2600ms): Silky diagonal wipe reveal
     const revealTimer = window.setTimeout(() => {
       setInkTransition((prev) =>
         prev ? { ...prev, phase: "revealing" } : null
@@ -135,6 +194,8 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <MiosContext.Provider
         value={{
           miosOpen,
+          theme,
+          toggleTheme,
           openMios: () => setMiosOpen((prev) => !prev),
           triggerInkNavigate,
         }}
@@ -142,11 +203,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         <div
           className={`relative min-h-[100dvh] w-full flex flex-col transition-colors duration-300 ${
             crimsonMain
-              ? "bg-[#5C0E16] text-[#F7F5F0]"
-              : "bg-[#ECE9E2] text-[#1A1414]"
+              ? "bg-rich-crimson text-[#F7F5F0]"
+              : "bg-canvas text-ink"
           }`}
         >
-          <CursorGlow crimsonSurface={crimsonMain} />
+          <CursorGlow crimsonSurface={crimsonMain} theme={theme} />
 
           <Navbar
             miosOpen={miosOpen}
@@ -156,6 +217,8 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
           <FloatingNavDock
             miosOpen={miosOpen}
+            theme={theme}
+            onToggleTheme={toggleTheme}
             onTriggerRoute={handleDockRoute}
             onToggleMios={() => setMiosOpen((prev) => !prev)}
           />
@@ -169,7 +232,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             onClose={() => setMiosOpen(false)}
           />
 
-          <LiquidRouteOverlay transition={inkTransition} />
+          <LiquidRouteOverlay transition={inkTransition} theme={theme} />
         </div>
       </MiosContext.Provider>
     </MotionConfig>

@@ -27,8 +27,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ECE9E2",
-  colorScheme: "light",
+  themeColor: "#091120",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -73,9 +73,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${outfitBody.variable} ${syneHeading.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-[100dvh] bg-[#ECE9E2] text-[#1A1414] font-sans selection:bg-[#7A121D]/20 selection:text-[#580B13] overflow-x-hidden">
+      <body className="min-h-[100dvh] bg-canvas text-ink font-sans selection:bg-crimson/30 selection:text-ink overflow-x-hidden">
         <SiteLayout>{children}</SiteLayout>
       </body>
     </html>
