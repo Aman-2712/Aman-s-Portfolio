@@ -155,7 +155,7 @@ export function ProjectsHub() {
               }}
               className={`rounded-full border px-3.5 py-2 font-mono text-xs font-medium transition cursor-pointer touch-manipulation ${
                 selectedCategory === cat
-                  ? "border-crimson bg-crimson text-[#F7F5F0]"
+                  ? "border-crimson bg-crimson text-brand-ink"
                   : "border-edge bg-surface text-muted hover:text-ink"
               }`}
             >
@@ -252,20 +252,20 @@ export function ProjectsHub() {
             whileTap={{ scale: 0.97 }}
             className={`relative flex h-32 w-56 xl:w-60 flex-col items-center justify-center rounded-2xl border-2 px-4 text-center transition-all duration-300 cursor-pointer touch-manipulation ${
               open
-                ? "border-crimson bg-crimson text-[#F7F5F0] shadow-[0_22px_55px_rgba(155,28,44,0.4)]"
-                : "border-crimson bg-surface text-ink shadow-[0_18px_45px_rgba(4,8,18,0.28)] hover:bg-crimson hover:text-[#F7F5F0]"
+                ? "border-crimson bg-crimson text-brand-ink shadow-[0_22px_55px_rgba(244,247,251,0.22)]"
+                : "border-edge-strong bg-surface text-ink shadow-[0_18px_45px_rgba(0,0,0,0.48)] hover:bg-crimson hover:text-brand-ink hover:border-crimson"
             }`}
           >
             {!open && !prefersReduced && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/40 animate-ping opacity-40"
+                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/35 animate-ping opacity-40"
               />
             )}
             <span
               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
                 open
-                  ? "bg-[#ECE6DB] text-[#580B13]"
+                  ? "bg-brand-ink text-crimson"
                   : "bg-crimson/15 text-crimson-bright"
               }`}
             >
@@ -276,7 +276,7 @@ export function ProjectsHub() {
             </span>
             <span
               className={`mt-1 whitespace-nowrap font-mono text-[9.5px] xl:text-[10px] uppercase tracking-wider ${
-                open ? "text-amber-200" : "text-crimson-bright"
+                open ? "text-brand-ink/80" : "text-crimson-bright"
               }`}
             >
               {open ? "5 Repos · Click to Fold" : "Click to Expand (5)"}
@@ -361,18 +361,18 @@ export function ProjectsHub() {
                 href="https://github.com/Aman-2712"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col justify-between rounded-2xl border border-crimson/35 bg-rich-crimson p-5 text-[#ECE6DB] shadow-md transition hover:-translate-y-1"
+                className="flex flex-col justify-between rounded-2xl border border-edge-strong bg-rich-crimson p-5 text-band-ink shadow-md transition hover:-translate-y-1"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-band-eyebrow">
                     Open Source Profile
                   </span>
-                  <ExternalLink className="h-4 w-4 text-amber-200" />
+                  <ExternalLink className="h-4 w-4 text-band-eyebrow" />
                 </div>
                 <p className="mt-3 font-heading text-lg font-bold">
                   github.com/Aman-2712
                 </p>
-                <p className="mt-1 text-xs text-[#C7BFB1]/90">
+                <p className="mt-1 text-xs text-band-muted">
                   Browse all source code, commits, and ongoing experiments
                   directly on GitHub.
                 </p>
@@ -390,8 +390,8 @@ export function ProjectsHub() {
           aria-expanded={open}
           className={`flex w-full max-w-xs flex-col items-center justify-center rounded-2xl border-2 px-6 py-5 text-center shadow-md transition-all cursor-pointer touch-manipulation ${
             open
-              ? "border-crimson bg-crimson text-[#F7F5F0]"
-              : "border-crimson bg-surface text-ink"
+              ? "border-crimson bg-crimson text-brand-ink"
+              : "border-edge-strong bg-surface text-ink"
           }`}
         >
           <GitHubIcon className="h-5 w-5" />
@@ -400,7 +400,7 @@ export function ProjectsHub() {
           </span>
           <span
             className={`mt-1 font-mono text-[10px] uppercase tracking-widest ${
-              open ? "text-amber-200" : "text-crimson-bright"
+              open ? "text-brand-ink/80" : "text-crimson-bright"
             }`}
           >
             {open

@@ -15,6 +15,11 @@ import { Footer } from "./Footer";
 import { MiosAssistant } from "./MiosAssistant";
 import { CursorGlow } from "./CursorGlow";
 import {
+  DARK_GRAPHICS_OPTIONS,
+  DarkGraphicsLayer,
+  DarkGraphicsMode,
+} from "./DarkGraphicsLayer";
+import {
   DockNavItem,
   FLOATING_NAV_ITEMS,
   FloatingNavDock,
@@ -29,7 +34,10 @@ export type ThemeMode = "dark" | "light";
 interface MiosContextValue {
   miosOpen: boolean;
   theme: ThemeMode;
+  graphicsMode: DarkGraphicsMode;
   toggleTheme: () => void;
+  setGraphicsMode: (mode: DarkGraphicsMode) => void;
+  cycleGraphicsMode: () => void;
   openMios: () => void;
   triggerInkNavigate: (
     href: string,
@@ -40,7 +48,10 @@ interface MiosContextValue {
 const MiosContext = createContext<MiosContextValue>({
   miosOpen: false,
   theme: "dark",
+  graphicsMode: "constellation",
   toggleTheme: () => {},
+  setGraphicsMode: () => {},
+  cycleGraphicsMode: () => {},
   openMios: () => {},
   triggerInkNavigate: () => {},
 });
@@ -59,6 +70,9 @@ export function isCrimsonMainRoute(pathname: string) {
 
 const THEME_STORAGE_KEY = "portfolio-theme";
 const THEME_EVENT_NAME = "portfolio-theme-change";
+
+const GFX_STORAGE_KEY = "portfolio-dark-gfx";
+const GFX_EVENT_NAME = "portfolio-dark-gfx-change";
 
 function subscribeTheme(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -83,12 +97,47 @@ function getThemeServerSnapshot(): ThemeMode {
   return "dark";
 }
 
+function subscribeGraphics(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(GFX_EVENT_NAME, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(GFX_EVENT_NAME, callback);
+  };
+}
+
+function getGraphicsSnapshot(): DarkGraphicsMode {
+  try {
+    const val = window.localStorage.getItem(GFX_STORAGE_KEY);
+    if (
+      val === "constellation" ||
+      val === "nebula" ||
+      val === "radar" ||
+      val === "minimal"
+    ) {
+      return val;
+    }
+    return "constellation";
+  } catch {
+    return "constellation";
+  }
+}
+
+function getGraphicsServerSnapshot(): DarkGraphicsMode {
+  return "constellation";
+}
+
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const [miosOpen, setMiosOpen] = useState(false);
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
     getThemeServerSnapshot
+  );
+  const graphicsMode = useSyncExternalStore(
+    subscribeGraphics,
+    getGraphicsSnapshot,
+    getGraphicsServerSnapshot
   );
   const [inkTransition, setInkTransition] =
     useState<ActiveInkTransition | null>(null);
@@ -102,7 +151,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#091120" : "#ECE9E2");
+      meta.setAttribute("content", theme === "dark" ? "#000000" : "#ECE9E2");
     }
   }, [theme]);
 
@@ -114,6 +163,22 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       // Ignore storage errors
     }
     window.dispatchEvent(new Event(THEME_EVENT_NAME));
+  };
+
+  const setGraphicsMode = (next: DarkGraphicsMode) => {
+    try {
+      window.localStorage.setItem(GFX_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(new Event(GFX_EVENT_NAME));
+  };
+
+  const cycleGraphicsMode = () => {
+    const idx = DARK_GRAPHICS_OPTIONS.findIndex((o) => o.id === graphicsMode);
+    const next =
+      DARK_GRAPHICS_OPTIONS[(idx + 1) % DARK_GRAPHICS_OPTIONS.length].id;
+    setGraphicsMode(next);
   };
 
   const clearTimers = () => {
@@ -195,22 +260,28 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         value={{
           miosOpen,
           theme,
+          graphicsMode,
           toggleTheme,
+          setGraphicsMode,
+          cycleGraphicsMode,
           openMios: () => setMiosOpen((prev) => !prev),
           triggerInkNavigate,
         }}
       >
         <div
           className={`relative min-h-[100dvh] w-full flex flex-col transition-colors duration-300 ${
-            crimsonMain
+            theme === "light" && crimsonMain
               ? "bg-rich-crimson text-[#F7F5F0]"
               : "bg-canvas text-ink"
           }`}
         >
+          <DarkGraphicsLayer theme={theme} mode={graphicsMode} />
+
           <CursorGlow crimsonSurface={crimsonMain} theme={theme} />
 
           <Navbar
             miosOpen={miosOpen}
+            theme={theme}
             onToggleMios={() => setMiosOpen((prev) => !prev)}
             onNavigate={(href, e) => triggerInkNavigate(href, e)}
           />
@@ -218,12 +289,15 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           <FloatingNavDock
             miosOpen={miosOpen}
             theme={theme}
+            graphicsMode={graphicsMode}
+            onSelectGraphicsMode={setGraphicsMode}
+            onCycleGraphicsMode={cycleGraphicsMode}
             onToggleTheme={toggleTheme}
             onTriggerRoute={handleDockRoute}
             onToggleMios={() => setMiosOpen((prev) => !prev)}
           />
 
-          <main className="flex-1 w-full">{children}</main>
+          <main className="relative z-10 flex-1 w-full">{children}</main>
 
           <Footer />
 

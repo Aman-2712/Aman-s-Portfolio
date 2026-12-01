@@ -167,16 +167,16 @@ export function PortfolioQrModal({
             className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-3xl border border-edge-strong bg-surface text-ink shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-edge bg-rich-crimson px-5 sm:px-6 py-4 text-[#ECE6DB]">
+            <div className="flex items-center justify-between border-b border-edge bg-rich-crimson px-5 sm:px-6 py-4 text-band-ink">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ECE6DB] text-[#580B13]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-band-cta-bg text-band-cta-ink">
                   <QrCode className="h-5 w-5" />
                 </span>
                 <div>
                   <h3 className="font-heading text-base sm:text-lg font-bold">
                     Business Card QR
                   </h3>
-                  <p className="font-mono text-[10px] sm:text-[11px] text-[#C7BFB1]/85">
+                  <p className="font-mono text-[10px] sm:text-[11px] text-band-muted">
                     Print-ready Vector SVG, 1200px PNG &amp; 300 DPI Card
                   </p>
                 </div>
@@ -194,21 +194,21 @@ export function PortfolioQrModal({
 
             <div className="p-4 sm:p-7 space-y-5 sm:space-y-6">
               {/* Live 3.5" x 2" Business Card Preview (Clean QR only inside card) */}
-              <div className="rounded-2xl bg-rich-crimson p-5 sm:p-6 text-[#ECE6DB] shadow-md border border-[#D6CFC2]/20">
+              <div className="rounded-2xl bg-rich-crimson p-5 sm:p-6 text-band-ink shadow-md border border-white/20">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div className="space-y-3 min-w-0">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-200">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-band-eyebrow">
                       Business Card
                     </p>
                     <div>
                       <p className="font-heading text-xl sm:text-2xl font-bold tracking-tight">
                         SHAIK. NADEEM AHMED
                       </p>
-                      <p className="mt-1 text-xs text-[#C7BFB1]">
+                      <p className="mt-1 text-xs text-band-muted">
                         Co-founder @ Nexora · Creator of HireCue · Builder
                       </p>
                     </div>
-                    <div className="pt-2 space-y-1 font-mono text-[11px] text-[#ECE6DB]/85">
+                    <div className="pt-2 space-y-1 font-mono text-[11px] text-band-ink/85">
                       <p className="truncate">{PORTFOLIO_IDENTITY.email}</p>
                       <p>@Aman-2712</p>
                     </div>
@@ -243,7 +243,7 @@ export function PortfolioQrModal({
                       onClick={() => setQrColor("#5C0E16")}
                       className={`rounded-xl border px-3.5 py-2 font-mono text-[11px] font-semibold transition cursor-pointer ${
                         qrColor === "#5C0E16"
-                          ? "border-crimson bg-crimson text-[#F7F5F0]"
+                          ? "border-crimson bg-crimson text-brand-ink"
                           : "border-edge bg-surface-raised text-ink"
                       }`}
                     >
@@ -254,11 +254,11 @@ export function PortfolioQrModal({
                       onClick={() => setQrColor("#091120")}
                       className={`rounded-xl border px-3.5 py-2 font-mono text-[11px] font-semibold transition cursor-pointer ${
                         qrColor === "#091120"
-                          ? "border-[#ECE6DB]/45 bg-[#091120] text-[#ECE6DB]"
+                          ? "border-white/45 bg-black text-[#F4F7FB]"
                           : "border-edge bg-surface-raised text-ink"
                       }`}
                     >
-                      Midnight
+                      Obsidian
                     </button>
                   </div>
                 </div>
@@ -267,7 +267,7 @@ export function PortfolioQrModal({
                   <button
                     type="button"
                     onClick={downloadBusinessCardPng}
-                    className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-xs font-semibold text-[#F7F5F0] shadow-sm transition hover:bg-crimson-deep cursor-pointer"
+                    className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-xs font-semibold text-brand-ink shadow-sm transition hover:bg-crimson-deep cursor-pointer"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     Download Print Card (300 DPI PNG)

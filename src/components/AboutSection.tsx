@@ -7,7 +7,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#ECE6DB]"
+      className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-band-ink"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
         <motion.div
@@ -17,12 +17,12 @@ export function AboutSection() {
           className="mb-14 flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
         >
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-band-eyebrow">
               01 · About Me
             </p>
-            <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
+            <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-band-ink">
               More Than Just a{" "}
-              <span className="text-[#C7BFB1] underline decoration-amber-300/60 underline-offset-8">
+              <span className="text-band-muted underline decoration-white/40 underline-offset-8">
                 Developer.
               </span>
             </h1>
@@ -34,7 +34,7 @@ export function AboutSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-7 space-y-6 text-base sm:text-[17px] leading-[1.7] text-[#C7BFB1]"
+            className="lg:col-span-7 space-y-6 text-base sm:text-[17px] leading-[1.7] text-band-muted"
           >
             <p>
               I&apos;m a third-year engineering student driven by genuine curiosity
@@ -55,17 +55,17 @@ export function AboutSection() {
                 href="https://nexoraedu.co.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-semibold text-amber-200 underline decoration-amber-200/60 underline-offset-4 hover:text-white"
+                className="inline-flex items-center gap-0.5 font-semibold text-band-eyebrow underline decoration-white/45 underline-offset-4 hover:text-white"
               >
                 Nexora Edu <ArrowUpRight className="h-3.5 w-3.5" />
               </a>{" "}
-              and <strong className="text-[#ECE6DB]">HireCue</strong>, develop{" "}
-              <span className="font-semibold text-[#ECE6DB]">THE AURA CLUB</span>,
+              and <strong className="text-band-ink">HireCue</strong>, develop{" "}
+              <span className="font-semibold text-band-ink">THE AURA CLUB</span>,
               and share motivational content to help people stay consistent and
               keep pushing forward.
             </p>
 
-            <blockquote className="mt-8 rounded-2xl border border-edge border-l-4 border-l-crimson-bright bg-surface p-6 sm:p-7 text-ink shadow-md">
+            <blockquote className="mt-8 rounded-2xl border border-edge border-l-4 border-l-crimson-bright bg-surface p-6 sm:p-7 text-ink backdrop-blur-md shadow-md">
               <p className="font-heading text-xl sm:text-2xl font-semibold leading-snug">
                 &ldquo;I don&apos;t want to limit myself to learning how
                 technology works. I want to understand how it can be used to

@@ -108,27 +108,27 @@ export function ProjectsSection() {
 
   return (
     <>
-      {/* Band 1: Featured Ventures — Crimson-Midnight Gradient + Elevated Navy Console Cards */}
+      {/* Band 1: Featured Ventures */}
       <section
         id="projects"
-        className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#ECE6DB]"
+        className="relative border-b border-white/10 bg-rich-crimson py-20 sm:py-28 text-band-ink"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-band-eyebrow">
                 04 · Featured Builds &amp; Ventures
               </p>
-              <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
+              <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-bold tracking-tight text-band-ink">
                 What I&apos;m{" "}
-                <span className="text-[#C7BFB1] underline decoration-amber-300/60 underline-offset-8">
+                <span className="text-band-muted underline decoration-white/40 underline-offset-8">
                   Building.
                 </span>
               </h1>
             </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex w-fit max-w-full flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl sm:rounded-full border border-white/15 bg-[#091120]/75 p-1">
+            <div className="inline-flex w-fit max-w-full flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl sm:rounded-full border border-white/15 bg-black/75 p-1">
               {VENTURE_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.id}
@@ -137,8 +137,8 @@ export function ProjectsSection() {
                   aria-label={`Select ${slide.id}`}
                   className={`whitespace-nowrap rounded-full px-2.5 sm:px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
                     idx === activeSlide
-                      ? "bg-[#ECE6DB] text-[#580B13] shadow-xs"
-                      : "text-[#C7BFB1] hover:text-white"
+                      ? "bg-band-cta-bg text-band-cta-ink shadow-xs"
+                      : "text-band-muted hover:text-white"
                   }`}
                 >
                   {slide.id === "nexora"
@@ -285,17 +285,17 @@ export function ProjectsSection() {
               </div>
             ) : (
               <div className="my-6">
-                <div className="rounded-xl border border-crimson/35 bg-rich-crimson p-6 text-center text-[#ECE6DB]">
-                  <p className="font-mono text-[10px] tracking-[0.28em] text-amber-300">
+                <div className="rounded-xl border border-edge-strong bg-rich-crimson p-6 text-center text-band-ink">
+                  <p className="font-mono text-[10px] tracking-[0.28em] text-band-eyebrow">
                     MINIMAL APPAREL CONCEPT
                   </p>
-                  <p className="mt-3 font-heading text-3xl font-bold tracking-wide text-[#ECE6DB]">
+                  <p className="mt-3 font-heading text-3xl font-bold tracking-wide text-band-ink">
                     THE AURA CLUB
                   </p>
-                  <p className="mt-2 text-xs text-[#C7BFB1]/85">
+                  <p className="mt-2 text-xs text-band-muted">
                     Original &amp; Personalized Embroidery · Everyday Essentials
                   </p>
-                  <div className="mt-5 grid grid-cols-3 gap-2 font-mono text-[10px] text-[#ECE6DB]">
+                  <div className="mt-5 grid grid-cols-3 gap-2 font-mono text-[10px] text-band-ink">
                     <div className="rounded-lg border border-white/15 bg-white/5 p-2.5">
                       Minimal Tees
                     </div>
@@ -361,7 +361,7 @@ export function ProjectsSection() {
                 href={currentVenture.linkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-xs font-semibold text-[#F7F5F0] transition hover:bg-crimson-deep"
+                className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-xs font-semibold text-brand-ink transition hover:bg-crimson-deep"
               >
                 {currentVenture.linkLabel}
                 <ArrowUpRight className="h-3.5 w-3.5" />

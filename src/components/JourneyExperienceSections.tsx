@@ -111,7 +111,7 @@ export function JourneyExperienceSections() {
 
             <div className="rounded-2xl border border-edge bg-surface p-7 shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-amber-300">
+                <span className="font-mono text-[11px] font-semibold text-crimson-bright">
                   ● CLOTHING BRAND
                 </span>
                 <span className="font-mono text-[11px] text-muted">
@@ -145,26 +145,26 @@ export function JourneyExperienceSections() {
         </div>
       </section>
 
-      {/* SECTION 9: EXPERIENCE, LEADERSHIP — CRIMSON-MIDNIGHT GRADIENT + NAVY SURFACE CARDS */}
+      {/* SECTION 9: EXPERIENCE, LEADERSHIP */}
       <section
         id="experience"
-        className="relative border-b border-white/10 bg-rich-crimson py-24 sm:py-32 text-[#ECE6DB]"
+        className="relative border-b border-white/10 bg-rich-crimson py-24 sm:py-32 text-band-ink"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-band-eyebrow">
                 06 · Experience &amp; Leadership
               </p>
-              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-band-ink">
                 Practical{" "}
-                <span className="text-[#C7BFB1] underline decoration-amber-300/60 underline-offset-8">
+                <span className="text-band-muted underline decoration-white/40 underline-offset-8">
                   Collaboration
                 </span>{" "}
                 &amp; Ownership.
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#C7BFB1]/90">
+            <p className="max-w-md text-sm text-band-muted">
               Real founder ownership and venture execution—focused cleanly on
               what we are actively building.
             </p>
@@ -262,7 +262,7 @@ export function JourneyExperienceSections() {
                   }}
                   className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition cursor-pointer touch-manipulation ${
                     achFilter === cat
-                      ? "border-crimson bg-crimson text-[#F7F5F0]"
+                      ? "border-crimson bg-crimson text-brand-ink"
                       : "border-edge bg-surface text-muted hover:text-ink"
                   }`}
                 >
@@ -286,7 +286,7 @@ export function JourneyExperienceSections() {
                     aria-pressed={isSelected}
                     className={`relative w-full text-left rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer touch-manipulation ${
                       isSelected
-                        ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md translate-x-1"
+                        ? "border-crimson bg-crimson text-brand-ink shadow-md translate-x-1"
                         : "border-edge bg-surface text-ink hover:border-crimson-bright/60"
                     }`}
                   >
@@ -300,7 +300,7 @@ export function JourneyExperienceSections() {
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
-                          isSelected ? "text-amber-200" : "text-crimson-bright"
+                          isSelected ? "text-brand-ink/80" : "text-crimson-bright"
                         }`}
                       >
                         {entry.verified ? (
@@ -312,7 +312,7 @@ export function JourneyExperienceSections() {
                       </span>
                       <span
                         className={`font-mono text-[10px] ${
-                          isSelected ? "text-[#ECE6DB]/80" : "text-muted"
+                          isSelected ? "text-brand-ink/75" : "text-muted"
                         }`}
                       >
                         {entry.dateOrStage}
@@ -329,7 +329,7 @@ export function JourneyExperienceSections() {
             {/* Right Interactive Milestone Spotlight */}
             {spotlightAch && (
               <div className="lg:col-span-6 flex">
-                <div className="flex w-full flex-col justify-between rounded-3xl border border-crimson/35 bg-rich-crimson p-7 sm:p-9 text-[#ECE6DB] shadow-lg">
+                <div className="flex w-full flex-col justify-between rounded-3xl border border-edge-strong bg-rich-crimson p-7 sm:p-9 text-band-ink backdrop-blur-md shadow-lg">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={spotlightAch.id}
@@ -341,26 +341,26 @@ export function JourneyExperienceSections() {
                     >
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-200">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-band-eyebrow">
                             {spotlightAch.verified
                               ? "● Verified Milestone"
                               : "Editable Log Slot"}
                           </span>
-                          <span className="font-mono text-xs text-[#C7BFB1]/85">
+                          <span className="font-mono text-xs text-band-muted">
                             {spotlightAch.dateOrStage}
                           </span>
                         </div>
 
-                        <h3 className="mt-6 font-heading text-2xl sm:text-3xl font-bold text-[#ECE6DB]">
+                        <h3 className="mt-6 font-heading text-2xl sm:text-3xl font-bold text-band-ink">
                           {spotlightAch.title}
                         </h3>
-                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#C7BFB1]">
+                        <p className="mt-4 text-sm sm:text-base leading-relaxed text-band-muted">
                           {spotlightAch.summary}
                         </p>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
-                        <span className="font-mono text-xs text-amber-200">
+                        <span className="font-mono text-xs text-band-eyebrow">
                           Category: {spotlightAch.category}
                         </span>
                         {spotlightAch.id === "ach-nexora-live" && (
@@ -368,7 +368,7 @@ export function JourneyExperienceSections() {
                             href="https://nexoraedu.co.in"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#ECE6DB] px-4 py-2 font-mono text-xs font-semibold text-[#580B13] transition hover:bg-white"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-band-cta-bg px-4 py-2 font-mono text-xs font-semibold text-band-cta-ink transition hover:bg-white"
                           >
                             Visit nexoraedu.co.in{" "}
                             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -384,14 +384,14 @@ export function JourneyExperienceSections() {
         </div>
       </section>
 
-      {/* SECTION 11: MY PHILOSOPHY (DEEP OXBLOOD GRADIENT BAND) */}
+      {/* SECTION 11: MY PHILOSOPHY */}
       <section
         id="philosophy"
-        className="relative overflow-hidden bg-deep-oxblood py-28 sm:py-36 text-[#F7F5F0]"
+        className="relative overflow-hidden bg-deep-oxblood py-28 sm:py-36 text-band-ink"
       >
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 md:pl-24 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F5F0]/20 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-200">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-band-eyebrow">
+            <Sparkles className="h-3.5 w-3.5 text-band-eyebrow" />
             Builder Ethos
           </div>
 
@@ -400,13 +400,13 @@ export function JourneyExperienceSections() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.55 }}
-            className="mt-8 font-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#F7F5F0] leading-[1.06]"
+            className="mt-8 font-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-band-ink leading-[1.06]"
           >
             LEARN. EXPERIMENT.{" "}
-            <span className="text-amber-300">BUILD.</span> REPEAT.
+            <span className="text-band-eyebrow">BUILD.</span> REPEAT.
           </motion.h2>
 
-          <p className="mx-auto mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-[#E3DFD6]/85">
+          <p className="mx-auto mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-band-muted">
             I believe the best way to understand something is to build with it.
             Every product, every freelance engagement, every story, and every new
             idea is an opportunity to create real impact.

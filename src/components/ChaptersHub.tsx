@@ -108,18 +108,18 @@ export function ChaptersHub() {
     const Icon = node.icon;
     return (
       <div
-        className={`group flex flex-col justify-between rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
+        className={`group flex flex-col justify-between rounded-2xl border p-4 sm:p-5 backdrop-blur-md transition-all duration-300 ${
           isHovered
-            ? "border-crimson-bright bg-surface -translate-y-1 shadow-[0_18px_40px_rgba(155,28,44,0.22)]"
-            : "border-edge bg-surface/95 shadow-sm hover:border-crimson-bright/70"
+            ? "border-crimson-bright bg-surface -translate-y-1 shadow-[0_18px_40px_rgba(244,247,251,0.12)]"
+            : "border-edge bg-surface shadow-sm hover:border-crimson-bright/70"
         }`}
       >
         <div className="flex items-center justify-between gap-2">
           <span
             className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
               isHovered
-                ? "border-crimson bg-crimson text-[#F7F5F0]"
-                : "border-crimson/25 bg-surface-raised text-crimson-bright"
+                ? "border-crimson bg-crimson text-brand-ink"
+                : "border-edge-strong bg-surface-raised text-crimson-bright"
             }`}
           >
             <Icon className="h-4 w-4" />
@@ -216,22 +216,22 @@ export function ChaptersHub() {
             whileTap={{ scale: 0.97 }}
             className={`relative flex h-36 w-56 xl:w-60 flex-col items-center justify-center rounded-2xl border-2 px-4 text-center transition-all duration-300 cursor-pointer ${
               open
-                ? "border-crimson bg-crimson text-[#F7F5F0] shadow-[0_22px_55px_rgba(155,28,44,0.42)]"
-                : "border-crimson bg-surface text-ink shadow-[0_18px_45px_rgba(4,8,18,0.28)] hover:bg-crimson hover:text-[#F7F5F0]"
+                ? "border-crimson bg-crimson text-brand-ink shadow-[0_22px_55px_rgba(244,247,251,0.22)]"
+                : "border-edge-strong bg-surface text-ink shadow-[0_18px_45px_rgba(0,0,0,0.48)] hover:bg-crimson hover:text-brand-ink hover:border-crimson"
             }`}
           >
             {/* Outer subtle pulse halo when collapsed */}
             {!open && !prefersReduced && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/40 animate-ping opacity-40"
+                className="pointer-events-none absolute -inset-2 rounded-3xl border border-crimson-bright/35 animate-ping opacity-40"
               />
             )}
 
             <span
               className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
                 open
-                  ? "bg-[#ECE6DB] text-[#580B13]"
+                  ? "bg-brand-ink text-crimson"
                   : "bg-crimson/15 text-crimson-bright"
               }`}
             >
@@ -242,7 +242,7 @@ export function ChaptersHub() {
             </span>
             <span
               className={`mt-1 whitespace-nowrap font-mono text-[9.5px] xl:text-[10px] uppercase tracking-wider ${
-                open ? "text-amber-200" : "text-crimson-bright"
+                open ? "text-brand-ink/80" : "text-crimson-bright"
               }`}
             >
               {open ? "6 Connected · Click to Fold" : "Click to Expand (6)"}
@@ -293,7 +293,7 @@ export function ChaptersHub() {
                     <Link
                       href={node.href}
                       onClick={(e) => triggerInkNavigate(node.href!, e)}
-                      className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
+                      className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
                     >
                       {renderCardContent(node, isHovered)}
                     </Link>
@@ -301,7 +301,7 @@ export function ChaptersHub() {
                     <button
                       type="button"
                       onClick={openMios}
-                      className="block w-full text-left rounded-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D]"
+                      className="block w-full text-left rounded-2xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
                     >
                       {renderCardContent(node, isHovered)}
                     </button>
@@ -320,8 +320,8 @@ export function ChaptersHub() {
           aria-expanded={open}
           className={`flex w-full max-w-xs flex-col items-center justify-center rounded-2xl border-2 px-6 py-5 text-center shadow-md transition-all cursor-pointer ${
             open
-              ? "border-crimson bg-crimson text-[#F7F5F0]"
-              : "border-crimson bg-surface text-ink"
+              ? "border-crimson bg-crimson text-brand-ink"
+              : "border-edge-strong bg-surface text-ink"
           }`}
         >
           <Layers className="h-5 w-5" />
@@ -330,7 +330,7 @@ export function ChaptersHub() {
           </span>
           <span
             className={`mt-1 font-mono text-[10px] uppercase tracking-widest ${
-              open ? "text-amber-200" : "text-crimson-bright"
+              open ? "text-brand-ink/80" : "text-crimson-bright"
             }`}
           >
             {open ? "6 Connected · Tap to Close" : "Tap to Expand (6)"}

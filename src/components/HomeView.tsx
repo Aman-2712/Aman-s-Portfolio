@@ -76,7 +76,7 @@ export function HomeView() {
                 <Link
                   href="/projects"
                   onClick={(e) => triggerInkNavigate("/projects", e)}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-crimson px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-crimson-deep"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-crimson px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-brand-ink shadow-sm transition-all hover:-translate-y-0.5 hover:bg-crimson-deep"
                 >
                   Explore My Work
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -103,7 +103,7 @@ export function HomeView() {
                     rel="noopener noreferrer"
                     title={`${item.label} (${item.handle})`}
                     aria-label={`${item.label} — ${item.handle}`}
-                    className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink shadow-xs transition-all hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+                    className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink shadow-xs transition-all hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
                   >
                     <PrimaryBadgeIcon platform={item.platform} />
                   </a>
@@ -125,21 +125,21 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* SECOND BAND — VELVET CRIMSON TO MIDNIGHT NAVY GRADIENT */}
-      <section className="border-y border-white/10 bg-rich-crimson py-20 sm:py-28 text-[#ECE6DB]">
+      {/* SECOND BAND — PURE BLACK & CLOUD VOLUMETRIC (DARK) / VELVET CRIMSON (LIGHT) */}
+      <section className="border-y border-edge bg-rich-crimson py-20 sm:py-28 text-band-ink">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-band-eyebrow">
                 Identity &amp; Vision
               </p>
-              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
+              <h2 className="mt-3 font-heading text-3xl sm:text-5xl font-bold tracking-tight text-band-ink">
                 {PORTFOLIO_IDENTITY.primaryTagline}
               </h2>
-              <p className="mt-4 font-heading text-lg font-semibold text-[#C7BFB1]">
+              <p className="mt-4 font-heading text-lg font-semibold text-band-muted">
                 {PORTFOLIO_IDENTITY.alternativeTagline}
               </p>
-              <p className="mt-5 text-base leading-relaxed text-[#C7BFB1]/90">
+              <p className="mt-5 text-base leading-relaxed text-band-muted">
                 {PORTFOLIO_IDENTITY.currentStatus}
               </p>
 
@@ -147,7 +147,7 @@ export function HomeView() {
                 <Link
                   href="/skills"
                   onClick={(e) => triggerInkNavigate("/skills", e)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#ECE6DB] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#580B13] transition hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-band-cta-bg px-5 py-3 text-xs font-semibold uppercase tracking-wider text-band-cta-ink transition hover:bg-white"
                 >
                   <GitBranch className="h-3.5 w-3.5" />
                   Explore Skill Tree
@@ -155,7 +155,7 @@ export function HomeView() {
                 <Link
                   href="/about"
                   onClick={(e) => triggerInkNavigate("/about", e)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#ECE6DB]/35 bg-[#091120]/40 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#ECE6DB] transition hover:border-[#ECE6DB] hover:bg-[#091120]/70"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-band-ink transition hover:border-white hover:bg-black/75"
                 >
                   Read My Story
                 </Link>

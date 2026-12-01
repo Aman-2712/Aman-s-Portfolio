@@ -179,21 +179,21 @@ export function ContactView() {
 
   return (
     <>
-      {/* Band 1: Online Presence — Crimson-Midnight Gradient + Seamless Circular Wheel */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-rich-crimson pt-20 pb-10 sm:pt-28 sm:pb-14 text-[#ECE6DB]">
+      {/* Band 1: Online Presence — Volumetric Pure Black / Cloud + Seamless Circular Wheel */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-rich-crimson pt-20 pb-10 sm:pt-28 sm:pb-14 text-band-ink">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl xl:max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-band-eyebrow">
                 08 · Online Presence
               </p>
-              <h1 className="mt-3 font-heading text-3xl min-[380px]:text-4xl sm:text-5xl font-bold tracking-tight text-[#ECE6DB]">
+              <h1 className="mt-3 font-heading text-3xl min-[380px]:text-4xl sm:text-5xl font-bold tracking-tight text-band-ink">
                 Find Me Around{" "}
-                <span className="text-[#C7BFB1] underline decoration-amber-300/60 underline-offset-8">
+                <span className="text-band-muted underline decoration-white/40 underline-offset-8">
                   The Internet.
                 </span>
               </h1>
-              <p className="mt-4 text-base text-[#C7BFB1]/90">
+              <p className="mt-4 text-base text-band-muted">
                 Spin the wheel or click any icon—tap the top icon to open that
                 profile directly.
               </p>
@@ -211,7 +211,7 @@ export function ContactView() {
                   rel="noopener noreferrer"
                   title={`${item.label} (${item.handle})`}
                   aria-label={`${item.label} — ${item.handle}`}
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink shadow-xs transition-all hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink shadow-xs transition-all hover:-translate-y-0.5 hover:border-crimson hover:bg-crimson hover:text-brand-ink"
                 >
                   <SocialIcon platform={item.platform} className="h-4 w-4" />
                 </a>
@@ -224,7 +224,7 @@ export function ContactView() {
         <SocialWheelCarousel />
       </section>
 
-      {/* Band 2: Contact Form — Midnight Navy Grid + Crimson Accents */}
+      {/* Band 2: Contact Form */}
       <section className="relative bg-canvas py-20 sm:py-28 bg-warm-grid">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 md:pl-24">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -282,7 +282,7 @@ export function ContactView() {
                         rel="noopener noreferrer"
                         title={`${s.label} (${s.handle})`}
                         aria-label={`${s.label} — ${s.handle}`}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink transition hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0]"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-surface text-ink transition hover:border-crimson hover:bg-crimson hover:text-brand-ink"
                       >
                         <SocialIcon platform={s.platform} className="h-4 w-4" />
                       </a>
@@ -312,14 +312,14 @@ export function ContactView() {
                 aria-label="Contact Carousel Form"
                 className="overflow-hidden rounded-3xl border border-edge-strong bg-surface shadow-md"
               >
-                {/* Clean Rich Crimson Header with Interactive Carousel Step Tabs */}
-                <div className="relative bg-rich-crimson px-6 py-4 text-[#ECE6DB]">
+                {/* Clean Header with Interactive Carousel Step Tabs */}
+                <div className="relative bg-rich-crimson px-6 py-4 text-band-ink">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-heading text-base font-bold leading-tight">
                         Send a Message
                       </p>
-                      <p className="truncate font-mono text-[10px] text-[#C7BFB1]/85">
+                      <p className="truncate font-mono text-[10px] text-band-muted">
                         {PORTFOLIO_IDENTITY.email}
                       </p>
                     </div>
@@ -328,7 +328,7 @@ export function ContactView() {
                       <div
                         role="tablist"
                         aria-label="Form steps"
-                        className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#091120]/75 p-1"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/75 p-1"
                       >
                         <button
                           type="button"
@@ -340,8 +340,8 @@ export function ContactView() {
                           }}
                           className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition cursor-pointer ${
                             slide === 0
-                              ? "bg-[#ECE6DB] text-[#580B13]"
-                              : "text-[#C7BFB1] hover:text-white"
+                              ? "bg-band-cta-bg text-band-cta-ink"
+                              : "text-band-muted hover:text-white"
                           }`}
                         >
                           01 Details
@@ -359,8 +359,8 @@ export function ContactView() {
                           }}
                           className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition cursor-pointer ${
                             slide === 1
-                              ? "bg-[#ECE6DB] text-[#580B13]"
-                              : "text-[#C7BFB1] hover:text-white"
+                              ? "bg-band-cta-bg text-band-cta-ink"
+                              : "text-band-muted hover:text-white"
                           }`}
                         >
                           02 Message
@@ -382,7 +382,7 @@ export function ContactView() {
                           : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
                       }
                       className={`h-full rounded-full ${
-                        slide === 2 ? "bg-[#22C55E]" : "bg-[#ECE6DB]"
+                        slide === 2 ? "bg-[#22C55E]" : "bg-band-cta-bg"
                       }`}
                     />
                   </div>
@@ -475,7 +475,7 @@ export function ContactView() {
                           <button
                             type="button"
                             onClick={handleNextStep}
-                            className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition hover:bg-crimson-deep cursor-pointer touch-manipulation"
+                            className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-xs font-semibold uppercase tracking-wider text-brand-ink shadow-sm transition hover:bg-crimson-deep cursor-pointer touch-manipulation"
                           >
                             <span>Next: Message</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -598,7 +598,7 @@ export function ContactView() {
                             <button
                               type="submit"
                               disabled={submitting}
-                              className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] shadow-sm transition hover:bg-crimson-deep disabled:opacity-60 cursor-pointer touch-manipulation"
+                              className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-xs font-semibold uppercase tracking-wider text-brand-ink shadow-sm transition hover:bg-crimson-deep disabled:opacity-60 cursor-pointer touch-manipulation"
                             >
                               <Send className="h-3.5 w-3.5" />
                               {submitting ? "Sending..." : "Send Message"}
@@ -632,7 +632,7 @@ export function ContactView() {
                             setStatus({ type: "idle", text: "" });
                             goToSlide(0);
                           }}
-                          className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F7F5F0] transition hover:bg-crimson-deep cursor-pointer"
+                          className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-ink transition hover:bg-crimson-deep cursor-pointer"
                         >
                           Send Another Message
                         </button>

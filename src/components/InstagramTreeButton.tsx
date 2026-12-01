@@ -72,11 +72,11 @@ export function InstagramTreeButton({
   const btnStyle =
     variant === "dark"
       ? open
-        ? "border-crimson bg-crimson text-[#F7F5F0]"
-        : "border-white/15 bg-white/5 text-[#ECE6DB] hover:border-crimson hover:bg-crimson"
+        ? "border-crimson bg-crimson text-brand-ink"
+        : "border-white/15 bg-white/5 text-band-ink hover:border-crimson hover:bg-crimson hover:text-brand-ink"
       : open
-        ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md"
-        : "border-edge bg-surface text-ink shadow-xs hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0]";
+        ? "border-crimson bg-crimson text-brand-ink shadow-md"
+        : "border-edge bg-surface text-ink shadow-xs hover:border-crimson hover:bg-crimson hover:text-brand-ink";
 
   const trunkRatioX = (layout.trunkX / layout.width) * 440;
 
@@ -88,15 +88,15 @@ export function InstagramTreeButton({
         aria-expanded={open}
         aria-label="Instagram accounts tree"
         title="Instagram — Click to expand 3 accounts"
-        className={`relative flex h-11 w-11 items-center justify-center rounded-xl border transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A121D] cursor-pointer ${btnStyle}`}
+        className={`relative flex h-11 w-11 items-center justify-center rounded-xl border transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright cursor-pointer ${btnStyle}`}
       >
         <InstagramIcon className="h-4 w-4" />
         <span
           aria-hidden="true"
           className={`absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full font-mono text-[9px] font-bold ${
             open
-              ? "bg-[#F7F5F0] text-[#7A121D]"
-              : "bg-[#7A121D] text-[#F7F5F0]"
+              ? "bg-band-cta-bg text-band-cta-ink"
+              : "bg-crimson text-brand-ink"
           }`}
         >
           3
@@ -147,7 +147,7 @@ export function InstagramTreeButton({
               )}
 
               {/* 3 Tree Leaf Cards — full handles visible on mobile & desktop */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-2xl border border-crimson/35 bg-surface p-2.5 shadow-[0_18px_50px_rgba(4,8,18,0.48)]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-2xl border border-edge-strong bg-surface p-2.5 backdrop-blur-xl shadow-[0_18px_50px_rgba(0,0,0,0.68)]">
                 {IG_ACCOUNTS.map((acc) => (
                   <a
                     key={acc.id}
@@ -155,22 +155,22 @@ export function InstagramTreeButton({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setOpen(false)}
-                    className="group flex sm:flex-col items-center justify-between sm:justify-center gap-2 rounded-xl border border-edge bg-surface-raised px-3 py-2.5 text-left sm:text-center transition hover:border-crimson hover:bg-crimson hover:text-[#F7F5F0]"
+                    className="group flex sm:flex-col items-center justify-between sm:justify-center gap-2 rounded-xl border border-edge bg-surface-raised px-3 py-2.5 text-left sm:text-center transition hover:border-crimson hover:bg-crimson hover:text-brand-ink"
                   >
                     <div className="flex sm:flex-col items-center gap-2.5 sm:gap-1.5 min-w-0">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface text-crimson-bright group-hover:bg-white group-hover:text-[#7A121D]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface text-crimson-bright group-hover:bg-brand-ink group-hover:text-crimson">
                         <InstagramIcon className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0">
-                        <span className="block font-mono text-[10px] font-bold uppercase tracking-wide text-ink group-hover:text-[#F7F5F0]">
+                        <span className="block font-mono text-[10px] font-bold uppercase tracking-wide text-ink group-hover:text-brand-ink">
                           {acc.tag || "Profile"}
                         </span>
-                        <span className="block font-mono text-[10px] leading-tight text-muted break-all sm:whitespace-nowrap group-hover:text-[#F7F5F0]/90">
+                        <span className="block font-mono text-[10px] leading-tight text-muted break-all sm:whitespace-nowrap group-hover:text-brand-ink/85">
                           {acc.handle}
                         </span>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-crimson-bright group-hover:text-[#F7F5F0]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-crimson-bright group-hover:text-brand-ink" />
                   </a>
                 ))}
               </div>

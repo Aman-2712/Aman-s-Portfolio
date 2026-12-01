@@ -32,7 +32,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
     }
     if (part.startsWith("*") && part.endsWith("*")) {
       return (
-        <em key={idx} className="italic text-amber-300">
+        <em key={idx} className="italic text-stone">
           {part.slice(1, -1)}
         </em>
       );
@@ -170,11 +170,11 @@ export function MiosAssistant({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] md:bottom-4 right-3 left-3 sm:left-auto sm:right-4 z-50 sm:w-[440px] max-h-[75dvh] sm:max-h-[82dvh] flex flex-col overflow-hidden rounded-2xl border border-edge-strong bg-surface shadow-[0_24px_80px_rgba(4,8,18,0.52)]"
+            className="fixed bottom-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] md:bottom-4 right-3 left-3 sm:left-auto sm:right-4 z-50 sm:w-[440px] max-h-[75dvh] sm:max-h-[82dvh] flex flex-col overflow-hidden rounded-2xl border border-edge-strong bg-surface backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.72)]"
           >
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#060B16] px-4 py-3.5 text-[#ECE6DB]">
+            <div className="flex items-center justify-between border-b border-white/12 bg-black px-4 py-3.5 text-[#F4F7FB]">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-crimson text-[#F7F5F0]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-crimson text-brand-ink">
                   <Bot className="h-4 w-4" />
                 </div>
                 <div>
@@ -186,7 +186,7 @@ export function MiosAssistant({
                       ● ONLINE
                     </span>
                   </div>
-                  <p className="font-mono text-[10px] text-[#C7BFB1]/75">
+                  <p className="font-mono text-[10px] text-[#C4CEDB]/75">
                     Trained on Shaik. Nadeem Ahmed
                   </p>
                 </div>
@@ -196,7 +196,7 @@ export function MiosAssistant({
                 type="button"
                 onClick={onClose}
                 aria-label="Close MiOs AI"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 text-[#C7BFB1] transition hover:bg-white/10 hover:text-white cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 text-[#C4CEDB] transition hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -216,7 +216,7 @@ export function MiosAssistant({
                   <div
                     className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-xs ${
                       msg.role === "user"
-                        ? "bg-crimson text-[#F7F5F0]"
+                        ? "bg-crimson text-brand-ink"
                         : "border border-edge bg-surface text-ink"
                     }`}
                   >
@@ -276,7 +276,7 @@ export function MiosAssistant({
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message to MiOs"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-crimson text-[#F7F5F0] transition hover:bg-crimson-deep disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-crimson text-brand-ink transition hover:bg-crimson-deep disabled:opacity-40 cursor-pointer"
               >
                 <ArrowUp className="h-4 w-4" />
               </button>

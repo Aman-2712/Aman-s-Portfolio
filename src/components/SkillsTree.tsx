@@ -229,14 +229,14 @@ export function SkillsTree() {
   return (
     <div className="space-y-8">
       {/* N8N-Style Workflow Graph Canvas */}
-      <div className="overflow-hidden rounded-3xl border border-crimson/35 bg-rich-crimson shadow-xl">
+      <div className="overflow-hidden rounded-3xl border border-edge-strong bg-rich-crimson backdrop-blur-md shadow-xl">
         {/* Top n8n Workflow Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 bg-[#060B16]/80 px-5 py-3.5 sm:px-8 text-[#ECE6DB]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 bg-black/85 px-5 py-3.5 sm:px-8 text-band-ink">
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#ECE6DB] text-[#580B13]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-band-cta-bg text-band-cta-ink">
               <Workflow className="h-4 w-4" />
             </span>
-            <span className="font-mono text-xs font-semibold tracking-wider text-[#ECE6DB]">
+            <span className="font-mono text-xs font-semibold tracking-wider text-band-ink">
               builder-stack.n8n
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22C55E]/35 bg-[#22C55E]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#86EFAC]">
@@ -245,11 +245,11 @@ export function SkillsTree() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-[11px] text-[#C7BFB1]/85">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-band-muted">
             <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1">
               13 Skill Nodes · 3 Branches
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-md border border-amber-300/35 bg-amber-400/10 px-2.5 py-1 text-amber-200">
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-md border border-white/25 bg-white/10 px-2.5 py-1 text-band-eyebrow">
               <Play className="h-2.5 w-2.5 fill-current" />
               Node: {activeSkill.label}
             </span>
@@ -260,7 +260,7 @@ export function SkillsTree() {
           {/* Trigger Node (Root n8n Entry Node) */}
           <div className="flex flex-col items-center">
             <div className="relative inline-flex items-center gap-3.5 rounded-2xl border-2 border-edge-strong bg-surface px-6 py-3.5 text-ink shadow-lg">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-crimson text-[#F7F5F0]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-crimson text-brand-ink">
                 <Zap className="h-4 w-4" />
               </span>
               <div>
@@ -274,7 +274,7 @@ export function SkillsTree() {
               {/* Bottom n8n output connector port */}
               <span
                 aria-hidden="true"
-                className="hidden lg:block absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rounded-full border-2 border-[#3D0912] bg-[#F59E0B]"
+                className="hidden lg:block absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rounded-full border-2 border-black bg-[#F4F7FB]"
               />
             </div>
 
@@ -288,17 +288,17 @@ export function SkillsTree() {
               {/* Base inactive n8n bezier curves */}
               <path
                 d="M450 4 C450 40, 150 34, 150 72"
-                stroke="rgba(236,233,226,0.28)"
+                stroke="rgba(244,247,251,0.22)"
                 strokeWidth="2.5"
               />
               <path
                 d="M450 4 L450 72"
-                stroke="rgba(236,233,226,0.28)"
+                stroke="rgba(244,247,251,0.22)"
                 strokeWidth="2.5"
               />
               <path
                 d="M450 4 C450 40, 750 34, 750 72"
-                stroke="rgba(236,233,226,0.28)"
+                stroke="rgba(244,247,251,0.22)"
                 strokeWidth="2.5"
               />
 
@@ -311,7 +311,7 @@ export function SkillsTree() {
                       ? "M450 4 L450 72"
                       : "M450 4 C450 40, 750 34, 750 72"
                 }
-                stroke="#F7F5F0"
+                stroke="#F4F7FB"
                 strokeWidth="3.2"
                 strokeLinecap="round"
               />
@@ -324,7 +324,7 @@ export function SkillsTree() {
                       ? "M450 4 L450 72"
                       : "M450 4 C450 40, 750 34, 750 72"
                 }
-                stroke="#F59E0B"
+                stroke="#94A3B8"
                 strokeWidth="3"
                 strokeDasharray="6 10"
                 strokeLinecap="round"
@@ -361,8 +361,8 @@ export function SkillsTree() {
                   {/* Top n8n input handle pin */}
                   <span
                     aria-hidden="true"
-                    className={`hidden lg:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rounded-full border-2 border-[#3D0912] transition-colors ${
-                      branchActive ? "bg-[#F59E0B]" : "bg-[#C7BFB1]"
+                    className={`hidden lg:block absolute -top-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rounded-full border-2 border-black transition-colors ${
+                      branchActive ? "bg-[#F4F7FB]" : "bg-[#8E9BAB]"
                     }`}
                   />
 
@@ -372,7 +372,7 @@ export function SkillsTree() {
                       <div
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                           branchActive
-                            ? "bg-crimson text-[#F7F5F0]"
+                            ? "bg-crimson text-brand-ink"
                             : "bg-surface-raised text-crimson-bright border border-edge"
                         }`}
                       >
@@ -419,7 +419,7 @@ export function SkillsTree() {
                             aria-pressed={isSelected}
                             className={`relative w-full flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
                               isSelected
-                                ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md translate-x-1"
+                                ? "border-crimson bg-crimson text-brand-ink shadow-md translate-x-1"
                                 : "border-edge bg-surface-raised text-ink hover:border-crimson-bright/65 hover:translate-x-0.5"
                             }`}
                           >
@@ -428,7 +428,7 @@ export function SkillsTree() {
                               aria-hidden="true"
                               className={`-ml-5 mr-2 h-2.5 w-2.5 shrink-0 rounded-full border transition-colors ${
                                 isSelected
-                                  ? "border-[#ECE6DB] bg-amber-300"
+                                  ? "border-black bg-brand-ink"
                                   : "border-crimson-bright/60 bg-surface"
                               }`}
                             />
@@ -439,7 +439,7 @@ export function SkillsTree() {
                               <span
                                 className={`block font-mono text-[9px] uppercase tracking-wider ${
                                   isSelected
-                                    ? "text-amber-200/90"
+                                    ? "text-brand-ink/75"
                                     : "text-muted"
                                 }`}
                               >
@@ -471,45 +471,45 @@ export function SkillsTree() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="grid grid-cols-1 gap-6 rounded-3xl border border-crimson/30 bg-[#060B16] p-7 sm:p-9 text-[#ECE6DB] lg:grid-cols-12 shadow-xl"
+        className="grid grid-cols-1 gap-6 rounded-3xl border border-edge-strong bg-black/90 p-7 sm:p-9 text-band-ink backdrop-blur-md lg:grid-cols-12 shadow-xl"
       >
         <div className="lg:col-span-5 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 pb-5 lg:pb-0 lg:pr-6">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-amber-200">
-              <Sparkles className="h-3 w-3 text-amber-300" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-band-eyebrow">
+              <Sparkles className="h-3 w-3 text-band-eyebrow" />
               {activeSkill.branchTitle} · {activeSkill.nodeType}
             </div>
-            <h3 className="mt-4 font-heading text-2xl sm:text-3xl font-bold text-[#F7F5F0]">
+            <h3 className="mt-4 font-heading text-2xl sm:text-3xl font-bold text-band-ink">
               {activeSkill.label}
             </h3>
-            <p className="mt-2 font-mono text-xs text-[#E3DFD6]/75">
+            <p className="mt-2 font-mono text-xs text-band-muted">
               {activeSkill.roleTag}
             </p>
           </div>
 
-          <div className="mt-6 flex items-center gap-2 font-mono text-[11px] text-[#E3DFD6]/65">
-            <Cpu className="h-3.5 w-3.5 text-amber-300" />
+          <div className="mt-6 flex items-center gap-2 font-mono text-[11px] text-band-muted/80">
+            <Cpu className="h-3.5 w-3.5 text-band-eyebrow" />
             <span>Hover or click any node in the n8n tree to inspect</span>
           </div>
         </div>
 
         <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:pl-2">
           <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-band-eyebrow">
               <Layers className="h-3.5 w-3.5" />
               Node Responsibility
             </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#E3DFD6]/90">
+            <p className="mt-2.5 text-sm leading-relaxed text-band-muted">
               {activeSkill.summary}
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-band-eyebrow">
               <Code2 className="h-3.5 w-3.5" />
               How It Connects
             </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#E3DFD6]/90">
+            <p className="mt-2.5 text-sm leading-relaxed text-band-muted">
               {activeSkill.context}
             </p>
           </div>

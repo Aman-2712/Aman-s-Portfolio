@@ -134,7 +134,7 @@ export function InterestsSection() {
                     aria-pressed={active}
                     className={`group flex items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all cursor-pointer touch-manipulation ${
                       active
-                        ? "border-crimson bg-crimson text-[#F7F5F0] shadow-md lg:translate-x-1.5"
+                        ? "border-crimson bg-crimson text-brand-ink shadow-md lg:translate-x-1.5"
                         : "border-edge bg-surface text-ink hover:border-crimson-bright/60"
                     }`}
                   >
@@ -142,8 +142,8 @@ export function InterestsSection() {
                       <span
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                           active
-                            ? "bg-[#ECE6DB] text-[#580B13]"
-                            : "bg-surface-raised text-crimson-bright border border-crimson/20"
+                            ? "bg-brand-ink text-crimson"
+                            : "bg-surface-raised text-crimson-bright border border-edge"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -151,7 +151,7 @@ export function InterestsSection() {
                       <div className="min-w-0">
                         <span
                           className={`block font-mono text-[10px] font-bold tracking-wider ${
-                            active ? "text-amber-200" : "text-crimson-bright"
+                            active ? "text-brand-ink/75" : "text-crimson-bright"
                           }`}
                         >
                           {card.index}
@@ -164,7 +164,7 @@ export function InterestsSection() {
 
                     <span
                       className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                        active ? "bg-amber-300" : "bg-crimson/35"
+                        active ? "bg-brand-ink" : "bg-crimson/35"
                       }`}
                     />
                   </button>
@@ -172,9 +172,9 @@ export function InterestsSection() {
               })}
             </div>
 
-            {/* Right Interactive Spotlight Card (Crimson-Midnight Gradient) */}
+            {/* Right Interactive Spotlight Card */}
             <div className="lg:col-span-7 flex">
-              <div className="flex w-full flex-col justify-between rounded-3xl border border-crimson/35 bg-rich-crimson p-7 sm:p-10 text-[#ECE6DB] shadow-xl">
+              <div className="flex w-full flex-col justify-between rounded-3xl border border-edge-strong bg-rich-crimson p-7 sm:p-10 text-band-ink backdrop-blur-md shadow-xl">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentCard.id}
@@ -186,8 +186,8 @@ export function InterestsSection() {
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-amber-200">
-                          <ActiveIcon className="h-3.5 w-3.5 text-amber-300" />
+                        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-band-eyebrow">
+                          <ActiveIcon className="h-3.5 w-3.5 text-band-eyebrow" />
                           Discipline {currentCard.index}
                         </span>
 
@@ -195,7 +195,7 @@ export function InterestsSection() {
                           {currentCard.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] text-[#ECE9E2]"
+                              className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] text-band-ink"
                             >
                               {tag}
                             </span>
@@ -203,30 +203,30 @@ export function InterestsSection() {
                         </div>
                       </div>
 
-                      <h3 className="mt-6 font-heading text-3xl sm:text-4xl font-bold text-[#F7F5F0]">
+                      <h3 className="mt-6 font-heading text-3xl sm:text-4xl font-bold text-band-ink">
                         {currentCard.title}
                       </h3>
 
-                      <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#E3DFD6]">
+                      <p className="mt-4 text-base sm:text-lg leading-relaxed text-band-muted">
                         {currentCard.description}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-white/15 pt-6">
                       <div className="rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-5">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-band-eyebrow">
                           In Practice
                         </p>
-                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#E3DFD6]/90">
+                        <p className="mt-2 text-xs sm:text-sm leading-relaxed text-band-muted">
                           {depth.focusNote}
                         </p>
                       </div>
 
                       <div className="rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-5">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-band-eyebrow">
                           Applied Across
                         </p>
-                        <p className="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-[#F7F5F0]">
+                        <p className="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-band-ink">
                           {depth.appliedWork}
                         </p>
                       </div>
@@ -240,10 +240,10 @@ export function InterestsSection() {
       </section>
 
       {/* Philosophy Section */}
-      <section className="relative overflow-hidden bg-deep-oxblood py-28 sm:py-36 text-[#F7F5F0]">
+      <section className="relative overflow-hidden bg-deep-oxblood py-28 sm:py-36 text-band-ink">
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 md:pl-24 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F5F0]/20 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-200">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-band-eyebrow">
+            <Sparkles className="h-3.5 w-3.5 text-band-eyebrow" />
             Builder Ethos
           </div>
 
@@ -252,13 +252,13 @@ export function InterestsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.55 }}
-            className="mt-8 font-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#F7F5F0] leading-[1.06]"
+            className="mt-8 font-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-band-ink leading-[1.06]"
           >
             LEARN. EXPERIMENT.{" "}
-            <span className="text-amber-300">BUILD.</span> REPEAT.
+            <span className="text-band-eyebrow">BUILD.</span> REPEAT.
           </motion.h2>
 
-          <p className="mx-auto mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-[#E3DFD6]/85">
+          <p className="mx-auto mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-band-muted">
             I believe the best way to understand something is to build with it.
             Every project, every experiment, every failure, and every new idea
             is an opportunity to learn something meaningful.

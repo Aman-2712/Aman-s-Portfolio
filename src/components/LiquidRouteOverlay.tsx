@@ -31,22 +31,22 @@ export function LiquidRouteOverlay({
   const mainInk =
     theme === "dark"
       ? isWarmMain
-        ? "#091120"
-        : "#4E0B15"
+        ? "#000000"
+        : "#0B0D12"
       : isWarmMain
         ? "#ECE9E2"
         : "#5C0E16";
   const accentRim =
     theme === "dark"
       ? isWarmMain
-        ? "#9B1C2C"
-        : "#C7BFB1"
+        ? "#E2E8F0"
+        : "#F4F7FB"
       : isWarmMain
         ? "#7A121D"
         : "#ECE9E2";
   const labelColor =
     theme === "dark"
-      ? "#ECE6DB"
+      ? "#F4F7FB"
       : isWarmMain
         ? "#7A121D"
         : "#F7F5F0";

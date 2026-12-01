@@ -2,41 +2,48 @@
 
 :root,
 [data-theme="dark"] {
-  /* Palette: Midnight Navy, Warm Stone Grey, Crimson Red */
-  --bg-canvas: #091120;
-  --bg-surface: #0f1b31;
-  --bg-surface-raised: #172643;
-  --bg-surface-recessed: #060b16;
+  /* Palette: Pure Black & Cloud */
+  --bg-canvas: #000000;
+  --bg-surface: rgba(11, 13, 18, 0.88);
+  --bg-surface-raised: #141820;
+  --bg-surface-recessed: #050608;
 
-  --ink-primary: #ece6db;
-  --ink-stone: #c7bfb1;
-  --ink-muted: #938a7e;
-  --border-edge: rgba(214, 207, 194, 0.14);
-  --border-edge-strong: rgba(214, 207, 194, 0.25);
+  --ink-primary: #f4f7fb;
+  --ink-stone: #d3dce8;
+  --ink-muted: #8e9bab;
+  --border-edge: rgba(244, 247, 251, 0.14);
+  --border-edge-strong: rgba(244, 247, 251, 0.28);
 
-  --brand-crimson: #9b1c2c;
-  --brand-crimson-bright: #e24a5c;
-  --brand-crimson-deep: #6b0f1b;
+  --brand-crimson: #f2f6fa;
+  --brand-crimson-bright: #ffffff;
+  --brand-crimson-deep: #d6e0ec;
+  --brand-ink: #000000;
 
-  --grid-line: rgba(214, 207, 194, 0.055);
-  --dot-line: rgba(214, 207, 194, 0.16);
-  --dot-crimson: rgba(226, 74, 92, 0.28);
+  --band-eyebrow: #c8d4e3;
+  --band-ink: #f4f7fb;
+  --band-muted: rgba(211, 220, 232, 0.86);
+  --band-cta-bg: #f4f7fb;
+  --band-cta-ink: #000000;
 
-  --scroll-track: #070d18;
-  --scroll-thumb: #2b3854;
-  --scroll-thumb-hover: #9b1c2c;
+  --grid-line: rgba(244, 247, 251, 0.055);
+  --dot-line: rgba(244, 247, 251, 0.16);
+  --dot-crimson: rgba(244, 247, 251, 0.28);
+
+  --scroll-track: #000000;
+  --scroll-thumb: #2b323d;
+  --scroll-thumb-hover: #f4f7fb;
 
   --status-live-bg: rgba(21, 128, 61, 0.22);
   --status-live-text: #4ade80;
   --status-live-border: rgba(74, 222, 128, 0.35);
 
-  --status-amber-bg: rgba(180, 83, 9, 0.22);
-  --status-amber-text: #fcd34d;
-  --status-amber-border: rgba(252, 211, 77, 0.32);
+  --status-amber-bg: rgba(244, 247, 251, 0.1);
+  --status-amber-text: #e2e8f0;
+  --status-amber-border: rgba(244, 247, 251, 0.28);
 
-  --status-crimson-bg: rgba(155, 28, 44, 0.26);
-  --status-crimson-text: #fda4af;
-  --status-crimson-border: rgba(226, 74, 92, 0.4);
+  --status-crimson-bg: rgba(244, 247, 251, 0.12);
+  --status-crimson-text: #f4f7fb;
+  --status-crimson-border: rgba(244, 247, 251, 0.34);
 
   --alert-error-bg: rgba(127, 29, 29, 0.32);
   --alert-error-text: #fecaca;
@@ -58,6 +65,13 @@
   --brand-crimson: #7a121d;
   --brand-crimson-bright: #7a121d;
   --brand-crimson-deep: #580b13;
+  --brand-ink: #f7f5f0;
+
+  --band-eyebrow: #fde68a;
+  --band-ink: #f7f5f0;
+  --band-muted: rgba(227, 223, 214, 0.88);
+  --band-cta-bg: #ece6db;
+  --band-cta-ink: #580b13;
 
   --grid-line: rgba(26, 20, 20, 0.068);
   --dot-line: rgba(26, 20, 20, 0.16);
@@ -97,6 +111,12 @@
   --color-crimson: var(--brand-crimson);
   --color-crimson-bright: var(--brand-crimson-bright);
   --color-crimson-deep: var(--brand-crimson-deep);
+  --color-brand-ink: var(--brand-ink);
+  --color-band-eyebrow: var(--band-eyebrow);
+  --color-band-ink: var(--band-ink);
+  --color-band-muted: var(--band-muted);
+  --color-band-cta-bg: var(--band-cta-bg);
+  --color-band-cta-ink: var(--band-cta-ink);
   --color-edge: var(--border-edge);
   --color-edge-strong: var(--border-edge-strong);
   --font-heading: "Ancola", var(--font-ancola-fallback), ui-sans-serif, system-ui, sans-serif;
@@ -162,13 +182,18 @@ body {
   background: var(--scroll-thumb-hover);
 }
 
-/* Crisp Architectural Grid & Dot Templates (Midnight Navy in Dark / Warm Stone in Light) */
+/* Architectural Grid & Dot Templates */
 .bg-warm-grid {
   background-size: 48px 48px;
   background-repeat: repeat;
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+/* Let fixed DarkGraphicsLayer shine softly behind main Pure Black sections */
+[data-theme="dark"] .bg-canvas.bg-warm-grid {
+  background-color: rgba(0, 0, 0, 0.42);
 }
 
 .bg-warm-dots {
@@ -183,13 +208,13 @@ body {
   background-repeat: repeat;
 }
 
-/* Velvet Crimson-to-Midnight Navy Gradient Surfaces */
+/* Dark Mode: Pure Black & Cloud Volumetric Atmospheric Bands | Light Mode: Velvet Crimson */
 .bg-rich-crimson {
-  background-color: #3d0912;
+  background-color: rgba(4, 5, 8, 0.72);
   background-image:
-    radial-gradient(ellipse 75% 55% at 14% 12%, rgba(168, 28, 46, 0.48), transparent 62%),
-    radial-gradient(ellipse 72% 58% at 88% 86%, rgba(8, 15, 29, 0.88), transparent 65%),
-    linear-gradient(155deg, #5c0f1b 0%, #3d0912 50%, #0d1426 100%);
+    radial-gradient(ellipse 75% 55% at 14% 12%, rgba(244, 247, 251, 0.1), transparent 62%),
+    radial-gradient(ellipse 72% 58% at 88% 86%, rgba(148, 163, 184, 0.08), transparent 65%),
+    linear-gradient(155deg, rgba(12, 15, 22, 0.85) 0%, rgba(4, 5, 8, 0.78) 52%, rgba(0, 0, 0, 0.82) 100%);
 }
 
 [data-theme="light"] .bg-rich-crimson {
@@ -201,11 +226,11 @@ body {
 }
 
 .bg-deep-oxblood {
-  background-color: #070d1a;
+  background-color: rgba(0, 0, 0, 0.76);
   background-image:
-    radial-gradient(ellipse 68% 58% at 50% 28%, rgba(155, 28, 44, 0.44), transparent 66%),
-    radial-gradient(ellipse 80% 55% at 82% 90%, rgba(9, 17, 32, 0.92), transparent 66%),
-    linear-gradient(165deg, #27070d 0%, #101526 55%, #060b15 100%);
+    radial-gradient(ellipse 68% 58% at 50% 25%, rgba(244, 247, 251, 0.12), transparent 66%),
+    radial-gradient(ellipse 80% 55% at 82% 90%, rgba(148, 163, 184, 0.08), transparent 66%),
+    linear-gradient(165deg, rgba(14, 17, 24, 0.84) 0%, rgba(5, 6, 10, 0.82) 55%, rgba(0, 0, 0, 0.9) 100%);
 }
 
 [data-theme="light"] .bg-deep-oxblood {
@@ -217,10 +242,10 @@ body {
 }
 
 .bg-footer-band {
-  background-color: #060b16;
+  background-color: rgba(0, 0, 0, 0.88);
   background-image:
-    radial-gradient(ellipse at top left, rgba(155, 28, 44, 0.3), transparent 55%),
-    radial-gradient(ellipse at bottom right, rgba(19, 34, 62, 0.42), transparent 58%);
+    radial-gradient(ellipse at top left, rgba(244, 247, 251, 0.08), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(148, 163, 184, 0.06), transparent 58%);
 }
 
 [data-theme="light"] .bg-footer-band {

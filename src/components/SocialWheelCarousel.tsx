@@ -166,22 +166,22 @@ function WheelOrb({
         zIndex,
         pointerEvents,
       }}
-      className="group absolute rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 touch-manipulation select-none"
+      className="group absolute rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 touch-manipulation select-none"
     >
       {/* Clean Architectural Medallion — zero unclipped blur seams */}
       <span
         className={`relative flex h-full w-full items-center justify-center rounded-full transition-all duration-300 ${
           isActive
-            ? "border-2 border-amber-300 bg-[#ECE6DB] text-[#580B13] shadow-[0_18px_46px_rgba(4,8,18,0.55),0_0_28px_rgba(252,211,77,0.22),0_0_0_6px_rgba(252,211,77,0.14)] group-hover:scale-105 group-hover:bg-white"
-            : "border border-[#D6CFC2]/30 bg-[#091120]/55 text-[#ECE6DB] backdrop-blur-md shadow-[0_12px_30px_rgba(4,8,18,0.4)] ring-1 ring-inset ring-white/10 group-hover:border-[#ECE6DB] group-hover:bg-[#ECE6DB] group-hover:text-[#580B13]"
+            ? "border-2 border-white/80 bg-band-cta-bg text-band-cta-ink shadow-[0_18px_46px_rgba(0,0,0,0.65),0_0_28px_rgba(244,247,251,0.22),0_0_0_6px_rgba(244,247,251,0.12)] group-hover:scale-105 group-hover:bg-white"
+            : "border border-white/25 bg-black/65 text-band-ink backdrop-blur-md shadow-[0_12px_30px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-white/10 group-hover:border-white group-hover:bg-band-cta-bg group-hover:text-band-cta-ink"
         }`}
       >
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute inset-[5px] rounded-full border transition-colors duration-300 ${
             isActive
-              ? "border-[#7A121D]/15"
-              : "border-white/15 group-hover:border-[#7A121D]/15"
+              ? "border-black/15"
+              : "border-white/15 group-hover:border-black/15"
           }`}
         />
 
@@ -196,7 +196,7 @@ function WheelOrb({
 
         <span
           aria-hidden="true"
-          className={`absolute -top-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-amber-200 bg-[#7A121D] text-amber-200 shadow-sm transition-all duration-200 ${
+          className={`absolute -top-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-white/35 bg-black text-[#F4F7FB] shadow-sm transition-all duration-200 ${
             isActive
               ? "scale-100 opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               : "scale-75 opacity-0"
@@ -340,7 +340,7 @@ export function SocialWheelCarousel() {
         aria-roledescription="circular wheel carousel"
         aria-label="Full-screen circular social media wheel. Click any side icon to roll it to the top, or click the active top icon to open that profile."
         style={{ height: geometry.stageHeight }}
-        className="relative w-full overflow-visible focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 cursor-grab active:cursor-grabbing select-none"
+        className="relative w-full overflow-visible focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 cursor-grab active:cursor-grabbing select-none"
       >
         {/* Full-Bleed Giant Circular Wheel SVG Arcs */}
         <svg
@@ -352,14 +352,14 @@ export function SocialWheelCarousel() {
             cx={circleCx}
             cy={circleCy}
             r={geometry.radius}
-            stroke="rgba(247, 245, 240, 0.24)"
+            stroke="rgba(244, 247, 251, 0.24)"
             strokeWidth="1.5"
           />
           <circle
             cx={circleCx}
             cy={circleCy}
             r={Math.max(140, geometry.radius - 42)}
-            stroke="rgba(252, 211, 77, 0.2)"
+            stroke="rgba(226, 232, 240, 0.18)"
             strokeWidth="1"
             strokeDasharray="4 9"
           />
@@ -391,12 +391,12 @@ export function SocialWheelCarousel() {
               className="pointer-events-auto flex flex-col items-center max-w-[250px] sm:max-w-[340px] md:max-w-[380px] px-2"
             >
               {activeItem.tag && (
-                <span className="mb-1.5 rounded-full border border-amber-300/35 bg-amber-300/12 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                <span className="mb-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-band-eyebrow">
                   {activeItem.tag}
                 </span>
               )}
 
-              <h2 className="font-heading text-xl sm:text-3xl font-bold tracking-tight text-[#F7F5F0]">
+              <h2 className="font-heading text-xl sm:text-3xl font-bold tracking-tight text-band-ink">
                 {activeItem.label}
               </h2>
 
@@ -404,13 +404,13 @@ export function SocialWheelCarousel() {
                 href={activeItem.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-semibold text-amber-300 underline decoration-amber-300/40 underline-offset-4 transition hover:text-white"
+                className="mt-1 inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-semibold text-band-eyebrow underline decoration-white/40 underline-offset-4 transition hover:text-white"
               >
                 <span>{activeItem.handle}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
 
-              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#E3DFD6]/85">
+              <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-band-muted">
                 {activeItem.description}
               </p>
             </motion.div>

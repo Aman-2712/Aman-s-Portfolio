@@ -134,18 +134,20 @@ export function CursorGlow({
 
   if (prefersReduced) return null;
 
-  // On Midnight Navy / Warm Canvas: Crimson glow; On Crimson surfaces: Warm Stone Ivory glow
-  const outerGradient = onCrimsonSurface
-    ? "radial-gradient(circle, rgba(236,230,219,0.28) 0%, rgba(199,191,177,0.13) 45%, transparent 74%)"
-    : theme === "dark"
-      ? "radial-gradient(circle, rgba(226,74,92,0.28) 0%, rgba(155,28,44,0.14) 48%, transparent 75%)"
-      : "radial-gradient(circle, rgba(122,18,29,0.22) 0%, rgba(155,28,44,0.10) 45%, transparent 74%)";
+  // Pure Black & Cloud glow in Dark View; Classic Crimson / Warm Ivory glow in Light View
+  const outerGradient =
+    theme === "dark"
+      ? "radial-gradient(circle, rgba(244,247,251,0.24) 0%, rgba(203,213,225,0.11) 46%, transparent 75%)"
+      : onCrimsonSurface
+        ? "radial-gradient(circle, rgba(247,245,240,0.28) 0%, rgba(227,223,214,0.14) 45%, transparent 74%)"
+        : "radial-gradient(circle, rgba(122,18,29,0.22) 0%, rgba(155,28,44,0.10) 45%, transparent 74%)";
 
-  const coreGradient = onCrimsonSurface
-    ? "radial-gradient(circle, rgba(236,230,219,0.44) 0%, rgba(199,191,177,0.18) 55%, transparent 80%)"
-    : theme === "dark"
-      ? "radial-gradient(circle, rgba(226,74,92,0.48) 0%, rgba(155,28,44,0.20) 55%, transparent 80%)"
-      : "radial-gradient(circle, rgba(122,18,29,0.34) 0%, rgba(155,28,44,0.14) 55%, transparent 80%)";
+  const coreGradient =
+    theme === "dark"
+      ? "radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(226,232,240,0.16) 55%, transparent 80%)"
+      : onCrimsonSurface
+        ? "radial-gradient(circle, rgba(247,245,240,0.44) 0%, rgba(227,223,214,0.18) 55%, transparent 80%)"
+        : "radial-gradient(circle, rgba(122,18,29,0.34) 0%, rgba(155,28,44,0.14) 55%, transparent 80%)";
 
   return (
     <div
